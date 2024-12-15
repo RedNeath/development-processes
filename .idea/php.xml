@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="MessDetectorOptionsConfiguration">
+    <option name="transferred" value="true" />
+  </component>
+  <component name="PHPCSFixerOptionsConfiguration">
+    <option name="transferred" value="true" />
+  </component>
+  <component name="PHPCodeSnifferOptionsConfiguration">
+    <option name="highlightLevel" value="WARNING" />
+    <option name="transferred" value="true" />
+  </component>
+  <component name="PhpIncludePathManager">
+    <include_path>
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/psr/log" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/psr/cache" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/psr/event-dispatcher" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/nikic/php-parser" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/nelmio/api-doc-bundle" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/egulias/email-validator" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpstan/phpdoc-parser" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/string" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/cache-contracts" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/maker-bundle" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/finder" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/polyfill-intl-idn" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/config" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/property-info" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/type-info" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/runtime" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/console" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/var-dumper" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/event-dispatcher-contracts" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/flex" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/framework-bundle" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/yaml" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/filesystem" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/http-foundation" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/doctrine-bridge" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/error-handler" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/routing" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/mailer" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/service-contracts" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/dependency-injection" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/cache" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/options-resolver" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/stopwatch" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/event-dispatcher" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/http-kernel" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/var-exporter" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/mime" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/polyfill-intl-normalizer" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/dotenv" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/deprecation-contracts" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/polyfill-php83" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/process" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/polyfill-intl-grapheme" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/zircote/swagger-php" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/dbal" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/deprecations" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/persistence" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/doctrine-migrations-bundle" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/sql-formatter" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/orm" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/doctrine-bundle" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/event-manager" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/instantiator" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/collections" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/cache" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/inflector" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/migrations" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/webmozart/assert" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpdocumentor/type-resolver" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpdocumentor/reflection-docblock" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpdocumentor/reflection-common" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/composer" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/nelmio/cors-bundle" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/myclabs/deep-copy" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpunit/php-code-coverage" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpunit/php-timer" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpunit/phpunit" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpunit/php-file-iterator" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpunit/php-invoker" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phpunit/php-text-template" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/environment" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/object-reflector" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/version" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/code-unit-reverse-lookup" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/diff" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/complexity" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/theseer/tokenizer" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/code-unit" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/type" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/resource-operations" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/object-enumerator" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/recursion-context" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/comparator" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/lines-of-code" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/global-state" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/exporter" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/sebastian/cli-parser" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/browser-kit" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/dom-crawler" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/css-selector" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/symfony/phpunit-bridge" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/masterminds/html5" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phar-io/version" />
+      <path value="$PROJECT_DIR$/docker-example-php/vendor/phar-io/manifest" />
+    </include_path>
+  </component>
+  <component name="PhpProjectSharedConfiguration" php_language_level="8.2" />
+  <component name="PhpStanOptionsConfiguration">
+    <option name="transferred" value="true" />
+  </component>
+  <component name="PhpUnit">
+    <phpunit_settings>
+      <PhpUnitSettings custom_loader_path="$PROJECT_DIR$/docker-example-php/vendor/autoload.php" />
+    </phpunit_settings>
+  </component>
+  <component name="PsalmOptionsConfiguration">
+    <option name="transferred" value="true" />
+  </component>
+</project>
