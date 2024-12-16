@@ -1,0 +1,38 @@
+owner != whoami
+
+run:
+	docker compose up -d
+
+start:
+	docker compose up
+
+stop:
+	docker compose down
+
+db:
+	docker exec -it development-processes-db-1 mysql -udevelopment-processes-user -p
+
+db-root:
+	docker exec -it development-processes-db-1 mysql -uroot -p
+
+
+
+
+wsh:
+	docker exec -it development-processes-web-1 bash
+
+vsh:
+	docker exec -it development-processes-vue-1 sh
+
+owner:
+	sudo chown -R $(owner):$(owner) ./development-processes-*
+
+
+
+tests: tests-front tests-back
+
+tests-front:
+	docker exec -it development-processes-vue-1 npm run test
+
+tests-back:
+	docker exec -it development-processes-web-1 php bin/phpunit --testdox
