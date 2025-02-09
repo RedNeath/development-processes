@@ -4,6 +4,14 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    google_client_name: '%env(GOOGLE_CLIENT_NAME)%'
+    google_scopes:
+        - '%env(GOOGLE_SCOPES_BASE_URL)%auth/userinfo.email'
+        - '%env(GOOGLE_SCOPES_BASE_URL)%auth/userinfo.profile'
+        - '%env(GOOGLE_SCOPES_BASE_URL)%auth/drive'
+        - '%env(GOOGLE_SCOPES_BASE_URL)%auth/spreadsheets'
+    google_secrets: '%env(GOOGLE_SECRETS_PATH)%'
+    google_access_type: '%env(GOOGLE_ACCESS_TYPE)%'
 
 services:
     # default configuration for services in *this* file
