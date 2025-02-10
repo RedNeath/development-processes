@@ -6,7 +6,7 @@ use App\Dto\Authentication\AccessTokenDto;
 use App\Dto\Authentication\GoogleAuthenticationUrlDto;
 use App\UseCase\Authentication\GenerateAuthUrlUseCase;
 use Google\Exception;
-use Nelmio\ApiDocBundle\Annotation\Model;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
