@@ -5,6 +5,7 @@ namespace App\Controller\Authentication;
 use App\Dto\Authentication\AccessTokenDto;
 use App\Dto\Authentication\GoogleAuthenticationUrlDto;
 use App\UseCase\Authentication\GenerateAuthUrlUseCase;
+use App\UseCase\Authentication\GetAccessTokenUseCase;
 use Google\Exception;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -74,6 +75,13 @@ class GoogleAuthenticationController extends AbstractController
         methods: ['GET']
     )]
     #[OA\QueryParameter(
+        name: 'redirect_uri',
+        description: 'L\'uri à laquelle le client a été redirigé après
+                      authentification',
+        required: true,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\QueryParameter(
         name: 'code',
         description: 'Le code fourni par Google pour authentifier la connexion',
         required: true,
@@ -91,7 +99,7 @@ class GoogleAuthenticationController extends AbstractController
     public function getAccessToken(Request $request): JsonResponse
     {
         $accessToken = $this->getAccessTokenUseCase
-            ->execute($request->query->get('code'));
+            ->execute($request->query->get('redirect_uri'), $request->query->get('code'));
 
         return $this->json(
             new AccessTokenDto($accessToken),
