@@ -38,8 +38,30 @@ Elles font toutes les deux la même chose, à l'exception près que la commande 
 Cela est particulièrement pratique pour exécuter d'autres commandes depuis le même terminal dans lequel vous avez lancé la première commande.
 
 ### Exécuter les migrations
-Nous sommes presques rendus ! Mais avant de tester l'application, pensez à exécuter les migrations de la base de données jusqu'à la version la plus récente. Normalement cette étape devrait être faite automatiquement au lancement du conteneur `web`, mais par précaution, il vaut mieux essayer de l'exécuter indépendamment au premier démarrage au moins.
+Nous sommes presques rendus ! Mais avant de tester l'application, pensez à exécuter les migrations de la base de données jusqu'à la version la plus récente.
 
+#### 1. Démarrer les événements
+Tout d'abord, bien que cela ne soit pas obligatoire (dans le cas où vous disposez de capacités de stockage infinies, ou que vous n'avez aucun scrupule à brûler la planète), nous vous conseillons de démarrer les événements de la base de données.
+
+> **NOTE :**  
+> Pour un petit test en local, cette étape n'est pas obligatoire.
+
+Ouvrez un terminal puis connectez-vous au serveur de base de données en tant que `root` à l'aide de la commande :
+```sh
+make dsh
+```
+
+Une fois dans la session bash, vous pouvez exécuter la commande suivante :
+```sh
+mysql -p
+```
+
+Puis entrer le mot de passe root (`development-processes` par défaut). Une fois authentifié, vous pourrez démarrer les événements à l'aide de cette commande (attention au point virgule à la fin 😉) :
+```mysql
+SET GLOBAL event_scheduler = ON;
+```
+
+#### 2. Migrer vers la version la plus récente
 Pour ce faire, vous allez devoir ouvrir une session bash sur le conteneur `web`, dont il est question :
 ```sh
 make wsh
@@ -51,6 +73,9 @@ php bin/console doctrine:migrations:migrate
 ```
 
 Et voilà, votre application est désormais 100% opérationnelle.
+
+> **NOTE :**  
+> Pour aller plus vite, `doctrine:migrations:migrate` peut être résumé à `d:m:m` !
 
 ### Arrêter les conteneurs
 Si vous n'avez pas l'outil docker Desktop (ou n'importe quel autre outil pour vous permettre de le faire graphiquement), vous pouvez utiliser cette commande afin d'arrêter les conteneurs :

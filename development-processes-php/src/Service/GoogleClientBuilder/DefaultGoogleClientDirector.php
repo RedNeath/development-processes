@@ -37,4 +37,13 @@ class DefaultGoogleClientDirector implements GoogleClientDirector
 
         return $this->client;
     }
+
+    public function makeClientWithAuthContext(string $redirectUri): Google_Client
+    {
+        $this->makeClient();
+        $this->client->setRedirectUri($redirectUri);
+        $this->client->createAuthUrl();
+
+        return $this->client;
+    }
 }

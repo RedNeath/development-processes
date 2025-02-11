@@ -2,19 +2,24 @@
 
 namespace App\Dto\Authentication;
 
+use DateTimeInterface;
 use OpenApi\Attributes as OA;
 
 #[OA\Schema(
     schema: 'AccessTokenDto',
-    description: 'An object containing an access token to be used as a bearer by the client'
+    description: 'Un objet contenant un access token et une date d\'expiration à destination du client'
 )]
 class AccessTokenDto
 {
-    #[OA\Property(description: 'The token to send to the front', type: 'array', items: new OA\Items(type: 'string'))]
-    public array $accessToken;
+    #[OA\Property(description: 'Le token à renvoyer vers le front', type: 'string')]
+    public string $accessToken;
 
-    public function __construct(array $accessToken)
+    #[OA\Property(description: 'La date d\'expiration du token', type: 'datetime')]
+    public DateTimeInterface $expiryDate;
+
+    public function __construct(string $accessToken, DateTimeInterface $expiryDate)
     {
         $this->accessToken = $accessToken;
+        $this->expiryDate = $expiryDate;
     }
 }

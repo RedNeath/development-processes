@@ -2,13 +2,18 @@
 
 namespace App\Service;
 
+use App\Entity\Authentication\AccessToken;
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Repository\Authentication\AccessTokenRepository;
 use App\Service\GoogleClientBuilder\GoogleClientDirector;
 use Google\Exception;
 
 readonly class GoogleAuthService
 {
     public function __construct(
-        private GoogleClientDirector $googleClientDirector
+        private GoogleClientDirector $googleClientDirector,
+        private AccessTokenRepository $accessTokenRepository,
     ) {}
 
     /**
@@ -37,19 +42,64 @@ readonly class GoogleAuthService
      * génération de l'url d'authentification (coïncidence des sources).
      * @param string $accountCode Le code du compte authentifié
      *
-     * @return array Le token d'authentification de l'utilisateur.
+     * @return AccessToken Le token d'authentification de l'utilisateur.
      * @throws Exception Si la configuration d'authentification est incorrecte.
      */
-    public function getAccessToken(string $redirectUri, string $accountCode): array
+    public function getAccessToken(string $redirectUri, string $accountCode): AccessToken
     {
-        $client = $this->googleClientDirector->makeClient();
-        $client->setRedirectUri($redirectUri);
-        
-        // Nécessaire pour recréer le contexte d'authentification
-        $client->createAuthUrl();
+        $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
+        $accessToken = $client->fetchAccessTokenWithAuthCode($accountCode);
 
-        $client->fetchAccessTokenWithAuthCode($accountCode);
+        return $this->accessTokenRepository->add($accessToken);
+    }
 
-        return $client->getAccessToken();
+    /**
+     * Récupère un nouvel access token à partir du refresh token lui étant
+     * associé en base de données.
+     *
+     * @param string $redirectUri La même uri de redirection que pour la
+     *  génération de l'url d'authentification (coïncidence des sources).
+     * @param string $expiredAccessTokenString L'access token qui a expiré
+     *
+     * @return AccessToken Le nouvel token d'authentification de l'utilisateur.
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     * @throws NullPointerException Si le refresh token pour le token donné n'a
+     * pas pu être trouvé dans la base de données (il faudra se reconnecter).
+     */
+    public function refreshAccessToken(string $redirectUri, string $expiredAccessTokenString): AccessToken
+    {
+        $expiredAccessToken = $this->accessTokenRepository->find($expiredAccessTokenString);
+        if (is_null($expiredAccessToken))
+            throw new NullPointerException("Expired access token not found in the database.", $expiredAccessTokenString);
+
+        $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
+        $newAccessToken = $client->fetchAccessTokenWithRefreshToken($expiredAccessToken->getRefreshToken());
+
+        $this->accessTokenRepository->remove($expiredAccessToken);
+        return $this->accessTokenRepository->add($newAccessToken);
+    }
+
+    /**
+     * Notifie le service Google pour vérifier l'authenticité d'un token d'accès.
+     *
+     * @param string $redirectUri La même uri de redirection que pour la
+     *   génération de l'url d'authentification (coïncidence des sources).
+     * @param string $accessTokenString L'access token à vérifier.
+     *
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé
+     * dans la base de données.
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
+     */
+    public function validateAccessToken(string $redirectUri, string $accessTokenString): void
+    {
+        $accessToken = $this->accessTokenRepository->find($accessTokenString);
+        if (is_null($accessToken))
+            throw new NullPointerException("Access token not found in the database.", $accessTokenString);
+
+        $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
+
+        $authorised = $client->verifyIdToken($accessToken->getTokenId());
+        if (!$authorised) throw new UnvalidatedAccessToken("Incorrect access token.", $accessTokenString);
     }
 }

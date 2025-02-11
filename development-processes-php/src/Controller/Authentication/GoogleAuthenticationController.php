@@ -4,23 +4,28 @@ namespace App\Controller\Authentication;
 
 use App\Dto\Authentication\AccessTokenDto;
 use App\Dto\Authentication\GoogleAuthenticationUrlDto;
+use App\Exception\NullPointerException;
 use App\UseCase\Authentication\GenerateAuthUrlUseCase;
 use App\UseCase\Authentication\GetAccessTokenUseCase;
+use App\UseCase\Authentication\RefreshAccessTokenUseCase;
 use Google\Exception;
 use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[OA\Tag(name: 'Google authentication')]
 class GoogleAuthenticationController extends AbstractController
 {
     public function __construct(
-        private readonly GenerateAuthUrlUseCase $generateAuthUrlUseCase,
-        private readonly GetAccessTokenUseCase  $getAccessTokenUseCase,
+        private readonly GenerateAuthUrlUseCase    $generateAuthUrlUseCase,
+        private readonly GetAccessTokenUseCase     $getAccessTokenUseCase,
+        private readonly RefreshAccessTokenUseCAse $refreshAccessTokenUseCase,
     ) {}
 
 
@@ -31,6 +36,7 @@ class GoogleAuthenticationController extends AbstractController
      * @return JsonResponse
      * @throws Exception Si la configuration d'authentification est incorrecte.
      */
+    #[Security()]
     #[Route(
         path: '/api/google-auth-url',
         name: 'google_authentication_url',
@@ -69,6 +75,7 @@ class GoogleAuthenticationController extends AbstractController
      * @return JsonResponse
      * @throws Exception Si la configuration d'authentification est incorrecte.
      */
+    #[Security()]
     #[Route(
         path: '/api/google-access-token',
         name: 'google_access_token',
@@ -102,7 +109,58 @@ class GoogleAuthenticationController extends AbstractController
             ->execute($request->query->get('redirect_uri'), $request->query->get('code'));
 
         return $this->json(
-            new AccessTokenDto($accessToken),
+            new AccessTokenDto($accessToken->getAccessToken(), $accessToken->getExpiryDate()),
+            Response::HTTP_OK,
+        );
+    }
+
+
+    /**
+     * Rafraîchit le token d'accès Google en cas d'expiration.
+     *
+     * @param Request $request
+     * @return JsonResponse
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     * @throws HttpException Si le refresh token pour le token donné n'a pas pu
+     * être trouvé dans la base de données (il faudra se reconnecter).
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/refresh-google-access-token',
+        name: 'refresh_google_access_token',
+        methods: ['GET']
+    )]
+    #[OA\QueryParameter(
+        name: 'redirect_uri',
+        description: 'L\'uri à laquelle le client a été redirigé après
+                      authentification',
+        required: true,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Response(
+        response: Response::HTTP_OK,
+        description: 'L\'access token Google. Pour des raisons de confidentialité,
+                      aucune donnée personnelle de l\'utilisateur n\'est remontée
+                      jusqu\'à l\'interface.',
+        content: new OA\JsonContent(
+            ref: new Model(type: AccessTokenDto::class)
+        )
+    )]
+    public function refreshAccessToken(Request $request): JsonResponse
+    {
+        try {
+            $accessToken = $this->refreshAccessTokenUseCase
+                ->execute(
+                    $request->query->get('redirect_uri'),
+                    $request->headers->get('authorization')
+                );
+        } catch (NullPointerException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
+        }
+
+
+        return $this->json(
+            new AccessTokenDto($accessToken->getAccessToken(), $accessToken->getExpiryDate()),
             Response::HTTP_OK,
         );
     }
