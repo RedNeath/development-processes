@@ -9,7 +9,7 @@ nelmio_api_doc:
                 Bearer:
                     type: apiKey
                     description: 'Value: Bearer {jwt}'
-                    name: Authorization
+                    name: x-authorization
                     in: header
         security:
             - Bearer: []

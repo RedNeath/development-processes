@@ -152,7 +152,7 @@ class GoogleAuthenticationController extends AbstractController
             $accessToken = $this->refreshAccessTokenUseCase
                 ->execute(
                     $request->query->get('redirect_uri'),
-                    $request->headers->get('authorization')
+                    $request->headers->get('x-authorization')
                 );
         } catch (NullPointerException $e) {
             throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);

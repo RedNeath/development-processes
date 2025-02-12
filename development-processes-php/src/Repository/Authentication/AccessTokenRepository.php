@@ -41,10 +41,11 @@ class AccessTokenRepository extends ServiceEntityRepository
 
         // Mapping the array from Google
         $accessToken->setAccessToken($accessTokenData['access_token']);
+        $accessToken->setTokenId($accessTokenData['id_token']);
         $accessToken->setCreationDate($creationDate);
         $accessToken->setExpiryDate($expiryDate);
-        $accessToken->setType($accessToken['token_type']);
-        $accessToken->setRefreshToken($accessToken['refresh_token']);
+        $accessToken->setType($accessTokenData['token_type']);
+        $accessToken->setRefreshToken($accessTokenData['refresh_token']);
 
         $this->save($accessToken);
         return $accessToken;
