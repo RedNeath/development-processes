@@ -50,7 +50,7 @@ readonly class GoogleAuthService
         $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
         $accessToken = $client->fetchAccessTokenWithAuthCode($accountCode);
 
-        return $this->accessTokenRepository->add($accessToken);
+        return $this->accessTokenRepository->add($accessToken, $redirectUri);
     }
 
     /**
@@ -68,22 +68,25 @@ readonly class GoogleAuthService
      */
     public function refreshAccessToken(string $redirectUri, string $expiredAccessTokenString): AccessToken
     {
-        $expiredAccessToken = $this->accessTokenRepository->find($expiredAccessTokenString);
-        if (is_null($expiredAccessToken))
-            throw new NullPointerException("Expired access token not found in the database.", $expiredAccessTokenString);
+        $expiredAccessToken = $this->accessTokenRepository
+            ->findOneBy(['accessToken' => $expiredAccessTokenString, 'redirectUri' => $redirectUri]);
+        if (is_null($expiredAccessToken))  {
+            throw new NullPointerException(
+                "Expired access token not found in the database.",
+                $expiredAccessTokenString
+            );
+        }
 
         $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
         $newAccessToken = $client->fetchAccessTokenWithRefreshToken($expiredAccessToken->getRefreshToken());
 
         $this->accessTokenRepository->remove($expiredAccessToken);
-        return $this->accessTokenRepository->add($newAccessToken);
+        return $this->accessTokenRepository->add($newAccessToken, $redirectUri);
     }
 
     /**
      * Notifie le service Google pour vérifier l'authenticité d'un token d'accès.
      *
-     * @param string $redirectUri La même uri de redirection que pour la
-     *   génération de l'url d'authentification (coïncidence des sources).
      * @param string $accessTokenString L'access token à vérifier.
      *
      * @throws Exception Si la configuration d'authentification est incorrecte.
@@ -91,13 +94,13 @@ readonly class GoogleAuthService
      * dans la base de données.
      * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
      */
-    public function validateAccessToken(string $redirectUri, string $accessTokenString): void
+    public function validateAccessToken(string $accessTokenString): void
     {
         $accessToken = $this->accessTokenRepository->find($accessTokenString);
         if (is_null($accessToken))
             throw new NullPointerException("Access token not found in the database.", $accessTokenString);
 
-        $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
+        $client = $this->googleClientDirector->makeClientWithAuthContext($accessToken->getRedirectUri());
 
         $authorised = $client->verifyIdToken($accessToken->getTokenId());
         if (!$authorised) throw new UnvalidatedAccessToken("Incorrect access token.", $accessTokenString);

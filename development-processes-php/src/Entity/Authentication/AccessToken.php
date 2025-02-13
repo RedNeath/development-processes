@@ -28,6 +28,9 @@ class AccessToken
     #[ORM\Column(length: 128)]
     private ?string $refreshToken = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $redirectUri = null;
+
     public function getAccessToken(): ?string
     {
         return $this->accessToken;
@@ -96,6 +99,18 @@ class AccessToken
     public function setRefreshToken(string $refreshToken): static
     {
         $this->refreshToken = $refreshToken;
+
+        return $this;
+    }
+
+    public function getRedirectUri(): ?string
+    {
+        return $this->redirectUri;
+    }
+
+    public function setRedirectUri(string $redirectUri): static
+    {
+        $this->redirectUri = $redirectUri;
 
         return $this;
     }

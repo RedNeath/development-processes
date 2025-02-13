@@ -25,9 +25,11 @@ class AccessTokenRepository extends ServiceEntityRepository
      * retournées par le service d'authentification de Google.
      *
      * @param array $accessTokenData Les données du token sous forme de tableau.
+     * @param string $redirectUri L'uri utilisée pour redirection lors de la
+     * connexion. Elle sera ensuite utilisée pour chaque authentification.
      * @return AccessToken Le token créé après mapping du tableau vers une entité.
      */
-    public function add(array $accessTokenData): AccessToken
+    public function add(array $accessTokenData, string $redirectUri): AccessToken
     {
         $accessToken = new AccessToken();
         $creationDate = (new DateTime())
@@ -46,6 +48,7 @@ class AccessTokenRepository extends ServiceEntityRepository
         $accessToken->setExpiryDate($expiryDate);
         $accessToken->setType($accessTokenData['token_type']);
         $accessToken->setRefreshToken($accessTokenData['refresh_token']);
+        $accessToken->setRedirectUri($redirectUri);
 
         $this->save($accessToken);
         return $accessToken;
