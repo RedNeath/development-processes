@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="vue:tests" type="JavaScriptTestRunnerVitest">
-    <node-interpreter value="project" />
+    <node-interpreter value="docker://node:22-alpine3.20/node" />
     <vitest-package value="$PROJECT_DIR$/development-processes-vue/node_modules/vitest" />
     <working-dir value="$PROJECT_DIR$/development-processes-vue" />
     <envs />
