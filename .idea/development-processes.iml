@@ -101,6 +101,21 @@
       <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/theseer/tokenizer" />
       <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/webmozart/assert" />
       <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/zircote/swagger-php" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/firebase/php-jwt" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/google/apiclient" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/google/apiclient-services" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/google/auth" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/guzzlehttp/guzzle" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/guzzlehttp/promises" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/guzzlehttp/psr7" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/monolog/monolog" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/paragonie/constant_time_encoding" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/paragonie/random_compat" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/phpseclib/phpseclib" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/psr/http-client" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/psr/http-factory" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/psr/http-message" />
+      <excludeFolder url="file://$MODULE_DIR$/development-processes-php/vendor/ralouphie/getallheaders" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

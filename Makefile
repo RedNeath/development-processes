@@ -24,6 +24,9 @@ wsh:
 vsh:
 	docker exec -it development-processes-vue-1 sh
 
+dsh:
+	docker exec -it development-processes-db-1 bash
+
 owner:
 	sudo chown -R $(owner):$(owner) ./development-processes-*
 
