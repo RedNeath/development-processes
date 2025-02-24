@@ -57,11 +57,7 @@ class DriveController extends AbstractController
                 );
             }
 
-            return $this->json([
-                'id' => $fileInfo['id'],
-                'name' => $fileInfo['name'],
-                'type' => $fileInfo['type']
-            ]);
+            return $this->json($fileInfo);
 
         } catch (\Google\Service\Exception $e) {
             return $this->handleGoogleApiError($e);

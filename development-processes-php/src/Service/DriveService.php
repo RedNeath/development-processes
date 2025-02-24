@@ -4,52 +4,39 @@
 namespace App\Service;
 
 use Google\Service\Drive;
+use Google\Service\Sheets;
 use Google_Client;
 
 class DriveService
 {
     public function resolvePath(string $path, Google_Client $client): ?array
     {
-        $drive = new Drive($client);
 
 
-        $normalizedPath = $this->normalizePath($path);
-        $segments = explode('/', $normalizedPath);
-        $currentId = 'root';
-        $finalFile = null;
 
-        foreach ($segments as $segment) {
-            if (empty($segment)) continue;
+        $response = $this->readEntireSpreadsheet($this->extractSpreadsheetId($path),$client);
 
-            $result = $drive->files->listFiles([
-                'q' => $this->buildSearchQuery($segment, $currentId),
-                'fields' => 'files(id,name,mimeType)',
-                'pageSize' => 2
-            ]);
+        return $response ?? [];
+    }
 
-            if (count($result->getFiles()) !== 1) {
-                return null;
-            }
+    public function readEntireSpreadsheet(string $spreadsheetId, Google_Client $client): array
+    {
+        $client->addScope(Sheets::SPREADSHEETS);
+        $client->setDeveloperKey("AIzaSyDvovtEBn_h-MVXjTC3w3cj6x-Hvww0fQQ");
+        $service = new Sheets($client);
+        $spreadsheet = $service->spreadsheets->get($spreadsheetId);
+        $data = [];
 
-            $finalFile = $result->getFiles()[0];
-            $currentId = $finalFile->getId();
+        foreach ($spreadsheet->getSheets() as $sheet) {
+            $sheetTitle = $sheet->getProperties()->title;
+            $range = "'".$sheetTitle."'!A:ZZ";
+            $response = $service->spreadsheets_values->get($spreadsheetId, $range);
+            $data[$sheetTitle] = $response->getValues();
         }
 
-        return $finalFile ? [
-            'id' => $finalFile->getId(),
-            'name' => $finalFile->getName(),
-            'type' => $this->determineFileType($finalFile->getMimeType())
-        ] : null;
+        return $data;
     }
 
-    public function getFileContents(string $fileId, string $accessToken): string
-    {
-        $client = $this->createAuthenticatedClient($accessToken);
-        $drive = new Drive($client);
-
-        $response = $drive->files->get($fileId, ['alt' => 'media']);
-        return $response->getBody()->getContents();
-    }
 
     private function buildSearchQuery(string $name, string $parentId): string
     {
@@ -74,14 +61,9 @@ class DriveService
         return str_contains($mimeType, 'folder') ? 'folder' : 'file';
     }
 
-    private function normalizePath(string $path): string
+    private function extractSpreadsheetId(string $url): string
     {
-        $path = trim($path, '/');
-
-        if (empty($path)) {
-            throw new \InvalidArgumentException('Le chemin ne peut pas être vide');
-        }
-
-        return $path;
+        preg_match('/\/d\/([a-zA-Z0-9-_]+)/', $url, $matches);
+        return $matches[1] ?? $url;
     }
 }
