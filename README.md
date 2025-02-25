@@ -48,12 +48,7 @@ Tout d'abord, bien que cela ne soit pas obligatoire (dans le cas où vous dispos
 
 Ouvrez un terminal puis connectez-vous au serveur de base de données en tant que `root` à l'aide de la commande :
 ```sh
-make dsh
-```
-
-Une fois dans la session bash, vous pouvez exécuter la commande suivante :
-```sh
-mysql -p
+make db-root
 ```
 
 Puis entrer le mot de passe root (`development-processes` par défaut). Une fois authentifié, vous pourrez démarrer les événements à l'aide de cette commande (attention au point virgule à la fin 😉) :
