@@ -1,6 +1,6 @@
 import axios from 'axios';
 import AccessToken from '@/classes/authentication/AccessToken.js';
-import { getRefreshGoogleAccessToken } from '@/services/GoogleAuthenticationService.js';
+import {getRefreshGoogleAccessToken} from '@/services/GoogleAuthenticationService.js';
 import Router from '@/router/index.js';
 
 const apiClient = axios.create({
@@ -24,7 +24,7 @@ apiClient.interceptors.request.use(
   async (config) => {
     let jsonToken = localStorage.getItem('access_token');
 
-    if (isTokenExpired()) {
+    if (config.url !== "/refresh-google-access-token" && isTokenExpired()) {
       await refreshToken();
     }
 
@@ -47,7 +47,7 @@ apiClient.interceptors.response.use(
   },
   (error) => {
     if (error.response && error.response.status === 401) {
-      return Router.push({ name: 'home' });
+      return Router.push({name: 'home'});
     }
 
     return Promise.reject(error);
