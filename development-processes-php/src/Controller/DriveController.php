@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Dto\FileMetadataDto;
 
 use App\UseCase\Drive\ResolvePathUseCase;
+use App\UseCase\Drive\WriteDataUseCase;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,6 +20,7 @@ class DriveController extends AbstractController
 {
     public function __construct(
         private readonly ResolvePathUseCase  $resolvePathUseCase,
+        private readonly WriteDataUseCase $writeDataUseCase
     )
     {
     }
@@ -69,6 +71,60 @@ class DriveController extends AbstractController
         }
     }
 
+    /**
+     * Écrit des données dans un fichier Google Sheets
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/drive/write/{path}',
+        name: 'google_drive_write',
+        requirements: ["path" => ".+"],
+        methods: ['POST']
+    )]
+    #[OA\Response(
+        response: Response::HTTP_OK,
+        description: 'Écriture réussie',
+        content: new OA\JsonContent(
+            example: 'yes'
+        )
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Ressource non trouvée'
+    )]
+    public function writeData(Request $request, string $path): JsonResponse
+{
+    try {
+        $accessToken = $request->headers->get('x-authorization');
+        $data = json_decode($request->getContent(), true);
+
+        if (!is_array($data)) {
+            throw new \InvalidArgumentException('Payload JSON invalide');
+        }
+
+        $this->writeDataUseCase->execute(
+            $path,
+            $data,
+            $accessToken
+        );
+
+        return $this->json(['status' => 'success']);
+
+    } catch (\Google\Service\Exception $e) {
+        return $this->handleGoogleApiError($e);
+    } catch (\InvalidArgumentException $e) {
+        return $this->json(
+            ['error' => $e->getMessage()],
+            Response::HTTP_BAD_REQUEST
+        );
+    } catch (\RuntimeException $e) {
+        return $this->json(
+            ['error' => $e->getMessage()],
+            Response::HTTP_NOT_FOUND
+        );
+    }
+}
+
     private function handleGoogleApiError(\Google\Service\Exception $e): JsonResponse
     {
         $error = json_decode($e->getMessage(), true);
@@ -82,4 +138,6 @@ class DriveController extends AbstractController
             ]
         ], $statusCode);
     }
+
+
 }
