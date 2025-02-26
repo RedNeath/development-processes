@@ -36,8 +36,8 @@ class DefaultGoogleClientDirector implements GoogleClientDirector
         $this->client->setScopes($this->parameters->get('google_scopes'));
         $this->client->setAuthConfig($this->parameters->get('google_secrets'));
         $this->client->setAccessType($this->parameters->get('google_access_type'));
-        $this->client->addScope(Sheets::SPREADSHEETS);
         $this->client->setDeveloperKey("AIzaSyDvovtEBn_h-MVXjTC3w3cj6x-Hvww0fQQ");
+
 
         return $this->client;
     }
@@ -45,11 +45,7 @@ class DefaultGoogleClientDirector implements GoogleClientDirector
     public function makeClientWithAuthContext(string $redirectUri): Google_Client
     {
         $this->makeClient();
-        $this->client->addScope([
-            Sheets::SPREADSHEETS,
-            Drive::DRIVE_FILE
-        ]);
-        $this->client->setDeveloperKey("AIzaSyDvovtEBn_h-MVXjTC3w3cj6x-Hvww0fQQ");
+        $this->client->getOAuth2Service();
         $this->client->setRedirectUri($redirectUri);
         $this->client->createAuthUrl();
 

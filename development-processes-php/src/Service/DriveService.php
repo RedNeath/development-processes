@@ -49,16 +49,20 @@ class DriveService
     public function writeCustomRanges(string $spreadsheetId, array $data, Google_Client $client): void
     {
         $spreadsheetId = $this->extractSpreadsheetId($spreadsheetId);
-
+        $this->writeToRange(
+            $client,
+            $spreadsheetId,
+            'Exercice',
+            'A1:B2',
+            [[1], [2, 3]], // Format 2D obligatoire
+        );
         foreach ($data as $fullRange => $values) {
-            // Découpe la clé en feuille et plage
             if (!str_contains($fullRange, '!')) {
                 throw new \InvalidArgumentException("Format 'Feuille!A1:Z10' requis pour la clé : $fullRange");
             }
 
             [$sheetName, $range] = explode('!', $fullRange, 2);
 
-            // Normalise les données en tableau 2D
             $normalizedData = $this->normalizeSheetData($values);
 
             if ($normalizedData === null) {
@@ -83,26 +87,29 @@ class DriveService
     }
 
 
-    private function writeToRange(
+    public function writeToRange(
         Google_Client $client,
         string $spreadsheetId,
-        string $sheet,
+        string $sheetName,
         string $range,
         array $data
     ): void {
         $service = new Sheets($client);
-        $fullRange = "'{$sheet}'!{$range}";
 
         $body = new Sheets\ValueRange([
-            'values' => $data,
-            'majorDimension' => 'ROWS'
+            'values' => $data
         ]);
+
+        // Ajout explicite du paramètre valueInputOption
+        $params = [
+            'valueInputOption' => 'USER_ENTERED' // ou 'RAW'
+        ];
 
         $service->spreadsheets_values->update(
             $spreadsheetId,
-            $fullRange,
+            "'$sheetName'!$range",
             $body,
-            ['valueInputOption' => 'USER_ENTERED']
+            $params // <-- Paramètre crucial ici
         );
     }
 

@@ -8,6 +8,7 @@ use App\Exception\NullPointerException;
 use App\Repository\Authentication\AccessTokenRepository;
 use App\Service\GoogleClientBuilder\GoogleClientDirector;
 use Google\Exception;
+use Google_Client;
 
 readonly class GoogleAuthService
 {
@@ -94,7 +95,7 @@ readonly class GoogleAuthService
      * dans la base de données.
      * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
      */
-    public function validateAccessToken(string $accessTokenString): void
+    public function validateAccessToken(string $accessTokenString): Google_Client
     {
         $accessToken = $this->accessTokenRepository->find($accessTokenString);
         if (is_null($accessToken))
@@ -102,7 +103,11 @@ readonly class GoogleAuthService
 
         $client = $this->googleClientDirector->makeClientWithAuthContext($accessToken->getRedirectUri());
 
+        $client->setAccessToken($accessToken->getAccessToken());
+
         $authorised = $client->verifyIdToken($accessToken->getTokenId());
         if (!$authorised) throw new UnvalidatedAccessToken("Incorrect access token.", $accessTokenString);
+
+        return $client;
     }
 }

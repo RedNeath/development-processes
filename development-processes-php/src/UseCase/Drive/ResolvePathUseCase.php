@@ -5,6 +5,7 @@ namespace App\UseCase\Drive;
 use App\Exception\NullPointerException;
 use App\Repository\Authentication\AccessTokenRepository;
 use App\Service\DriveService;
+use App\Service\GoogleAuthService;
 use App\Service\GoogleClientBuilder\GoogleClientDirector;
 use Google\Exception;
 
@@ -12,8 +13,7 @@ readonly class ResolvePathUseCase
 {
     public function __construct(
         private DriveService $driveService,
-        private GoogleClientDirector $googleClientDirector,
-        private AccessTokenRepository $accessTokenRepository,
+        private GoogleAuthService  $googleAuthService,
     ) {}
 
     /**
@@ -30,8 +30,7 @@ readonly class ResolvePathUseCase
      */
     public function execute(string $path, string $accessToken): array
     {
-        $fullToken = $this->accessTokenRepository->find($accessToken);
-        $client = $this->googleClientDirector->makeClientWithAuthContext($fullToken->getRedirectUri());
+        $client = $this->googleAuthService->validateAccessToken($accessToken);
         return $this->driveService->resolvePath($path, $client);
     }
 }
