@@ -3,6 +3,8 @@
 namespace App\Service\GoogleClientBuilder;
 
 use Google\Exception;
+use Google\Service\Drive;
+use Google\Service\Sheets;
 use Google_Client;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
@@ -41,6 +43,7 @@ class DefaultGoogleClientDirector implements GoogleClientDirector
     public function makeClientWithAuthContext(string $redirectUri): Google_Client
     {
         $this->makeClient();
+        $this->client->getOAuth2Service();
         $this->client->setRedirectUri($redirectUri);
         $this->client->createAuthUrl();
 
