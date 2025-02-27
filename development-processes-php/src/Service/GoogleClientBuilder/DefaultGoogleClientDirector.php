@@ -36,8 +36,6 @@ class DefaultGoogleClientDirector implements GoogleClientDirector
         $this->client->setScopes($this->parameters->get('google_scopes'));
         $this->client->setAuthConfig($this->parameters->get('google_secrets'));
         $this->client->setAccessType($this->parameters->get('google_access_type'));
-        $this->client->setDeveloperKey("AIzaSyDvovtEBn_h-MVXjTC3w3cj6x-Hvww0fQQ");
-
 
         return $this->client;
     }
