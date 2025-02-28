@@ -3,8 +3,6 @@
 namespace App\Service\GoogleClientBuilder;
 
 use Google\Exception;
-use Google\Service\Drive;
-use Google\Service\Sheets;
 use Google_Client;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
