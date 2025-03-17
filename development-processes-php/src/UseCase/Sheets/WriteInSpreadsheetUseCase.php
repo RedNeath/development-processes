@@ -2,15 +2,22 @@
 
 namespace App\UseCase\Sheets;
 
-use App\Service\SpreadsheetsService;
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
 use App\Service\GoogleAuthService;
+use App\Service\Spreadsheets\Sheet;
+use App\Service\SpreadsheetsService;
+use Google\Exception;
 
-class WriteInSpreadsheetUseCase
+readonly class WriteInSpreadsheetUseCase
 {
     public function __construct(
         private SpreadsheetsService $spreadsheetsService,
-        private GoogleAuthService $googleAuthService,
-    ) {}
+        private GoogleAuthService   $googleAuthService,
+    )
+    {
+    }
 
     /**
      * Exécute le cas d'utilisation.
@@ -21,18 +28,20 @@ class WriteInSpreadsheetUseCase
      * @param array $data Les données sous forme de tableau.
      * @param string $accessToken Le token d'accès pour justifier l'authentification.
      *
-     * @return array Le nouveau token d'accès pour identifier l'utilisateur.
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé dans la base de données.
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
+     * @throws SpreadsheetNotFoundException Quand le fichier demandé n'est pas trouvé.
      */
     public function execute(string $spreadsheetUrl, string $sheetName, string $range, array $data, string $accessToken): void
     {
-        $realRange = "'".$sheetName."'!".$range;
-        $client = $this->googleAuthService->validateAccessToken($accessToken);
-
-        $this->spreadsheetsService->writeToRange(
-            $client,
-            $spreadsheetUrl,
-            $realRange,
+        $sheet = new Sheet(
+            $this->spreadsheetsService->extractSpreadsheetId($spreadsheetUrl),
+            "'" . $sheetName . "'!" . $range,
             $data
         );
+        $client = $this->googleAuthService->validateAccessToken($accessToken);
+
+        $this->spreadsheetsService->writeToRange($client, $sheet);
     }
 }

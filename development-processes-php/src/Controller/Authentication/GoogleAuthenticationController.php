@@ -26,7 +26,9 @@ class GoogleAuthenticationController extends AbstractController
         private readonly GenerateAuthUrlUseCase    $generateAuthUrlUseCase,
         private readonly GetAccessTokenUseCase     $getAccessTokenUseCase,
         private readonly RefreshAccessTokenUseCAse $refreshAccessTokenUseCase,
-    ) {}
+    )
+    {
+    }
 
 
     /**
