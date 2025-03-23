@@ -16,6 +16,14 @@ class PatouneUserRepository extends ServiceEntityRepository
         parent::__construct($registry, PatouneUser::class);
     }
 
+    public function getUserCount(): int
+    {
+        return $this->createQueryBuilder('p')
+            ->select('COUNT(p.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
     //    /**
     //     * @return PatouneUser[] Returns an array of PatouneUser objects
     //     */

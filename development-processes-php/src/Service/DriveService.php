@@ -2,6 +2,8 @@
 
 namespace App\Service;
 
+use App\Entity\PatouneUser;
+use App\Exception\UninitialisedAppSpaceException;
 use App\Service\DriveFiles\DriveFile;
 use Google\Service\Drive;
 use Google\Service\Exception;
@@ -37,6 +39,16 @@ class DriveService
     }
 
     /**
+     * Génère le nom de
+     * @param PatouneUser $pupil
+     * @return string
+     */
+    public function getPupilDirectoryName(PatouneUser $pupil): string
+    {
+        return "pupil-" . str_replace(" ", "-", $pupil->getName() . "-" . $pupil->getId());
+    }
+
+    /**
      * Renvoie la liste des fichiers présents à la racine du dossier Drive
      * spécifié dans la configuration de l'application.
      *
@@ -64,6 +76,36 @@ class DriveService
         }
 
         return $files;
+    }
+
+    /**
+     * Récupère le dossier pupils dans les fichiers de l'application.
+     *
+     * @param Google_Client $client Le client Google pour accéder au Drive.
+     *
+     * @return DriveFile Le dossier trouvé.
+     * @throws Exception Ne devrait jamais être levée.
+     * @throws UninitialisedAppSpaceException Si le dossier n'a pas pu être trouvé.
+     */
+    public function getPupilsDirectory(Google_Client $client): DriveFile
+    {
+        $this->initialiseDrive($client);
+        $rootId = $this->extractDocumentId(
+            $this->parameters->get('google_data_root')
+        );
+
+        $matchingFiles = $this->distantDriveService->files->listFiles(['q' => "'$rootId' in parents and name = 'pupils'"]);
+
+        if (count($matchingFiles['files']) === 0) {
+            throw new UninitialisedAppSpaceException("Le dossier pupils n'existe pas.");
+        }
+
+        return new DriveFile(
+            $matchingFiles['files'][0]['id'],
+            $matchingFiles['files'][0]['kind'],
+            $matchingFiles['files'][0]['mimeType'],
+            $matchingFiles['files'][0]['name'],
+        );
     }
 
 
@@ -113,5 +155,30 @@ class DriveService
         $file = $this->distantDriveService->files->create($distantFile);
 
         return new DriveFile($file['id'], $file['kind'], $file['mimeType'], $file['name']);
+    }
+
+    /**
+     * Crée l'espace personnalisé pour un stagiaire sur Google Drive.
+     *
+     * Cette méthode initialise le Google Drive via le client fourni, crée un répertoire
+     * spécifique pour le stagiaire dans le répertoire général des stagiaires, et y ajoute trois
+     * feuilles de calcul pour organiser les données du stagiaire (programmes, modules, exercices).
+     *
+     * @param Google_Client $client Le client Google utilisé pour interagir avec l'API Drive.
+     * @param PatouneUser $pupil Le stagiaire pour lequel créer l'espace.
+     *
+     * @throws Exception Si le fichier souhaité n'a pas pu être créé.
+     * @throws UninitialisedAppSpaceException Si le dossier des stagiaires n'a pas pu être trouvé.
+     */
+    public function createPupilSpace(Google_Client $client, PatouneUser $pupil): void
+    {
+        $this->initialiseDrive($client);
+
+        $pupilsDirectory = $this->getPupilsDirectory($client);
+        $pupilDirectory = $this->createDirectory($client, $pupilsDirectory->id, $this->getPupilDirectoryName($pupil));
+
+        $this->createSpreadsheet($client, $pupilDirectory->id, "programmes");
+        $this->createSpreadsheet($client, $pupilDirectory->id, "modules");
+        $this->createSpreadsheet($client, $pupilDirectory->id, "exercises");
     }
 }
