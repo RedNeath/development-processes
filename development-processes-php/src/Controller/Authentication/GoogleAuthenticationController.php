@@ -107,6 +107,13 @@ class GoogleAuthenticationController extends AbstractController
     )]
     public function getAccessToken(Request $request): JsonResponse
     {
+        // On doit vérifier trois choses ici :
+        // 1. Que la base de données contient au moins un utilisateur, sinon il
+        //    faut initialiser l'espace de l'application.
+        // 2. Que l'utilisateur qui vient de se connecter a déjà un profil, sinon
+        //    il faut demander ses informations à Google pour le lui créer.
+        // 3. Que le code d'accès fourni est bien correct.
+
         $accessToken = $this->getAccessTokenUseCase
             ->execute($request->query->get('redirect_uri'), $request->query->get('code'));
 

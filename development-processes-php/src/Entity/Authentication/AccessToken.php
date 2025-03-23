@@ -2,6 +2,7 @@
 
 namespace App\Entity\Authentication;
 
+use App\Entity\PatouneUser;
 use App\Repository\Authentication\AccessTokenRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -30,6 +31,10 @@ class AccessToken
 
     #[ORM\Column(length: 255)]
     private ?string $redirectUri = null;
+
+    #[ORM\ManyToOne(inversedBy: 'accessTokens')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?PatouneUser $patouneUser = null;
 
     public function getAccessToken(): ?string
     {
@@ -111,6 +116,18 @@ class AccessToken
     public function setRedirectUri(string $redirectUri): static
     {
         $this->redirectUri = $redirectUri;
+
+        return $this;
+    }
+
+    public function getPatouneUser(): ?PatouneUser
+    {
+        return $this->patouneUser;
+    }
+
+    public function setPatouneUser(?PatouneUser $patouneUser): static
+    {
+        $this->patouneUser = $patouneUser;
 
         return $this;
     }
