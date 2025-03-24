@@ -1,0 +1,64 @@
+[
+  {
+    "id": null,
+    "range": "'en'!A1:E4",
+    "data": [
+      [
+        "authentication.connectToGoogle",
+        "Connect to Google",
+        "Connect to Google",
+        " ",
+        "The first column is the ID of the translate; the second column contains the reference text, in English; and the third column is the translation in the language corresponding to the sheet name."
+      ],
+      [
+        "authentication.refreshToken",
+        "Refresh my authentication token",
+        "Refresh my authentication token",
+        " "
+      ],
+      [
+        "authentication.redirection.title",
+        "Redirection...",
+        "Redirection...",
+        " "
+      ],
+      [
+        "authentication.redirection.subtitle",
+        "You were successfully authentication. You are now being redirected to the home page",
+        "You were successfully authentication. You are now being redirected to the home page",
+        " "
+      ]
+    ]
+  },
+  {
+    "id": null,
+    "range": "'fr'!A1:E4",
+    "data": [
+      [
+        "authentication.connectToGoogle",
+        "Connect to Google",
+        "Se connecter à Google",
+        " ",
+        "The first column is the ID of the translate; the second column contains the reference text, in English; and the third column is the translation in the language corresponding to the sheet name."
+      ],
+      [
+        "authentication.refreshToken",
+        "Refresh my authentication token",
+        "Rafraîchir mon token de connexion",
+        " "
+      ],
+      [
+        "authentication.redirection.title",
+        "Redirection...",
+        "Redirection...",
+        " "
+      ],
+      [
+        "authentication.redirection.subtitle",
+        "You were successfully authentication. You are now being redirected to the home page",
+        "Vous vous êtes connecté.e avec succès, vous allez être redirigé.e vers l'accueil du site dans un instant",
+        " "
+      ]
+    ]
+  }
+]

@@ -13,6 +13,7 @@ parameters:
     google_secrets: '%env(GOOGLE_SECRETS_PATH)%'
     google_access_type: '%env(GOOGLE_ACCESS_TYPE)%'
     google_access_token_expiry_safety_guard: '%env(int:GOOGLE_ACCESS_TOKEN_EXPIRY_SAFETY_GUARD)%'
+    google_data_root: '%env(GOOGLE_DATA_ROOT)%'
 
 services:
     # default configuration for services in *this* file

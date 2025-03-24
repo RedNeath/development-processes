@@ -1,0 +1,24 @@
+[
+  {
+    "id": null,
+    "range": "'Sample programme'!A1:D4",
+    "data": [
+      [
+        "Person in charge:",
+        "Sample profile",
+        " ",
+        "Change the person responsible for the programme by editing the B1 cell. Persons in charge are identified via the sheet name in the \"profiles\" spreadsheet."
+      ],
+      [],
+      [
+        "Modules",
+        " ",
+        " ",
+        "Add more modules by simply creating new lines below. Modules are identified via the sheet name in the \"modules\" spreadsheet."
+      ],
+      [
+        "Sample module"
+      ]
+    ]
+  }
+]

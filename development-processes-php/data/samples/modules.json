@@ -1,0 +1,24 @@
+[
+  {
+    "id": null,
+    "range": "'Sample module'!A1:D4",
+    "data": [
+      [
+        "Illustration:",
+        "http://www.clipartbest.com/cliparts/4i9/LGE/4i9LGE74T.png",
+        " ",
+        "Change the illustration of the module by editing the B1 cell. The cell must contain a direct link to the illustration you want to use. Images stored in the drive are not yet supported."
+      ],
+      [],
+      [
+        "Exercises:",
+        " ",
+        " ",
+        "Add more exercises by simply creating new lines below. Exercises are identified via the sheet name in the \"exercises\" spreadsheet."
+      ],
+      [
+        "Sample exercise"
+      ]
+    ]
+  }
+]

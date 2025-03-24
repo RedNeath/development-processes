@@ -1,0 +1,56 @@
+[
+  {
+    "id": null,
+    "range": "'Sample profile'!A1:D10",
+    "data": [
+      [
+        "Names:",
+        "John Doe",
+        " "
+      ],
+      [
+        "Position:",
+        "CEO",
+        " "
+      ],
+      [
+        "Email:",
+        "john.doe@sample-organisation.org",
+        " "
+      ],
+      [
+        "Phone number:",
+        "0255555555",
+        " ",
+        "The format here is free."
+      ],
+      [
+        "Profile picture:",
+        "https://www.pngall.com/wp-content/uploads/5/Profile-Transparent.png",
+        " ",
+        "Change the profile picture by editing the B5 cell. The cell must contain a direct link to the picture you want to use. Images stored in the drive are not yet supported."
+      ],
+      [
+        "Website:",
+        "https://example.com",
+        " "
+      ],
+      [
+        "Biography:",
+        "I am ..., I like ..., etc, etc...",
+        " "
+      ],
+      [],
+      [
+        "Links:",
+        " ",
+        " ",
+        "Add more social media links by simply creating new lines below. The first column should contain the name of the link, and the second the actual link."
+      ],
+      [
+        "LinkedIn",
+        "https://fr.linkedin.com/in/john-doe-725642253"
+      ]
+    ]
+  }
+]
