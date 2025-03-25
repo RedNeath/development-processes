@@ -3,7 +3,10 @@
 namespace App\Service;
 
 use App\Entity\PatouneUser;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
+use App\Exception\UninitialisedPupilSpaceException;
 use App\Service\DriveFiles\DriveFile;
 use Google\Service\Drive;
 use Google\Service\Exception;
@@ -98,6 +101,51 @@ class DriveService
 
         if (count($matchingFiles['files']) === 0) {
             throw new UninitialisedAppSpaceException("Le dossier pupils n'existe pas.");
+        }
+
+        return new DriveFile(
+            $matchingFiles['files'][0]['id'],
+            $matchingFiles['files'][0]['kind'],
+            $matchingFiles['files'][0]['mimeType'],
+            $matchingFiles['files'][0]['name'],
+        );
+    }
+
+    public function getPupilDirectory(Google_Client $client, PatouneUser $pupil): DriveFile
+    {
+        $this->initialiseDrive($client);
+        $pupilsDirectoryId = $this->getPupilsDirectory($client)->id;
+        $pupilDirectoryName = $this->getPupilDirectoryName($pupil);
+
+        $matchingFiles = $this->distantDriveService->files
+            ->listFiles(['q' => "'$pupilsDirectoryId' in parents and name = '$pupilDirectoryName'"]);
+
+        if (count($matchingFiles['files']) === 0) {
+            throw new UninitialisedPupilSpaceException("Le stagiaire n'a pas d'espace initialisé");
+        }
+
+        return new DriveFile(
+            $matchingFiles['files'][0]['id'],
+            $matchingFiles['files'][0]['kind'],
+            $matchingFiles['files'][0]['mimeType'],
+            $matchingFiles['files'][0]['name'],
+        );
+    }
+
+    public function getPupilFile(Google_Client $client, PatouneUser $pupil, string $fileName): DriveFile
+    {
+        $this->initialiseDrive($client);
+        $pupilDirectoryId = $this->getPupilDirectory($client, $pupil)->id;
+
+        $query = "'$pupilDirectoryId' in parents and name = '$fileName'";
+        $matchingFiles = $this->distantDriveService->files
+            ->listFiles(['q' => $query]);
+
+        if (count($matchingFiles['files']) === 0) {
+            throw new SpreadsheetNotFoundException(
+                "Le fichier de l'élève n'a pas pu être trouvé.",
+                $query
+            );
         }
 
         return new DriveFile(

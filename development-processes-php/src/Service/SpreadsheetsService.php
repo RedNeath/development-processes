@@ -88,6 +88,17 @@ class SpreadsheetsService
         return $spreadsheet;
     }
 
+    public function containsSheet(array $sheets, string $sheetName): bool
+    {
+        foreach ($sheets as $sheet) {
+            if ($sheet->getProperties()->title === $sheetName) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /**
      * Extrait l'identifiant du fichier Google Sheets depuis son url de partage.
      *
