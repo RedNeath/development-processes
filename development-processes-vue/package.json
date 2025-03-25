@@ -13,6 +13,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@headlessui/vue": "^1.7.23",
+    "@heroicons/vue": "^2.2.0",
     "@tailwindcss/vite": "^4.0.6",
     "axios": "^1.7.8",
     "tailwindcss": "^4.0.6",

@@ -5,6 +5,7 @@ export const fr = {
   },
   authentication: {
     connectToGoogle: 'Se connecter à Google',
+    startWithGoogle: 'Démarrer en se connectant à Google',
     refreshToken: 'Rafraîchir mon token de connexion',
     redirection: {
       title: 'Redirection...',
@@ -12,4 +13,8 @@ export const fr = {
         "Vous vous êtes connecté.e avec succès, vous allez être redirigé.e vers l'accueil du site dans un instant",
     },
   },
+  hero: {
+    title: 'Une petite patte pour l\'éducation, une grande patoune pour l\'humanité.',
+    subtitle: 'Grâce au Patoune projekt, mettez au point tout un programme de cours et formez vos élèves en un rien de temps !'
+  }
 };
