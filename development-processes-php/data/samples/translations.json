@@ -11,12 +11,6 @@
         "The first column is the ID of the translate; the second column contains the reference text, in English; and the third column is the translation in the language corresponding to the sheet name."
       ],
       [
-        "authentication.startWithGoogle",
-        "Start by logging in with Google",
-        "Start by logging in with Google",
-        " "
-      ],
-      [
         "authentication.refreshToken",
         "Refresh my authentication token",
         "Refresh my authentication token",
@@ -33,18 +27,6 @@
         "You were successfully authentication. You are now being redirected to the home page",
         "You were successfully authentication. You are now being redirected to the home page",
         " "
-      ],
-      [
-        "hero.title",
-        "A small paw for education, a great patoune for humanity",
-        "A small paw for education, a great patoune for humanity",
-        " "
-      ],
-      [
-        "hero.subtitle",
-        "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
-        "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
-        " "
       ]
     ]
   },
@@ -58,12 +40,6 @@
         "Se connecter à Google",
         " ",
         "The first column is the ID of the translate; the second column contains the reference text, in English; and the third column is the translation in the language corresponding to the sheet name."
-      ],
-      [
-        "authentication.startWithGoogle",
-        "Start by logging in with Google",
-        "Démarrer en se connectant à Google",
-        " "
       ],
       [
         "authentication.refreshToken",
@@ -81,18 +57,6 @@
         "authentication.redirection.subtitle",
         "You were successfully authentication. You are now being redirected to the home page",
         "Vous vous êtes connecté.e avec succès, vous allez être redirigé.e vers l'accueil du site dans un instant",
-        " "
-      ],
-      [
-        "hero.title",
-        "A small paw for education, a great patoune for humanity",
-        "Une petite patte pour l'éducation, une grande patoune pour l'humanité.",
-        " "
-      ],
-      [
-        "hero.subtitle",
-        "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
-        "Grâce au Patoune projekt, mettez au point tout un programme de cours et formez vos élèves en un rien de temps !",
         " "
       ]
     ]
