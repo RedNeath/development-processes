@@ -2,6 +2,8 @@
 
 namespace App\Service;
 
+use App\Entity\PatouneUser;
+use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
 use App\Service\DriveFiles\DriveFile;
 use App\Service\Spreadsheets\Sheet;
@@ -9,6 +11,7 @@ use Google\Service\Exception;
 use Google\Service\Sheets;
 use Google\Service\Sheets\BatchUpdateSpreadsheetRequest;
 use Google\Service\Sheets\Request as SheetsRequest;
+use Google\Service\Sheets\Sheet as GoogleSheet;
 use Google\Service\Sheets\Spreadsheet;
 use Google\Service\Sheets\ValueRange;
 use Google_Client;
@@ -19,6 +22,12 @@ class SpreadsheetsService
      * NE PAS UTILISER DIRECTEMENT ! PASSER PAR LA MÉTHODE getSheetService() !
      */
     private ?Sheets $distantSheetService = null;
+
+    public function __construct(
+        private readonly DriveService $driveService,
+    )
+    {
+    }
 
     /**
      * Sorte d'imitation du patron singleton, mais pour l'attribut distantSheetService.
@@ -54,17 +63,22 @@ class SpreadsheetsService
         $spreadsheetData = [];
 
         foreach ($spreadsheet->getSheets() as $sheet) {
-            $sheetTitle = $sheet->getProperties()->title;
-            $range = "'" . $sheetTitle . "'!A:ZZ";
-
-            $response = $this->getSheetService($client)
-                ->spreadsheets_values
-                ->get($spreadsheet->getSpreadsheetId(), $range);
-
-            $spreadsheetData[$sheetTitle] = ['range' => 'A:ZZ', 'data' => $response->getValues()];
+            $spreadsheetData[$sheet->getProperties()->title] = $this->readSheetData($client, $sheet, $spreadsheetId);
         }
 
         return $spreadsheetData;
+    }
+
+    public function readSheetData(Google_Client $client, GoogleSheet $sheet, string $spreadsheetId): array
+    {
+        $sheetTitle = $sheet->getProperties()->title;
+        $range = "'" . $sheetTitle . "'!A:ZZ";
+
+        $sheetData = $this->getSheetService($client)
+            ->spreadsheets_values
+            ->get($spreadsheetId, $range);
+
+        return ['range' => 'A:ZZ', 'data' => $sheetData->getValues()];
     }
 
     /**
@@ -88,6 +102,16 @@ class SpreadsheetsService
         return $spreadsheet;
     }
 
+    public function getRootSpreadsheet(Google_Client $client, string $spreadsheetName): Spreadsheet
+    {
+        return $this->getSpreadsheet($client, $this->driveService->getRootItem($client, $spreadsheetName)->id);
+    }
+
+    public function getUserSpreadsheet(Google_Client $client, PatouneUser $patouneUser, string $spreadsheetName): Spreadsheet
+    {
+        return $this->getSpreadsheet($client, $this->driveService->getPupilFile($client, $patouneUser, $spreadsheetName)->id);
+    }
+
     public function containsSheet(array $sheets, string $sheetName): bool
     {
         foreach ($sheets as $sheet) {
@@ -97,6 +121,31 @@ class SpreadsheetsService
         }
 
         return false;
+    }
+
+    public function getSheet(array $sheets, string $sheetName): GoogleSheet
+    {
+        foreach ($sheets as $sheet) {
+            if ($sheet->getProperties()->title === $sheetName) {
+                return $sheet;
+            }
+        }
+
+        throw new NullPointerException("Sheet not found", $sheetName);
+    }
+
+    public function getGreatestSheetId(array $sheets): int
+    {
+        $maxId = 0;
+
+        foreach ($sheets as $sheet) {
+            $sheetId = $sheet->getProperties()->sheetId;
+            if ($sheetId > $maxId) {
+                $maxId = $sheetId;
+            }
+        }
+
+        return $maxId;
     }
 
     /**
@@ -120,17 +169,17 @@ class SpreadsheetsService
      *
      * @throws Exception Ne devrait jamais arriver.
      */
-    public function createSheets(Google_Client $client, array $sheets): void
+    public function createSheets(Google_Client $client, array $sheets, int $startIndex = 0): void
     {
         $requests = [];
 
-        foreach ($sheets as $index => $sheet) {
-            $sheetId = $index + 1; // Assigner un ID unique à chaque feuille
+        foreach ($sheets as $sheet) {
+            $startIndex++; // Assigner un ID unique à chaque feuille
             $requests[] = new SheetsRequest([
                 'addSheet' => [
                     'properties' => [
-                        'title' => explode("'", $sheet->range)[1],
-                        'sheetId' => $sheetId,
+                        'title' => $sheet->getName(),
+                        'sheetId' => $startIndex,
                     ],
                 ],
             ]);

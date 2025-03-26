@@ -14,4 +14,9 @@ class Sheet
         $this->range = $range;
         $this->data = $data;
     }
+
+    public function getName(): string
+    {
+        return explode("'", $this->range)[1];
+    }
 }

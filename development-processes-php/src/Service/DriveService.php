@@ -3,7 +3,6 @@
 namespace App\Service;
 
 use App\Entity\PatouneUser;
-use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
 use App\Exception\UninitialisedPupilSpaceException;
@@ -23,9 +22,13 @@ class DriveService
     {
     }
 
-    public function initialiseDrive(Google_Client $client): void
+    public function getDistantDriveService(Google_Client $client): Drive
     {
-        $this->distantDriveService = new Drive($client);
+        if (null === $this->distantDriveService) {
+            $this->distantDriveService = new Drive($client);
+        }
+
+        return $this->distantDriveService;
     }
 
     /**
@@ -63,12 +66,11 @@ class DriveService
     public function listRootFiles(Google_Client $client): array
     {
         $files = [];
-        $this->initialiseDrive($client);
         $rootId = $this->extractDocumentId(
             $this->parameters->get('google_data_root')
         );
 
-        $rootDirectoryFiles = $this->distantDriveService->files->listFiles(['q' => "'$rootId' in parents"]);
+        $rootDirectoryFiles = $this->getDistantDriveService($client)->files->listFiles(['q' => "'$rootId' in parents"]);
         foreach ($rootDirectoryFiles['files'] as $rootDirectoryFile) {
             $files[] = new DriveFile(
                 $rootDirectoryFile['id'],
@@ -79,6 +81,26 @@ class DriveService
         }
 
         return $files;
+    }
+
+    public function getRootItem(Google_Client $client, string $itemName): DriveFile
+    {
+        $rootId = $this->extractDocumentId(
+            $this->parameters->get('google_data_root')
+        );
+
+        $matchingFiles = $this->getDistantDriveService($client)->files->listFiles(['q' => "'$rootId' in parents and name = '$itemName'"]);
+
+        if (count($matchingFiles['files']) === 0) {
+            throw new UninitialisedAppSpaceException("L'élément $itemName n'existe pas.");
+        }
+
+        return new DriveFile(
+            $matchingFiles['files'][0]['id'],
+            $matchingFiles['files'][0]['kind'],
+            $matchingFiles['files'][0]['mimeType'],
+            $matchingFiles['files'][0]['name'],
+        );
     }
 
     /**
@@ -92,32 +114,15 @@ class DriveService
      */
     public function getPupilsDirectory(Google_Client $client): DriveFile
     {
-        $this->initialiseDrive($client);
-        $rootId = $this->extractDocumentId(
-            $this->parameters->get('google_data_root')
-        );
-
-        $matchingFiles = $this->distantDriveService->files->listFiles(['q' => "'$rootId' in parents and name = 'pupils'"]);
-
-        if (count($matchingFiles['files']) === 0) {
-            throw new UninitialisedAppSpaceException("Le dossier pupils n'existe pas.");
-        }
-
-        return new DriveFile(
-            $matchingFiles['files'][0]['id'],
-            $matchingFiles['files'][0]['kind'],
-            $matchingFiles['files'][0]['mimeType'],
-            $matchingFiles['files'][0]['name'],
-        );
+        return $this->getRootItem($client, "pupils");
     }
 
     public function getPupilDirectory(Google_Client $client, PatouneUser $pupil): DriveFile
     {
-        $this->initialiseDrive($client);
         $pupilsDirectoryId = $this->getPupilsDirectory($client)->id;
         $pupilDirectoryName = $this->getPupilDirectoryName($pupil);
 
-        $matchingFiles = $this->distantDriveService->files
+        $matchingFiles = $this->getDistantDriveService($client)->files
             ->listFiles(['q' => "'$pupilsDirectoryId' in parents and name = '$pupilDirectoryName'"]);
 
         if (count($matchingFiles['files']) === 0) {
@@ -134,11 +139,10 @@ class DriveService
 
     public function getPupilFile(Google_Client $client, PatouneUser $pupil, string $fileName): DriveFile
     {
-        $this->initialiseDrive($client);
         $pupilDirectoryId = $this->getPupilDirectory($client, $pupil)->id;
 
         $query = "'$pupilDirectoryId' in parents and name = '$fileName'";
-        $matchingFiles = $this->distantDriveService->files
+        $matchingFiles = $this->getDistantDriveService($client)->files
             ->listFiles(['q' => $query]);
 
         if (count($matchingFiles['files']) === 0) {
@@ -169,14 +173,12 @@ class DriveService
      */
     public function createSpreadsheet(Google_Client $client, string $parentDirectoryId, string $spreadsheetName): DriveFile
     {
-        $this->initialiseDrive($client);
-
         $distantFile = new Drive\DriveFile();
         $distantFile->setName($spreadsheetName);
         $distantFile->setMimeType("application/vnd.google-apps.spreadsheet");
         $distantFile->setParents([$parentDirectoryId]);
 
-        $file = $this->distantDriveService->files->create($distantFile);
+        $file = $this->getDistantDriveService($client)->files->create($distantFile);
 
         return new DriveFile($file['id'], $file['kind'], $file['mimeType'], $file['name']);
     }
@@ -193,14 +195,12 @@ class DriveService
      */
     public function createDirectory(Google_Client $client, string $parentDirectoryId, string $directoryName): DriveFile
     {
-        $this->initialiseDrive($client);
-
         $distantFile = new Drive\DriveFile();
         $distantFile->setName($directoryName);
         $distantFile->setMimeType("application/vnd.google-apps.folder");
         $distantFile->setParents([$parentDirectoryId]);
 
-        $file = $this->distantDriveService->files->create($distantFile);
+        $file = $this->getDistantDriveService($client)->files->create($distantFile);
 
         return new DriveFile($file['id'], $file['kind'], $file['mimeType'], $file['name']);
     }
