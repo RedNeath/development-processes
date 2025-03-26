@@ -36,7 +36,7 @@ readonly class ProgressionService
             if (!$this->spreadsheetsService->containsSheet($userModulesSpreadsheet->getSheets(), $module[0])) {
                 $userModuleSheet = new Sheet(
                     $userModulesSpreadsheet->spreadsheetId,
-                    "'$module[0]'!A:B",
+                    "'$module[0]'!A1:B999",
                     []
                 );
 
@@ -49,7 +49,8 @@ readonly class ProgressionService
                 $this->copyModuleExercisesWithProgression($client, $patouneUser, $moduleSheet, $rootModulesSpreadsheet->getSpreadsheetId(), $userModuleSheet);
             }
 
-            $userProgrammeSheet->range = "'$module[0]'!A:B";
+            $sheetName = $userProgrammeSheet->getName();
+            $userProgrammeSheet->range = "'$sheetName'!A1:B999";
             $userProgrammeSheet->data[] = ["$module[0]", "Yet to be done"];
             $this->spreadsheetsService->writeToRange($client, $userProgrammeSheet);
         }
@@ -72,18 +73,23 @@ readonly class ProgressionService
             $userExercisesSpreadsheet = $this->spreadsheetsService->getUserSpreadsheet($client, $patouneUser, "exercises");
 
             if (!$this->spreadsheetsService->containsSheet($userExercisesSpreadsheet->getSheets(), $exercise[0])) {
+                $sheet = new Sheet(
+                    $userExercisesSpreadsheet->spreadsheetId,
+                    "'$exercise[0]'!A1:B999",
+                    [["Status:", "Yet to be done"]]
+                );
+
                 $this->spreadsheetsService->createSheets(
                     $client,
-                    [new Sheet(
-                        $userExercisesSpreadsheet->spreadsheetId,
-                        "'$exercise[0]'!A:B",
-                        [["Status:", "Yet to be done"]]
-                    )],
+                    [$sheet],
                     $this->spreadsheetsService->getGreatestSheetId($userExercisesSpreadsheet->getSheets())
                 );
+
+                $this->spreadsheetsService->writeToRange($client, $sheet);
             }
 
-            $userModuleSheet->range = "'$exercise[0]'!A:B";
+            $sheetName = $userModuleSheet->getName();
+            $userModuleSheet->range = "'$sheetName'!A1:B999";
             $userModuleSheet->data[] = ["$exercise[0]", "Yet to be done"];
             $this->spreadsheetsService->writeToRange($client, $userModuleSheet);
         }

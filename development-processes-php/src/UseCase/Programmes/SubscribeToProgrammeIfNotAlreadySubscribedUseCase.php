@@ -35,7 +35,7 @@ readonly class SubscribeToProgrammeIfNotAlreadySubscribedUseCase
         if (!$this->spreadsheetsService->containsSheet($userProgrammesSpreadsheet->getSheets(), $subscribingProgrammeName)) {
             $userProgrammeSheet = new Sheet(
                 $userProgrammesSpreadsheet->getSpreadsheetId(),
-                "'$subscribingProgrammeName'!A:B",
+                "'$subscribingProgrammeName'!A1:B999",
                 []
             );
 
