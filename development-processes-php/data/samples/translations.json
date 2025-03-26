@@ -45,6 +45,36 @@
         "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
         "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
         " "
+      ],
+      [
+        "programmes.subscribe.hint",
+        "Click me to subscribe to the programme you typed",
+        "Click me to subscribe to the programme you typed",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.name",
+        "Name",
+        "Name",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.actionLabel",
+        "View",
+        "View",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.emptySet",
+        "Empty set",
+        "Empty set",
+        " "
       ]
     ]
   },
@@ -93,6 +123,36 @@
         "hero.subtitle",
         "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
         "Grâce au Patoune projekt, mettez au point tout un programme de cours et formez vos élèves en un rien de temps !",
+        " "
+      ],
+      [
+        "programmes.subscribe.hint",
+        "Click me to subscribe to the programme you typed",
+        "Cliquez pour ajouter le programme entrée à la liste de vos programmes",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.name",
+        "Name",
+        "Nom",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.actionLabel",
+        "View",
+        "Consulter",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.emptySet",
+        "Empty set",
+        "Aucun programme",
         " "
       ]
     ]
