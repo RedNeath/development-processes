@@ -4,17 +4,20 @@ import {
   getRefreshGoogleAccessToken,
   isConnected,
 } from '@/services/GoogleAuthenticationService.js';
-import { subscribeToProgramme } from '@/services/ProgrammesService';
+import { subscribeToProgramme, listSubscribedProgrammes } from '@/services/ProgrammesService';
 import ProgrammeSubscriptionField from '@/components/ProgrammeSubscriptionField.vue';
+import ProgrammeTable from '@/components/ProgrammeTable.vue';
 
 export default {
   components: {
     ProgrammeSubscriptionField,
+    ProgrammeTable,
   },
 
   data() {
     return {
       accessToken: localStorage.getItem('access_token'),
+      subscribedProgrammes: [], // ne pas initialiser à null !
     };
   },
 
@@ -36,6 +39,11 @@ export default {
       this.accessToken = localStorage.getItem('access_token');
     },
   },
+
+  mounted() {
+    listSubscribedProgrammes()
+      .then(pgs => this.subscribedProgrammes = pgs);
+  }
 };
 </script>
 
@@ -73,6 +81,7 @@ export default {
 
       <div v-if="connected" id="actions">
         <ProgrammeSubscriptionField @try-subscribe="pgrm => subscribeToProgramme(pgrm)" />
+        <ProgrammeTable :programmes="subscribedProgrammes" />
       </div>
     </div>
   </main>
