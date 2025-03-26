@@ -16,5 +16,16 @@ export const fr = {
   hero: {
     title: 'Une petite patte pour l\'éducation, une grande patoune pour l\'humanité.',
     subtitle: 'Grâce au Patoune projekt, mettez au point tout un programme de cours et formez vos élèves en un rien de temps !'
+  },
+  programmes: {
+    subscribe: {
+      hint: 'Cliquez pour ajouter le programme entrée à la liste de vos programmes',
+      table: {
+        name: 'Nom',
+        actions: '',
+        actionLabel: 'Consulter',
+        emptySet: 'Aucun programme.'
+      }
+    }
   }
 };

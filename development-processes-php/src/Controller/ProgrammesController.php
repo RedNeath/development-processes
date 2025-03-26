@@ -2,9 +2,13 @@
 
 namespace App\Controller;
 
+use App\Dto\ProgrammeDto;
 use App\UseCase\Programmes\SubscribeToProgrammeIfNotAlreadySubscribedUseCase;
+use App\UseCase\Programmes\ListSubscribedProgrammesUseCase;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
+use OpenApi\Attributes\Items;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,6 +20,7 @@ class ProgrammesController extends AbstractController
 {
     public function __construct(
         private readonly SubscribeToProgrammeIfNotAlreadySubscribedUseCase $subscribeToProgrammeIfNotAlreadySubscribedUseCase,
+        private readonly ListSubscribedProgrammesUseCase $listSubscribedProgrammesUseCase,
     )
     {
     }
@@ -45,5 +50,38 @@ class ProgrammesController extends AbstractController
         $this->subscribeToProgrammeIfNotAlreadySubscribedUseCase->execute($accessToken, $programmeName);
 
         return $this->json(null, Response::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * Récupère la liste des programmes auxquels l'utilisateur identifié est inscrit.
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/programmes/subscribed',
+        name: 'list_subscribed_programmes',
+        methods: ['GET']
+    )]
+    #[OA\Response(
+        response: Response::HTTP_OK,
+        description: 'La liste des programmes auxquels l\'utilisateur est inscrit',
+        content: new OA\JsonContent(
+            type: 'array',
+            items: new Items(
+                ref: new Model(type: ProgrammeDto::class)
+            )
+        )
+    )]
+    public function listSubscribedProgrammes(Request $request): JsonResponse
+    {
+        $accessToken = $request->headers->get('x-authorization');
+
+        $programmes = $this->listSubscribedProgrammesUseCase->execute($accessToken);
+
+        $programmesOutput = [];
+        foreach ($programmes as $programme) {
+            $programmesOutput[] = new ProgrammeDto($programme->getProperties()->getTitle());
+        }
+
+        return $this->json($programmesOutput, Response::HTTP_OK);
     }
 }
