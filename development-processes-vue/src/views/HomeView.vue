@@ -4,8 +4,14 @@ import {
   getRefreshGoogleAccessToken,
   isConnected,
 } from '@/services/GoogleAuthenticationService.js';
+import { subscribeToProgramme } from '@/services/ProgrammesService';
+import ProgrammeSubscriptionField from '@/components/ProgrammeSubscriptionField.vue';
 
 export default {
+  components: {
+    ProgrammeSubscriptionField,
+  },
+
   data() {
     return {
       accessToken: localStorage.getItem('access_token'),
@@ -17,6 +23,8 @@ export default {
   },
 
   methods: {
+    subscribeToProgramme,
+    
     async connectToGoogle() {
       let auth = await getGoogleAuthenticationUrl();
       window.location.href = auth.authenticationUrl;
@@ -62,6 +70,10 @@ export default {
             : 'null'
         }}
       </p>
+
+      <div v-if="connected" id="actions">
+        <ProgrammeSubscriptionField @try-subscribe="pgrm => subscribeToProgramme(pgrm)" />
+      </div>
     </div>
   </main>
 </template>
