@@ -217,6 +217,23 @@ class SpreadsheetsService
         $this->getSheetService($client)->spreadsheets->batchUpdate($spreadsheet->id, $batchUpdateRequest);
     }
 
+    public function deleteSheet(Google_Client $client, Spreadsheet $spreadsheet, GoogleSheet $sheet): void
+    {
+        $requests = [
+            new SheetsRequest([
+                'deleteSheet' => [
+                    'sheetId' => $sheet->getProperties()->sheetId,
+                ],
+            ]),
+        ];
+
+        $batchUpdateRequest = new BatchUpdateSpreadsheetRequest([
+            'requests' => $requests,
+        ]);
+
+        $this->getSheetService($client)->spreadsheets->batchUpdate($spreadsheet->getSpreadsheetId(), $batchUpdateRequest);
+    }
+
     /**
      * Écrit les valeurs données à la range donnée dans le fichier Google Sheets
      * spécifié.

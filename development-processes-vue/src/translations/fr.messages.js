@@ -24,6 +24,7 @@ export const fr = {
         name: 'Nom',
         actions: '',
         actionLabel: 'Consulter',
+        unsubscribe: 'Arrêter',
         emptySet: 'Aucun programme.'
       }
     }

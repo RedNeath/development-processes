@@ -71,6 +71,12 @@
         " "
       ],
       [
+        "programmes.subscribe.table.unsubscribe",
+        "Unsubscribe",
+        "Unsubscribe",
+        " "
+      ],
+      [
         "programmes.subscribe.table.emptySet",
         "Empty set",
         "Empty set",
@@ -147,6 +153,12 @@
         "programmes.subscribe.table.actionLabel",
         "View",
         "Consulter",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.unsubscribe",
+        "Unsubscribe",
+        "Arrêter",
         " "
       ],
       [

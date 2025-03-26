@@ -4,7 +4,7 @@ import {
   getRefreshGoogleAccessToken,
   isConnected,
 } from '@/services/GoogleAuthenticationService.js';
-import { subscribeToProgramme, listSubscribedProgrammes } from '@/services/ProgrammesService';
+import {listSubscribedProgrammes, subscribeToProgramme, unsubscribeFromProgramme} from '@/services/ProgrammesService';
 import ProgrammeSubscriptionField from '@/components/ProgrammeSubscriptionField.vue';
 import ProgrammeTable from '@/components/ProgrammeTable.vue';
 
@@ -27,7 +27,8 @@ export default {
 
   methods: {
     subscribeToProgramme,
-    
+    unsubscribeFromProgramme,
+
     async connectToGoogle() {
       let auth = await getGoogleAuthenticationUrl();
       window.location.href = auth.authenticationUrl;
@@ -55,7 +56,7 @@ export default {
         @click="connectToGoogle"
         class="flex items-center text-gray-900 bg-white border-1 border-gray-200 transition duration-100 ease-in-out rounded-lg my-2 px-4 py-2 cursor-pointer antialiased shadow-2xs hover:bg-gray-50 dark:text-white dark:bg-gray-900 dark:border-gray-700 dark:hover:bg-gray-800 focus:ring-4 focus:ring-blue-500/25"
       >
-        <img src="../assets/google_128.png" class="size-4 mr-2" alt="google_logo" />
+        <img src="../assets/google_128.png" class="size-4 mr-2" alt="google_logo"/>
         <span>{{ $t('authentication.connectToGoogle') }}</span>
       </button>
       <button
@@ -80,8 +81,8 @@ export default {
       </p>
 
       <div v-if="connected" id="actions">
-        <ProgrammeSubscriptionField @try-subscribe="pgrm => subscribeToProgramme(pgrm)" />
-        <ProgrammeTable :programmes="subscribedProgrammes" />
+        <ProgrammeSubscriptionField @try-subscribe="pgrm => subscribeToProgramme(pgrm)"/>
+        <ProgrammeTable :programmes="subscribedProgrammes" @unsubscribe="pgrm => unsubscribeFromProgramme(pgrm.name)"/>
       </div>
     </div>
   </main>

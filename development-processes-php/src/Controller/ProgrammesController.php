@@ -3,8 +3,9 @@
 namespace App\Controller;
 
 use App\Dto\ProgrammeDto;
-use App\UseCase\Programmes\SubscribeToProgrammeIfNotAlreadySubscribedUseCase;
 use App\UseCase\Programmes\ListSubscribedProgrammesUseCase;
+use App\UseCase\Programmes\SubscribeToProgrammeIfNotAlreadySubscribedUseCase;
+use App\UseCase\Programmes\UnsubscribeFromProgrammeIfSubscribedUseCase;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -20,7 +21,8 @@ class ProgrammesController extends AbstractController
 {
     public function __construct(
         private readonly SubscribeToProgrammeIfNotAlreadySubscribedUseCase $subscribeToProgrammeIfNotAlreadySubscribedUseCase,
-        private readonly ListSubscribedProgrammesUseCase $listSubscribedProgrammesUseCase,
+        private readonly UnsubscribeFromProgrammeIfSubscribedUseCase       $unsubscribeFromProgrammeIfSubscribedUseCase,
+        private readonly ListSubscribedProgrammesUseCase                   $listSubscribedProgrammesUseCase,
     )
     {
     }
@@ -48,6 +50,33 @@ class ProgrammesController extends AbstractController
         $accessToken = $request->headers->get('x-authorization');
 
         $this->subscribeToProgrammeIfNotAlreadySubscribedUseCase->execute($accessToken, $programmeName);
+
+        return $this->json(null, Response::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * Permet à l'utilisateur connecté de retirer un programme de sa liste de programmes suivis
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/programmes/{programmeName}/unsubscribe',
+        name: 'unsubscribe_from_programme',
+        methods: ['DELETE']
+    )]
+    #[OA\PathParameter(
+        name: 'programmeName',
+        description: 'Le nom du programme duquel l\'utilisateur souhaite se désabonner',
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NO_CONTENT,
+        description: 'Le programme a été retiré de la liste des programmes suivis avec succès',
+    )]
+    public function unsubscribeFromProgramme(Request $request, string $programmeName): JsonResponse
+    {
+        $accessToken = $request->headers->get('x-authorization');
+
+        $this->unsubscribeFromProgrammeIfSubscribedUseCase->execute($accessToken, $programmeName);
 
         return $this->json(null, Response::HTTP_NO_CONTENT);
     }
