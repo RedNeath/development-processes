@@ -28,5 +28,14 @@ export const fr = {
         emptySet: 'Aucun programme.'
       }
     }
+  },
+  exercises: {
+    table: {
+      name: 'Nom',
+      progressState: 'Avancement',
+      actions: '',
+      actionLabel: 'Commencer',
+      emptySet: 'Aucun exercice.'
+    }
   }
 };
