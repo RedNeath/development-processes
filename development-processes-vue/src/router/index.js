@@ -25,6 +25,11 @@ const router = createRouter({
     },
 
     {
+      path: '/programmes/:programmeName',
+      name: 'programmeDetails',
+      component: () => import('@/components/ModuleView.vue'),
+    },
+    {
       path: '/modules/:moduleName',
       name: 'moduleDetails',
       component: () => import('@/views/ModuleDetailsView.vue'),
