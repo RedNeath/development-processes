@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Dto\DetailedExerciseDto;
+use App\UseCase\Exercises\CompleteExerciseUseCase;
 use App\UseCase\Exercises\GetExerciseDetailsUseCase;
 use App\UseCase\Exercises\StartExerciseUseCase;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -20,6 +21,7 @@ class ExercisesController extends AbstractController
     public function __construct(
         private readonly GetExerciseDetailsUseCase $getExerciseDetailsUseCase,
         private readonly StartExerciseUseCase      $startExerciseUseCase,
+        private readonly CompleteExerciseUseCase   $completeExerciseUseCase,
     )
     {
     }
@@ -82,6 +84,28 @@ class ExercisesController extends AbstractController
         $accessToken = $request->headers->get('x-authorization');
 
         $this->startExerciseUseCase->execute($accessToken, $exerciseName);
+
+        return $this->json(null, Response::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * Change l'état de l'exercice pour "Completed"
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/exercises/{exerciseName}/complete',
+        name: 'complete_exercise',
+        methods: ['PATCH']
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NO_CONTENT,
+        description: 'L\'exercice a bien été terminé'
+    )]
+    public function completeExercise(Request $request, string $exerciseName): JsonResponse
+    {
+        $accessToken = $request->headers->get('x-authorization');
+
+        $this->completeExerciseUseCase->execute($accessToken, $exerciseName);
 
         return $this->json(null, Response::HTTP_NO_CONTENT);
     }

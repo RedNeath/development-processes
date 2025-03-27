@@ -1,5 +1,5 @@
 <script>
-import {getExerciseDetails, startExercise} from "@/services/ExercisesService.js";
+import {completeExercise, getExerciseDetails, startExercise} from "@/services/ExercisesService.js";
 import {ArrowTopRightOnSquareIcon, TrophyIcon} from "@heroicons/vue/20/solid/index.js";
 import ExerciseMetadataTable from "@/components/ExerciseMetadataTable.vue";
 
@@ -20,6 +20,11 @@ export default {
     startExercise() {
       startExercise(this.exercise.title)
         .then(() => this.exercise.progressState = 'In progress');
+    },
+
+    completeExercise() {
+      completeExercise(this.exercise.title)
+        .then(() => this.exercise.progressState = 'Completed');
     }
   },
 
@@ -61,6 +66,10 @@ export default {
               <button v-if="exercise.progressState === 'Yet to be done'" @click="startExercise"
                       class="inline-flex w-full items-center cursor-pointer justify-center px-4 py-2 text-sm font-medium text-center text-white bg-blue-600 shadow-sm transition rounded-lg duration-100 ease-in-out antialiased hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-500/25 dark:bg-blue-600 dark:hover:bg-blue-600/90">
                 {{ $t('exercises.actions.start') }}
+              </button>
+              <button v-if="exercise.progressState === 'In progress'" @click="completeExercise"
+                      class="inline-flex w-full items-center cursor-pointer justify-center px-4 py-2 text-sm font-medium text-center text-white bg-blue-600 shadow-sm transition rounded-lg duration-100 ease-in-out antialiased hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-500/25 dark:bg-blue-600 dark:hover:bg-blue-600/90">
+                {{ $t('exercises.actions.complete') }}
               </button>
               <!-- Espace réservé pour d'autres boutons d'action -->
             </div>
