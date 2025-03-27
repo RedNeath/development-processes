@@ -24,7 +24,7 @@ class ModulesController extends AbstractController
     }
 
     /**
-     * Récupère la liste des programmes auxquels l'utilisateur identifié est inscrit.
+     * Récupère les infos détaillées du module recherché.
      */
     #[Security(name: 'Bearer')]
     #[Route(

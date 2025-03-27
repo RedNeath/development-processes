@@ -36,6 +36,20 @@ export const fr = {
       actions: '',
       actionLabel: 'Commencer',
       emptySet: 'Aucun exercice.'
+    },
+    metadata: {
+      duration: "Durée prévue :",
+      resource: "Lien vers la ressource liée :",
+      viewResource: "Ouvrir...",
+      table: {
+        parentModule: "Module de l'exercice",
+        theoreticalStartDate: "Date d'ouverture",
+        theoreticalEndDate: "Date de fermeture",
+        practicalStartDate: "Commencé le",
+        practicalEndDate: "Terminé le",
+        notStartedYet: "Pas encore commencé",
+        notCompletedYet: "Pas encore terminé"
+      }
     }
   }
 };
