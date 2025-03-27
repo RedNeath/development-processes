@@ -11,6 +11,12 @@
         "The first column is the ID of the translate; the second column contains the reference text, in English; and the third column is the translation in the language corresponding to the sheet name."
       ],
       [
+        "authentication.startWithGoogle",
+        "Start by logging in with Google",
+        "Start by logging in with Google",
+        " "
+      ],
+      [
         "authentication.refreshToken",
         "Refresh my authentication token",
         "Refresh my authentication token",
@@ -118,6 +124,12 @@
         "Se connecter à Google",
         " ",
         "The first column is the ID of the translate; the second column contains the reference text, in English; and the third column is the translation in the language corresponding to the sheet name."
+      ],
+      [
+        "authentication.startWithGoogle",
+        "Start by logging in with Google",
+        "Démarrer en se connectant à Google",
+        " "
       ],
       [
         "authentication.refreshToken",
