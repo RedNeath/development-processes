@@ -1,7 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router';
-import { isConnected } from '@/services/GoogleAuthenticationService';
-import ModuleView from '../components/ModuleView.vue';
-
+import {createRouter, createWebHistory} from 'vue-router';
+import {isConnected} from '@/services/GoogleAuthenticationService';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -25,11 +23,22 @@ const router = createRouter({
       // which is lazy-loaded when the route is visited.
       component: () => import('@/views/SignInWithGoogleView.vue'),
     },
+
     {
-      path: '/moduleView',
-      name: 'ModuleView',
-      component: ModuleView,
+      path: '/programmes/:programmeName',
+      name: 'programmeDetails',
+      component: () => import('@/components/ModuleView.vue'),
     },
+    {
+      path: '/modules/:moduleName',
+      name: 'moduleDetails',
+      component: () => import('@/views/ModuleDetailsView.vue'),
+    },
+    {
+      path: '/exercises/:exerciseName',
+      name: 'exerciseDetails',
+      component: () => import('@/views/ExerciseDetailsView.vue'),
+    }
   ],
 });
 

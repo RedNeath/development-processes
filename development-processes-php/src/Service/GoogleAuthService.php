@@ -80,9 +80,10 @@ readonly class GoogleAuthService
 
         $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
         $newAccessToken = $client->fetchAccessTokenWithRefreshToken($expiredAccessToken->getRefreshToken());
+        $newAccessToken['patouneUser'] = $expiredAccessToken->getPatouneUser();
 
         $this->accessTokenRepository->remove($expiredAccessToken);
-        return $this->accessTokenRepository->add($newAccessToken, $redirectUri);
+        return $this->accessTokenRepository->add(accessTokenData: $newAccessToken, redirectUri: $redirectUri);
     }
 
     /**

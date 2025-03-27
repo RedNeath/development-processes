@@ -16,5 +16,49 @@ export const fr = {
   hero: {
     title: 'Une petite patte pour l\'éducation, une grande patoune pour l\'humanité.',
     subtitle: 'Grâce au Patoune projekt, mettez au point tout un programme de cours et formez vos élèves en un rien de temps !'
+  },
+  programmes: {
+    subscribe: {
+      hint: 'Cliquez pour ajouter le programme entrée à la liste de vos programmes',
+      table: {
+        name: 'Nom',
+        actions: '',
+        actionLabel: 'Consulter',
+        unsubscribe: 'Arrêter',
+        emptySet: 'Aucun programme.'
+      }
+    }
+  },
+  modules: {
+    exercises: {
+      title: 'Exercices du module',
+    }
+  },
+  exercises: {
+    table: {
+      name: 'Nom',
+      progressState: 'Avancement',
+      actions: '',
+      actionLabel: 'Commencer',
+      emptySet: 'Aucun exercice.'
+    },
+    metadata: {
+      duration: "Durée prévue :",
+      resource: "Lien vers la ressource liée :",
+      viewResource: "Ouvrir...",
+      table: {
+        parentModule: "Module de l'exercice",
+        theoreticalStartDate: "Date d'ouverture",
+        theoreticalEndDate: "Date de fermeture",
+        practicalStartDate: "Commencé le",
+        practicalEndDate: "Terminé le",
+        notStartedYet: "Pas encore commencé",
+        notCompletedYet: "Pas encore terminé"
+      }
+    },
+    actions: {
+      start: 'Commencer l\'exercice',
+      complete: 'Terminer l\'exercice',
+    }
   }
 };

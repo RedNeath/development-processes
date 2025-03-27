@@ -2,7 +2,6 @@
 
 namespace App\Controller;
 
-use App\BaseController;
 use App\Dto\HealthDto;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
