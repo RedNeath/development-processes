@@ -1,0 +1,232 @@
+[
+  {
+    "id": null,
+    "range": "'en'!A1:E4",
+    "data": [
+      [
+        "authentication.connectToGoogle",
+        "Connect to Google",
+        "Connect to Google",
+        " ",
+        "The first column is the ID of the translate; the second column contains the reference text, in English; and the third column is the translation in the language corresponding to the sheet name."
+      ],
+      [
+        "authentication.startWithGoogle",
+        "Start by logging in with Google",
+        "Start by logging in with Google",
+        " "
+      ],
+      [
+        "authentication.refreshToken",
+        "Refresh my authentication token",
+        "Refresh my authentication token",
+        " "
+      ],
+      [
+        "authentication.redirection.title",
+        "Redirection...",
+        "Redirection...",
+        " "
+      ],
+      [
+        "authentication.redirection.subtitle",
+        "You were successfully authentication. You are now being redirected to the home page",
+        "You were successfully authentication. You are now being redirected to the home page",
+        " "
+      ],
+      [
+        "hero.title",
+        "A small paw for education, a great patoune for humanity",
+        "A small paw for education, a great patoune for humanity",
+        " "
+      ],
+      [
+        "hero.subtitle",
+        "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
+        "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
+        " "
+      ],
+      [
+        "programmes.subscribe.hint",
+        "Click me to subscribe to the programme you typed",
+        "Click me to subscribe to the programme you typed",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.name",
+        "Name",
+        "Name",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.actionLabel",
+        "View",
+        "View",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.unsubscribe",
+        "Unsubscribe",
+        "Unsubscribe",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.emptySet",
+        "Empty set",
+        "Empty set",
+        " "
+      ],
+      [
+        "exercises.table.name",
+        "Name",
+        "Name",
+        " "
+      ],
+      [
+        "exercises.table.progressState",
+        "Progress",
+        "Progress",
+        " "
+      ],
+      [
+        "exercises.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "exercises.table.actionLabel",
+        "Begin",
+        "Begin",
+        " "
+      ],
+      [
+        "exercises.table.emptySet",
+        "Empty set",
+        "Empty set",
+        " "
+      ]
+    ]
+  },
+  {
+    "id": null,
+    "range": "'fr'!A1:E4",
+    "data": [
+      [
+        "authentication.connectToGoogle",
+        "Connect to Google",
+        "Se connecter à Google",
+        " ",
+        "The first column is the ID of the translate; the second column contains the reference text, in English; and the third column is the translation in the language corresponding to the sheet name."
+      ],
+      [
+        "authentication.startWithGoogle",
+        "Start by logging in with Google",
+        "Démarrer en se connectant à Google",
+        " "
+      ],
+      [
+        "authentication.refreshToken",
+        "Refresh my authentication token",
+        "Rafraîchir mon token de connexion",
+        " "
+      ],
+      [
+        "authentication.redirection.title",
+        "Redirection...",
+        "Redirection...",
+        " "
+      ],
+      [
+        "authentication.redirection.subtitle",
+        "You were successfully authentication. You are now being redirected to the home page",
+        "Vous vous êtes connecté.e avec succès, vous allez être redirigé.e vers l'accueil du site dans un instant",
+        " "
+      ],
+      [
+        "hero.title",
+        "A small paw for education, a great patoune for humanity",
+        "Une petite patte pour l'éducation, une grande patoune pour l'humanité.",
+        " "
+      ],
+      [
+        "hero.subtitle",
+        "Thanks to the Patoune projekt, you can set up a course programme and start teaching students in no time!",
+        "Grâce au Patoune projekt, mettez au point tout un programme de cours et formez vos élèves en un rien de temps !",
+        " "
+      ],
+      [
+        "programmes.subscribe.hint",
+        "Click me to subscribe to the programme you typed",
+        "Cliquez pour ajouter le programme entrée à la liste de vos programmes",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.name",
+        "Name",
+        "Nom",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.actionLabel",
+        "View",
+        "Consulter",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.unsubscribe",
+        "Unsubscribe",
+        "Arrêter",
+        " "
+      ],
+      [
+        "programmes.subscribe.table.emptySet",
+        "Empty set",
+        "Aucun programme.",
+        " "
+      ],
+      [
+        "exercises.table.name",
+        "Name",
+        "Nom",
+        " "
+      ],
+      [
+        "exercises.table.progressState",
+        "Progress",
+        "Avancement",
+        " "
+      ],
+      [
+        "exercises.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "exercises.table.actionLabel",
+        "Begin",
+        "Commencer",
+        " "
+      ],
+      [
+        "exercises.table.emptySet",
+        "Empty set",
+        "Aucun exercice.",
+        " "
+      ]
+    ]
+  }
+]

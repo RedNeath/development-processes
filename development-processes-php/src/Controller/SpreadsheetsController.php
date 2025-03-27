@@ -3,30 +3,35 @@
 namespace App\Controller;
 
 use App\Dto\Sheets\SheetDto;
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
 use App\UseCase\Sheets\ReadSpreadsheetUseCase;
 use App\UseCase\Sheets\WriteInSpreadsheetUseCase;
+use Google\Exception;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
+use OpenApi\Attributes as OA;
 use OpenApi\Attributes\Items;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Routing\Annotation\Route;
-use \Google\Service\Exception;
-use OpenApi\Attributes as OA;
 
 #[OA\Tag(name: 'Google sheets manipulation')]
 class SpreadsheetsController extends AbstractController
 {
     public function __construct(
-        private readonly ReadSpreadsheetUseCase $readSpreadsheetUseCase,
+        private readonly ReadSpreadsheetUseCase    $readSpreadsheetUseCase,
         private readonly WriteInSpreadsheetUseCase $writeInSpreadsheetUseCase
-    ) {}
+    )
+    {
+    }
 
     /**
-     * Lit les données d'une fichier Google Sheets.
+     * Lit les données d'un fichier Google Sheets.
      */
     #[Security(name: 'Bearer')]
     #[Route(
@@ -51,8 +56,16 @@ class SpreadsheetsController extends AbstractController
         )
     )]
     #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
         response: Response::HTTP_NOT_FOUND,
         description: 'Fichier non-trouvé'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'La configuration d\'authentification est incorrecte'
     )]
     public function readSpreadsheet(Request $request): JsonResponse
     {
@@ -75,8 +88,10 @@ class SpreadsheetsController extends AbstractController
             return $this->json($sheets, Response::HTTP_OK);
         } catch (Exception $e) {
             throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
-        } catch (\InvalidArgumentException $e) {
-            throw new HttpException(Response::HTTP_BAD_REQUEST, previous: $e);
+        } catch (NullPointerException|UnvalidatedAccessToken $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
         }
     }
 
@@ -96,16 +111,24 @@ class SpreadsheetsController extends AbstractController
         schema: new OA\Schema(type: 'string')
     )]
     #[OA\RequestBody(
-        content: new Model(type: SheetDto::class),
-        description: 'Les données de la feuille dans laquelle on écrit'
+        description: 'Les données de la feuille dans laquelle on écrit',
+        content: new Model(type: SheetDto::class)
     )]
     #[OA\Response(
         response: Response::HTTP_NO_CONTENT,
         description: 'Écriture réussie'
     )]
     #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
         response: Response::HTTP_NOT_FOUND,
-        description: 'Ressource non trouvée'
+        description: 'Fichier non-trouvé'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'La configuration d\'authentification est incorrecte'
     )]
     public function writeDataInSpreadsheet(Request $request): JsonResponse
     {
@@ -126,9 +149,9 @@ class SpreadsheetsController extends AbstractController
             return new JsonResponse(null, Response::HTTP_NO_CONTENT);
         } catch (Exception $e) {
             throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
-        } catch (\InvalidArgumentException $e) {
-            throw new HttpException(Response::HTTP_BAD_REQUEST, previous: $e);
-        } catch (\RuntimeException $e) {
+        } catch (UnvalidatedAccessToken|NullPointerException $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
             throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
         }
     }

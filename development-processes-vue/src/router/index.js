@@ -1,5 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router';
-import HomeView from '../views/HomeView.vue';
+import {createRouter, createWebHistory} from 'vue-router';
+import {isConnected} from '@/services/GoogleAuthenticationService';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -7,7 +7,13 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView,
+      component: () => {
+        if (isConnected()) {
+          return import('@/views/HomeView.vue');
+        } else {
+          return import('@/views/HeroView.vue');
+        }
+      }
     },
     {
       path: '/sign-in-with-google',
@@ -15,8 +21,24 @@ const router = createRouter({
       // route level code-splitting
       // this generates a separate chunk (About.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
-      component: () => import('../views/SignInWithGoogleView.vue'),
+      component: () => import('@/views/SignInWithGoogleView.vue'),
     },
+
+    {
+      path: '/programmes/:programmeName',
+      name: 'programmeDetails',
+      component: () => import('@/views/ProgrammeDetailsView.vue'),
+    },
+    {
+      path: '/modules/:moduleName',
+      name: 'moduleDetails',
+      component: () => import('@/views/ModuleDetailsView.vue'),
+    },
+    {
+      path: '/exercises/:exerciseName',
+      name: 'exerciseDetails',
+      component: () => import('@/views/ExerciseDetailsView.vue'),
+    }
   ],
 });
 

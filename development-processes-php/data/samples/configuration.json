@@ -1,0 +1,20 @@
+[
+  {
+    "id": null,
+    "range": "'config'!A1:B3",
+    "data": [
+      [
+        "Organisation name:",
+        "Projekt patoune"
+      ],
+      [
+        "Organisation slogan:",
+        "A small paw for education, a great patoune for humanity"
+      ],
+      [
+        "Organisation logo:",
+        "https://i.postimg.cc/gj3YNYBJ/patoune-projekt-128.png"
+      ]
+    ]
+  }
+]

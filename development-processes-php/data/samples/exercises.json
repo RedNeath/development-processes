@@ -1,0 +1,48 @@
+[
+  {
+    "id": null,
+    "range": "'Sample exercise'!A1:D7",
+    "data": [
+      [
+        "Description:",
+        "This cell should contain the description of the exercise. This text can be pretty long, so don't hesitate on writing long paragraphs if needed.",
+        " "
+      ],
+      [
+        "Parent module:",
+        "Sample module",
+        " ",
+        "Modules are identified via the sheet name in the \"modules\" spreadsheet."
+      ],
+      [
+        "Estimated time for realisation:",
+        "1h20",
+        " ",
+        "The format here is free."
+      ],
+      [
+        "Resource link:",
+        "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+        " "
+      ],
+      [
+        "Start date:",
+        "2025-03-01T09:30:00.460Z",
+        " ",
+        "Please use the ISO 8601 datetime format. Also, note that the \".460Z\" indicates the UTC timezone (London). If you don't want to set a start date for the exercise, just leave the cell empty."
+      ],
+      [
+        "End date:",
+        "2025-03-31T09:30:00.460Z",
+        " ",
+        "Please use the ISO 8601 datetime format. Also, note that the \".460Z\" indicates the UTC timezone (London). If you don't want to set an end date for the exercise, just leave the cell empty."
+      ],
+      [
+        "Type:",
+        "Standard",
+        " ",
+        "The B7 cell MUST contain either \"Standard\", or \"Challenge\"."
+      ]
+    ]
+  }
+]

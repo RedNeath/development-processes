@@ -1,0 +1,48 @@
+<?php
+
+namespace App\UseCase\Modules;
+
+use App\Repository\Authentication\AccessTokenRepository;
+use App\Service\GoogleAuthService;
+use App\Service\SpreadsheetsService;
+
+readonly class GetModuleDetailsUseCase
+{
+    public function __construct(
+        private AccessTokenRepository $accessTokenRepository,
+        private SpreadsheetsService   $spreadsheetsService,
+        private GoogleAuthService     $googleAuthService,
+    )
+    {
+    }
+
+
+    public function execute(string $accessToken, string $moduleName): array
+    {
+        $client = $this->googleAuthService->validateAccessToken($accessToken);
+        $patouneUser = $this->accessTokenRepository->find($accessToken)->getPatouneUser();
+
+        $rootModulesSpreadsheet = $this->spreadsheetsService->getRootSpreadsheet($client, "modules");
+        $userModulesSpreadsheet = $this->spreadsheetsService->getUserSpreadsheet($client, $patouneUser, "modules");
+
+        $rootModuleSheet = $this->spreadsheetsService->getSheet($rootModulesSpreadsheet->getSheets(), $moduleName);
+        $userModuleSheet = $this->spreadsheetsService->getSheet($userModulesSpreadsheet->getSheets(), $moduleName); // Va crash si le module n'est pas parmi ceux des programmes de l'utilisateur.
+
+        $rootModuleData = $this->spreadsheetsService->readSheetData($client, $rootModuleSheet, $rootModulesSpreadsheet->getSpreadsheetId());
+        $userModuleData = $this->spreadsheetsService->readSheetData($client, $userModuleSheet, $userModulesSpreadsheet->getSpreadsheetId());
+
+        $exercisesData = [];
+        foreach ($userModuleData['data'] as $exerciseData) {
+            $exercisesData[] = [
+                'name' => $exerciseData[0],
+                'progressState' => $exerciseData[1],
+            ];
+        }
+
+        return [
+            'name' => $moduleName,
+            'image' => $rootModuleData['data'][0][1],
+            'exercises' => $exercisesData
+        ];
+    }
+}
