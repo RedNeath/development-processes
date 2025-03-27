@@ -17,6 +17,11 @@ export const fr = {
     title: 'Une petite patte pour l\'éducation, une grande patoune pour l\'humanité.',
     subtitle: 'Grâce au Patoune projekt, mettez au point tout un programme de cours et formez vos élèves en un rien de temps !'
   },
+  home: {
+    yourProgrammes: 'Vos programmes de formation',
+    noProgrammes: 'Vous n\'avez pas encore de programme de formation.',
+    startBySubscribing: 'Commencez par vous inscrire à un programme de formation en écrivant son nom dans la barre de recherche ci-dessus.'
+  },
   programmes: {
     subscribe: {
       hint: 'Cliquez pour ajouter le programme entrée à la liste de vos programmes',
@@ -27,11 +32,21 @@ export const fr = {
         unsubscribe: 'Arrêter',
         emptySet: 'Aucun programme.'
       }
+    },
+    personInCharge: 'Responsable :',
+    modules: {
+      title: 'Modules du programme',
     }
   },
   modules: {
     exercises: {
       title: 'Exercices du module',
+    },
+    table: {
+      name: "Nom",
+      actions: "",
+      actionLabel: "Consulter",
+      emptySet: "Aucun module."
     }
   },
   exercises: {

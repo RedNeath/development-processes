@@ -2,7 +2,10 @@
 
 namespace App\Controller;
 
+use App\Dto\DetailedProgrammeDto;
+use App\Dto\ModuleDto;
 use App\Dto\ProgrammeDto;
+use App\UseCase\Programmes\GetProgrammeDetailsUseCase;
 use App\UseCase\Programmes\ListSubscribedProgrammesUseCase;
 use App\UseCase\Programmes\SubscribeToProgrammeIfNotAlreadySubscribedUseCase;
 use App\UseCase\Programmes\UnsubscribeFromProgrammeIfSubscribedUseCase;
@@ -23,6 +26,7 @@ class ProgrammesController extends AbstractController
         private readonly SubscribeToProgrammeIfNotAlreadySubscribedUseCase $subscribeToProgrammeIfNotAlreadySubscribedUseCase,
         private readonly UnsubscribeFromProgrammeIfSubscribedUseCase       $unsubscribeFromProgrammeIfSubscribedUseCase,
         private readonly ListSubscribedProgrammesUseCase                   $listSubscribedProgrammesUseCase,
+        private readonly GetProgrammeDetailsUseCase                        $getProgrammeDetailsUseCase,
     )
     {
     }
@@ -112,5 +116,40 @@ class ProgrammesController extends AbstractController
         }
 
         return $this->json($programmesOutput, Response::HTTP_OK);
+    }
+
+    /**
+     * Récupère les infos détaillées du programme recherché
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/programmes/{programmeName}',
+        name: 'get_programme_details',
+        methods: ['GET']
+    )]
+    #[OA\Response(
+        response: Response::HTTP_OK,
+        description: 'Les infos détaillées du programme',
+        content: new OA\JsonContent(
+            ref: new Model(type: DetailedProgrammeDto::class)
+        )
+    )]
+    public function getProgrammeDetails(Request $request, string $programmeName): JsonResponse
+    {
+        $accessToken = $request->headers->get('x-authorization');
+
+        $programme = $this->getProgrammeDetailsUseCase->execute($accessToken, $programmeName);
+
+        $modulesOutput = [];
+        foreach ($programme['modules'] as $module) {
+            $modulesOutput[] = new ModuleDto($module['name']);
+        }
+        $programmeOutput = new DetailedProgrammeDto(
+            $programme['name'],
+            $programme['personInCharge'],
+            $modulesOutput
+        );
+
+        return $this->json($programmeOutput, Response::HTTP_OK);
     }
 }
