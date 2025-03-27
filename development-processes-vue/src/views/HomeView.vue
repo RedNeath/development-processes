@@ -1,9 +1,4 @@
 <script>
-import {
-  getGoogleAuthenticationUrl,
-  getRefreshGoogleAccessToken,
-  isConnected,
-} from '@/services/GoogleAuthenticationService.js';
 import {listSubscribedProgrammes, subscribeToProgramme, unsubscribeFromProgramme} from '@/services/ProgrammesService';
 import ProgrammeSubscriptionField from '@/components/ProgrammeSubscriptionField.vue';
 import ProgrammeTable from '@/components/ProgrammeTable.vue';
@@ -16,73 +11,68 @@ export default {
 
   data() {
     return {
-      accessToken: localStorage.getItem('access_token'),
       subscribedProgrammes: [], // ne pas initialiser à null !
+      loading: true,
     };
   },
 
-  computed: {
-    connected: () => isConnected(),
-  },
-
   methods: {
-    subscribeToProgramme,
-    unsubscribeFromProgramme,
-
-    async connectToGoogle() {
-      let auth = await getGoogleAuthenticationUrl();
-      window.location.href = auth.authenticationUrl;
+    subscribeToProgramme(programmeName) {
+      subscribeToProgramme(programmeName)
+        .then(() => this.subscribedProgrammes.push({name: programmeName}));
     },
 
-    async refreshToken() {
-      let accessToken = await getRefreshGoogleAccessToken();
-      localStorage.setItem('access_token', JSON.stringify(accessToken));
-      this.accessToken = localStorage.getItem('access_token');
+    unsubscribeFromProgramme(programmeName) {
+      unsubscribeFromProgramme(programmeName)
+        .then(() => this.subscribedProgrammes = this.subscribedProgrammes.filter(p => p.name !== programmeName));
     },
   },
 
   mounted() {
     listSubscribedProgrammes()
-      .then(pgs => this.subscribedProgrammes = pgs);
+      .then(pgs => {
+        this.subscribedProgrammes = pgs;
+        this.loading = false;
+      });
   }
 };
 </script>
 
 <template>
-  <main class="min-h-screen bg-gray-100 dark:bg-gray-950">
-    <div class="flex flex-col items-center justify-center h-screen">
-      <button
-        v-if="!connected"
-        @click="connectToGoogle"
-        class="flex items-center text-gray-900 bg-white border-1 border-gray-200 transition duration-100 ease-in-out rounded-lg my-2 px-4 py-2 cursor-pointer antialiased shadow-2xs hover:bg-gray-50 dark:text-white dark:bg-gray-900 dark:border-gray-700 dark:hover:bg-gray-800 focus:ring-4 focus:ring-blue-500/25"
-      >
-        <img src="../assets/google_128.png" class="size-4 mr-2" alt="google_logo"/>
-        <span>{{ $t('authentication.connectToGoogle') }}</span>
-      </button>
-      <button
-        v-else
-        @click="refreshToken"
-        class="flex items-center text-gray-900 bg-white border-1 border-gray-200 transition duration-100 ease-in-out rounded-lg my-2 px-4 py-2 cursor-pointer antialiased shadow-2xs hover:bg-gray-50 dark:text-white dark:bg-gray-900 dark:border-gray-700 dark:hover:bg-gray-800 focus:ring-4 focus:ring-blue-500/25"
-      >
-        {{ $t('authentication.refreshToken') }}
-      </button>
+  <main class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <!-- Contenu principal -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">
+          {{ $t('home.yourProgrammes') }}
+        </h2>
 
-      <p class="text-sm text-center text-gray-900 py-2 antialiased font-mono dark:text-white">
-        Access token :
-        {{ accessToken ? JSON.parse(accessToken).accessToken : 'null' }}
-      </p>
-      <p class="text-sm text-center text-gray-900 py-2 antialiased font-mono dark:text-white">
-        Expiry date :
-        {{
-          accessToken
-            ? new Date(JSON.parse(accessToken).expiryDate * 1000).toLocaleString()
-            : 'null'
-        }}
-      </p>
+        <div id="actions">
+          <ProgrammeSubscriptionField class="w-full mb-4" @try-subscribe="pgrm => subscribeToProgramme(pgrm)"/>
 
-      <div v-if="connected" id="actions">
-        <ProgrammeSubscriptionField @try-subscribe="pgrm => subscribeToProgramme(pgrm)"/>
-        <ProgrammeTable :programmes="subscribedProgrammes" @unsubscribe="pgrm => unsubscribeFromProgramme(pgrm.name)"/>
+          <div v-if="subscribedProgrammes.length > 0 || loading">
+            <ProgrammeTable
+              :loading="loading"
+              :programmes="subscribedProgrammes"
+              @unsubscribe="pgrm => unsubscribeFromProgramme(pgrm.name)"
+            />
+          </div>
+
+          <div v-else class="text-center py-8">
+            <div class="mx-auto h-12 w-12 text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">
+              {{ $t('home.noProgrammes') }}
+            </h3>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              {{ $t('home.startBySubscribing') }}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </main>
