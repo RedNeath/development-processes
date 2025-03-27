@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Dto\DetailedExerciseDto;
 use App\UseCase\Exercises\GetExerciseDetailsUseCase;
+use App\UseCase\Exercises\StartExerciseUseCase;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,6 +19,7 @@ class ExercisesController extends AbstractController
 {
     public function __construct(
         private readonly GetExerciseDetailsUseCase $getExerciseDetailsUseCase,
+        private readonly StartExerciseUseCase      $startExerciseUseCase,
     )
     {
     }
@@ -60,5 +62,27 @@ class ExercisesController extends AbstractController
         );
 
         return $this->json($exerciseOutput, Response::HTTP_OK);
+    }
+
+    /**
+     * Change l'état de l'exercice pour "In progress"
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/exercises/{exerciseName}/start',
+        name: 'start_exercise',
+        methods: ['PATCH']
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NO_CONTENT,
+        description: 'L\'exercice a bien été commencé'
+    )]
+    public function startExercise(Request $request, string $exerciseName): JsonResponse
+    {
+        $accessToken = $request->headers->get('x-authorization');
+
+        $this->startExerciseUseCase->execute($accessToken, $exerciseName);
+
+        return $this->json(null, Response::HTTP_NO_CONTENT);
     }
 }

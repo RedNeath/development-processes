@@ -22,3 +22,10 @@ export async function getExerciseDetails(exerciseName) {
     apiResponse.data.type,
   );
 }
+
+export async function startExercise(exerciseName) {
+  let apiDefinition = new ApiDefinitionService({successCodes: [204], warningCodes: []});
+
+  let apiResponse = await apiClient.patch(`/exercises/${exerciseName}/start`);
+  apiDefinition.checkResponseConformity(apiResponse);
+}

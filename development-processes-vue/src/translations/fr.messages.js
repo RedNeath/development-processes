@@ -29,6 +29,11 @@ export const fr = {
       }
     }
   },
+  modules: {
+    exercises: {
+      title: 'Exercices du module',
+    }
+  },
   exercises: {
     table: {
       name: 'Nom',
@@ -50,6 +55,10 @@ export const fr = {
         notStartedYet: "Pas encore commencé",
         notCompletedYet: "Pas encore terminé"
       }
+    },
+    actions: {
+      start: 'Commencer l\'exercice',
+      end: 'Terminer l\'exercice',
     }
   }
 };
