@@ -58,7 +58,7 @@ export const fr = {
     },
     actions: {
       start: 'Commencer l\'exercice',
-      end: 'Terminer l\'exercice',
+      complete: 'Terminer l\'exercice',
     }
   }
 };
