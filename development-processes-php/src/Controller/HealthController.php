@@ -2,15 +2,15 @@
 
 namespace App\Controller;
 
+use App\Dto\HealthDto;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Attribute\Route;
-use OpenApi\Attributes as OA;
-use Nelmio\ApiDocBundle\Attribute\Model;
-use App\Dto\HealthDto;
 
 #[OA\Tag(name: 'Health')]
 class HealthController extends AbstractController
@@ -45,7 +45,7 @@ class HealthController extends AbstractController
             ->to('maintainer@development-processes-web.org')
             ->subject('SERVER HEALTH REPORT')
             ->html("<table><tbody><tr><td>Message</td><td>{$health->message}</td></tr><tr><td>Path</td><td>{$health->path}</td></tr></tbody></table>");
-        
+
         $mailer->send($email);
         return new Response(null, Response::HTTP_NO_CONTENT);
     }

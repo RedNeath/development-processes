@@ -49,6 +49,7 @@ class AccessTokenRepository extends ServiceEntityRepository
         $accessToken->setType($accessTokenData['token_type']);
         $accessToken->setRefreshToken($accessTokenData['refresh_token']);
         $accessToken->setRedirectUri($redirectUri);
+        $accessToken->setPatouneUser(isset($accessTokenData['patouneUser']) ? $accessTokenData['patouneUser'] : null);
 
         $this->save($accessToken);
         return $accessToken;

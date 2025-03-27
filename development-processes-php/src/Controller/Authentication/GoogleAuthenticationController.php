@@ -4,10 +4,23 @@ namespace App\Controller\Authentication;
 
 use App\Dto\Authentication\AccessTokenDto;
 use App\Dto\Authentication\GoogleAuthenticationUrlDto;
+use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
+use App\UseCase\Authentication\CreatePatouneUserProfileIfNotExistsUseCase;
 use App\UseCase\Authentication\GenerateAuthUrlUseCase;
 use App\UseCase\Authentication\GetAccessTokenUseCase;
 use App\UseCase\Authentication\RefreshAccessTokenUseCase;
+use App\UseCase\Drive\CreateConfigurationWithSampleIfNotExistsUseCase;
+use App\UseCase\Drive\CreateExercisesWithSampleIfNotExistsUseCase;
+use App\UseCase\Drive\CreateModulesWithSampleIfNotExistsUseCase;
+use App\UseCase\Drive\CreateProfilesWithSampleIfNotExistsUseCase;
+use App\UseCase\Drive\CreateProgrammesWithSampleIfNotExistsUseCase;
+use App\UseCase\Drive\CreatePupilsDirectoryIfNotExistsUseCase;
+use App\UseCase\Drive\CreateTranslationsWithSampleIfNotExistsUseCase;
+use App\UseCase\Drive\ListRootFilesUseCase;
+use App\UseCase\Miscellaneous\GetUserCountUseCase;
 use Google\Exception;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
@@ -23,10 +36,22 @@ use Symfony\Component\Routing\Attribute\Route;
 class GoogleAuthenticationController extends AbstractController
 {
     public function __construct(
-        private readonly GenerateAuthUrlUseCase    $generateAuthUrlUseCase,
-        private readonly GetAccessTokenUseCase     $getAccessTokenUseCase,
-        private readonly RefreshAccessTokenUseCAse $refreshAccessTokenUseCase,
-    ) {}
+        private readonly GenerateAuthUrlUseCase                          $generateAuthUrlUseCase,
+        private readonly GetAccessTokenUseCase                           $getAccessTokenUseCase,
+        private readonly RefreshAccessTokenUseCAse                       $refreshAccessTokenUseCase,
+        private readonly GetUserCountUseCase                             $getUserCountUseCase,
+        private readonly CreateProgrammesWithSampleIfNotExistsUseCase    $createProgrammesWithSampleIfNotExistsUseCase,
+        private readonly CreateModulesWithSampleIfNotExistsUseCase       $createModulesWithSampleIfNotExistsUseCase,
+        private readonly CreateExercisesWithSampleIfNotExistsUseCase     $createExercisesWithSampleIfNotExistsUseCase,
+        private readonly CreateProfilesWithSampleIfNotExistsUseCase      $createProfilesWithSampleIfNotExistsUseCase,
+        private readonly CreateTranslationsWithSampleIfNotExistsUseCase  $createTranslationsWithSampleIfNotExistsUseCase,
+        private readonly CreateConfigurationWithSampleIfNotExistsUseCase $createConfigurationWithSampleIfNotExistsUseCase,
+        private readonly CreatePupilsDirectoryIfNotExistsUseCase         $createPupilsDirectoryIfNotExistsUseCase,
+        private readonly ListRootFilesUseCase                            $listRootFilesUseCase,
+        private readonly CreatePatouneUserProfileIfNotExistsUseCase      $createPatouneUserProfileIfNotExistsUseCase,
+    )
+    {
+    }
 
 
     /**
@@ -103,15 +128,59 @@ class GoogleAuthenticationController extends AbstractController
             ref: new Model(type: AccessTokenDto::class)
         )
     )]
+    #[OA\Response(
+        response: Response::HTTP_BAD_REQUEST,
+        description: 'Erreur de configuration Google'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Fichier introuvable'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'Impossible de créer les fichiers nécessaires'
+    )]
     public function getAccessToken(Request $request): JsonResponse
     {
-        $accessToken = $this->getAccessTokenUseCase
-            ->execute($request->query->get('redirect_uri'), $request->query->get('code'));
+        try {
+            // Récupération du token
+            $accessToken = $this->getAccessTokenUseCase
+                ->execute($request->query->get('redirect_uri'), $request->query->get('code'));
 
-        return $this->json(
-            new AccessTokenDto($accessToken->getAccessToken(), $accessToken->getExpiryDate()),
-            Response::HTTP_OK,
-        );
+            // Initialisation de l'appli si besoin
+            $userCount = $this->getUserCountUseCase->execute();
+            $rootDirectoryFiles = $this->listRootFilesUseCase->execute($accessToken->getAccessToken());
+            if ($userCount === 0) {
+
+                $this->createProgrammesWithSampleIfNotExistsUseCase->execute($accessToken->getAccessToken(), $rootDirectoryFiles);
+                $this->createModulesWithSampleIfNotExistsUseCase->execute($accessToken->getAccessToken(), $rootDirectoryFiles);
+                $this->createExercisesWithSampleIfNotExistsUseCase->execute($accessToken->getAccessToken(), $rootDirectoryFiles);
+                $this->createProfilesWithSampleIfNotExistsUseCase->execute($accessToken->getAccessToken(), $rootDirectoryFiles);
+                $this->createTranslationsWithSampleIfNotExistsUseCase->execute($accessToken->getAccessToken(), $rootDirectoryFiles);
+                $this->createConfigurationWithSampleIfNotExistsUseCase->execute($accessToken->getAccessToken(), $rootDirectoryFiles);
+                $this->createPupilsDirectoryIfNotExistsUseCase->execute($accessToken->getAccessToken(), $rootDirectoryFiles);
+            }
+
+            // Création du profil utilisateur s'il est nouveau
+            $this->createPatouneUserProfileIfNotExistsUseCase->execute($accessToken);
+
+            return $this->json(
+                new AccessTokenDto($accessToken->getAccessToken(), $accessToken->getExpiryDate()),
+                Response::HTTP_OK,
+            );
+        } catch (UnvalidatedAccessToken|NullPointerException $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (\Google\Service\Exception|UninitialisedAppSpaceException $e) {
+            throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
+        } catch (Exception $e) {
+            throw new HttpException(Response::HTTP_BAD_REQUEST, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
+        }
     }
 
 
