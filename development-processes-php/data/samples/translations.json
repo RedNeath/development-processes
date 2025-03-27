@@ -81,6 +81,36 @@
         "Empty set",
         "Empty set",
         " "
+      ],
+      [
+        "exercises.table.name",
+        "Name",
+        "Name",
+        " "
+      ],
+      [
+        "exercises.table.progressState",
+        "Progress",
+        "Progress",
+        " "
+      ],
+      [
+        "exercises.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "exercises.table.actionLabel",
+        "Begin",
+        "Begin",
+        " "
+      ],
+      [
+        "exercises.table.emptySet",
+        "Empty set",
+        "Empty set",
+        " "
       ]
     ]
   },
@@ -164,7 +194,37 @@
       [
         "programmes.subscribe.table.emptySet",
         "Empty set",
-        "Aucun programme",
+        "Aucun programme.",
+        " "
+      ],
+      [
+        "exercises.table.name",
+        "Name",
+        "Nom",
+        " "
+      ],
+      [
+        "exercises.table.progressState",
+        "Progress",
+        "Avancement",
+        " "
+      ],
+      [
+        "exercises.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "exercises.table.actionLabel",
+        "Begin",
+        "Commencer",
+        " "
+      ],
+      [
+        "exercises.table.emptySet",
+        "Empty set",
+        "Aucun exercice.",
         " "
       ]
     ]
