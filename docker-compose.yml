@@ -1,57 +1,74 @@
 services:
-    web:
-        image: shinsenter/symfony:dev-php8.3-alpine
-        volumes:
-            - ./development-processes-php:/var/www/html
-        ports:
-            - "8090:80"
-        depends_on:
-            - db
-            - mail
-    vue:
-        image: node:22-alpine3.20
-        working_dir: /app
-        environment:
-            - NODE_ENV=dev
-        volumes:
-            - ./development-processes-vue:/app
-        expose:
-            - "5173"
-        ports:
-            - "8091:5173"
-        command: "npm run dev -- --host"
-        depends_on:
-            - web
+  web:
+    image: shinsenter/symfony:dev-php8.3-alpine
+    volumes:
+      - ./development-processes-php:/var/www/html
+    ports:
+      - "8090:80"
+    depends_on:
+      - db
 
-    swagger:
-        image: swaggerapi/swagger-ui
-        ports:
-            - "8094:8080"
-        environment:
-            - SWAGGER_JSON_URL=http://localhost:8090/api/openapi.json
-        depends_on:
-            - web
+  vue:
+    image: node:22-alpine3.20
+    working_dir: /app
+    environment:
+      - NODE_ENV=dev
+    volumes:
+      - ./development-processes-vue:/app
+    expose:
+      - "5173"
+    ports:
+      - "8091:5173"
+    command: "npm run dev -- --host"
+    depends_on:
+      - web
+    profiles:
+      - dev
 
-    mail:
-        image: mailhog/mailhog:v1.0.1
-        restart: on-failure
-        ports:
-            - "1025:1025" # SMTP port
-            - "8095:8025"
+  front:
+    build:
+      context: ./development-processes-vue
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=prod
+    ports:
+      - "8092:80"
+    profiles:
+      - prod
 
-    db:
-        image: mysql:8
-        restart: always
-        environment:
-            MYSQL_ROOT_PASSWORD: development-processes
-            MYSQL_DATABASE: development-processes-db
-            MYSQL_USER: development-processes-user
-            MYSQL_PASSWORD: development-processes-user-password
-        ports:
-            - "8096:3306"
-        volumes:
-            - db_data:/var/lib/mysql
+  swagger:
+    image: swaggerapi/swagger-ui
+    ports:
+      - "8094:8080"
+    environment:
+      - SWAGGER_JSON_URL=http://localhost:8090/api/openapi.json
+    depends_on:
+      - web
+    profiles:
+      - dev
+
+  mail:
+    image: mailhog/mailhog:v1.0.1
+    restart: on-failure
+    ports:
+      - "1025:1025" # SMTP port
+      - "8095:8025"
+    profiles:
+      - dev
+
+  db:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: development-processes
+      MYSQL_DATABASE: development-processes-db
+      MYSQL_USER: development-processes-user
+      MYSQL_PASSWORD: development-processes-user-password
+    ports:
+      - "8096:3306"
+    volumes:
+      - db_data:/var/lib/mysql
 
 volumes:
-    db_data:
+  db_data:
 
