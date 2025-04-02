@@ -45,4 +45,4 @@ build:
 	docker compose build --no-cache
 
 run-prod: build
-	docker compose --profile prod up --build -d
+	docker compose --profile prod up --build
