@@ -7,6 +7,22 @@ services:
       - "8090:80"
     depends_on:
       - db
+      - mail
+    profiles:
+      - dev
+  
+  back:
+    image: shinsenter/symfony:php8.3-alpine
+    environment:
+      - APP_ENV=prod
+    volumes:
+      - ./development-processes-php:/var/www/html
+    ports:
+      - "8090:80"
+    depends_on:
+      - db
+    profiles:
+      - prod
 
   vue:
     image: node:22-alpine3.20
@@ -30,7 +46,7 @@ services:
       context: ./development-processes-vue
       dockerfile: Dockerfile
     environment:
-      - NODE_ENV=prod
+      - NODE_ENV=production
     ports:
       - "8092:80"
     profiles:
