@@ -220,8 +220,6 @@ class DriveService
      */
     public function createPupilSpace(Google_Client $client, PatouneUser $pupil): void
     {
-        $this->initialiseDrive($client);
-
         $pupilsDirectory = $this->getPupilsDirectory($client);
         $pupilDirectory = $this->createDirectory($client, $pupilsDirectory->id, $this->getPupilDirectoryName($pupil));
 
