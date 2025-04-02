@@ -1,10 +1,10 @@
 owner != whoami
 
 run:
-	docker compose up -d
+	docker compose --profile dev up -d
 
 start:
-	docker compose up
+	docker compose --profile dev up
 
 stop:
 	docker compose down
@@ -39,3 +39,10 @@ tests-front:
 
 tests-back:
 	docker exec -it development-processes-web-1 php bin/phpunit --testdox
+
+# PRODUCTION COMMANDS
+build:
+	docker compose build --no-cache
+
+run-prod: build
+	docker compose --profile prod up --build
