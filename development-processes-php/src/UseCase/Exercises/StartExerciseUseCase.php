@@ -2,6 +2,7 @@
 
 namespace App\UseCase\Exercises;
 
+use App\Enum\ProgressionEnum;
 use App\Repository\Authentication\AccessTokenRepository;
 use App\Service\GoogleAuthService;
 use App\Service\Spreadsheets\Sheet;
@@ -33,7 +34,7 @@ readonly class StartExerciseUseCase
             $userExercisesSpreadsheet->getSpreadsheetId(),
             "'$exerciseName'!A1:B999",
             [
-                [$exerciseData['data'][0][0], "In progress"],
+                [$exerciseData['data'][0][0], ProgressionEnum::IN_PROGRESS],
                 ["Start date:", (new DateTime())->format(DateTimeInterface::ATOM)],
             ]
         );
@@ -51,7 +52,7 @@ readonly class StartExerciseUseCase
         $revisedModuleData = [];
         foreach ($moduleData['data'] as $exerciseData) {
             if ($exerciseData[0] === $exerciseName) {
-                $revisedModuleData[] = [$exerciseData[0], "In progress"];
+                $revisedModuleData[] = [$exerciseData[0], ProgressionEnum::IN_PROGRESS];
             } else {
                 $revisedModuleData[] = $exerciseData;
             }

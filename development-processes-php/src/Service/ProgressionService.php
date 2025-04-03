@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Entity\PatouneUser;
+use App\Enum\ProgressionEnum;
 use App\Service\Spreadsheets\Sheet;
 use Google\Service\Sheets\Sheet as GoogleSheet;
 use Google_Client;
@@ -51,7 +52,7 @@ readonly class ProgressionService
 
             $sheetName = $userProgrammeSheet->getName();
             $userProgrammeSheet->range = "'$sheetName'!A1:B999";
-            $userProgrammeSheet->data[] = ["$module[0]", "Yet to be done"];
+            $userProgrammeSheet->data[] = ["$module[0]", ProgressionEnum::YET_TO_BE_DONE];
             $this->spreadsheetsService->writeToRange($client, $userProgrammeSheet);
         }
     }
@@ -76,7 +77,7 @@ readonly class ProgressionService
                 $sheet = new Sheet(
                     $userExercisesSpreadsheet->spreadsheetId,
                     "'$exercise[0]'!A1:B999",
-                    [["Status:", "Yet to be done"]]
+                    [["Status:", ProgressionEnum::YET_TO_BE_DONE]]
                 );
 
                 $this->spreadsheetsService->createSheets(
@@ -90,7 +91,7 @@ readonly class ProgressionService
 
             $sheetName = $userModuleSheet->getName();
             $userModuleSheet->range = "'$sheetName'!A1:B999";
-            $userModuleSheet->data[] = ["$exercise[0]", "Yet to be done"];
+            $userModuleSheet->data[] = ["$exercise[0]", ProgressionEnum::YET_TO_BE_DONE];
             $this->spreadsheetsService->writeToRange($client, $userModuleSheet);
         }
     }
