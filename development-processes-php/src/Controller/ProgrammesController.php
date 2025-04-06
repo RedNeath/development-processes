@@ -5,10 +5,16 @@ namespace App\Controller;
 use App\Dto\DetailedProgrammeDto;
 use App\Dto\ModuleDto;
 use App\Dto\ProgrammeDto;
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
+use App\Exception\UninitialisedPupilSpaceException;
 use App\UseCase\Programmes\GetProgrammeDetailsUseCase;
 use App\UseCase\Programmes\ListSubscribedProgrammesUseCase;
 use App\UseCase\Programmes\SubscribeToProgrammeIfNotAlreadySubscribedUseCase;
 use App\UseCase\Programmes\UnsubscribeFromProgrammeIfSubscribedUseCase;
+use Google\Service\Exception;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -17,6 +23,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[OA\Tag(name: 'Programmes manipulation')]
@@ -49,13 +56,33 @@ class ProgrammesController extends AbstractController
         response: Response::HTTP_NO_CONTENT,
         description: 'Le programme a été ajouté à la liste des programmes suivis avec succès',
     )]
+    #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Fichier non-trouvé'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'La configuration est incorrecte'
+    )]
     public function subscribeToProgramme(Request $request, string $programmeName): JsonResponse
     {
-        $accessToken = $request->headers->get('x-authorization');
+        try {
+            $accessToken = $request->headers->get('x-authorization');
 
-        $this->subscribeToProgrammeIfNotAlreadySubscribedUseCase->execute($accessToken, $programmeName);
+            $this->subscribeToProgrammeIfNotAlreadySubscribedUseCase->execute($accessToken, $programmeName);
 
-        return $this->json(null, Response::HTTP_NO_CONTENT);
+            return $this->json(null, Response::HTTP_NO_CONTENT);
+        } catch (UnvalidatedAccessToken|NullPointerException $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
+        } catch (UninitialisedAppSpaceException|Exception|\Google\Exception|UninitialisedPupilSpaceException $e) {
+            throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
+        }
     }
 
     /**
@@ -76,13 +103,33 @@ class ProgrammesController extends AbstractController
         response: Response::HTTP_NO_CONTENT,
         description: 'Le programme a été retiré de la liste des programmes suivis avec succès',
     )]
+    #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Fichier non-trouvé'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'La configuration est incorrecte'
+    )]
     public function unsubscribeFromProgramme(Request $request, string $programmeName): JsonResponse
     {
-        $accessToken = $request->headers->get('x-authorization');
+        try {
+            $accessToken = $request->headers->get('x-authorization');
 
-        $this->unsubscribeFromProgrammeIfSubscribedUseCase->execute($accessToken, $programmeName);
+            $this->unsubscribeFromProgrammeIfSubscribedUseCase->execute($accessToken, $programmeName);
 
-        return $this->json(null, Response::HTTP_NO_CONTENT);
+            return $this->json(null, Response::HTTP_NO_CONTENT);
+        } catch (UnvalidatedAccessToken|NullPointerException $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
+        } catch (UninitialisedAppSpaceException|Exception|\Google\Exception|UninitialisedPupilSpaceException $e) {
+            throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
+        }
     }
 
     /**
@@ -104,18 +151,38 @@ class ProgrammesController extends AbstractController
             )
         )
     )]
+    #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Fichier non-trouvé'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'La configuration est incorrecte'
+    )]
     public function listSubscribedProgrammes(Request $request): JsonResponse
     {
-        $accessToken = $request->headers->get('x-authorization');
+        try {
+            $accessToken = $request->headers->get('x-authorization');
 
-        $programmes = $this->listSubscribedProgrammesUseCase->execute($accessToken);
+            $programmes = $this->listSubscribedProgrammesUseCase->execute($accessToken);
 
-        $programmesOutput = [];
-        foreach ($programmes as $programme) {
-            $programmesOutput[] = new ProgrammeDto($programme->getProperties()->getTitle());
+            $programmesOutput = [];
+            foreach ($programmes as $programme) {
+                $programmesOutput[] = new ProgrammeDto($programme->getProperties()->getTitle());
+            }
+
+            return $this->json($programmesOutput, Response::HTTP_OK);
+        } catch (UnvalidatedAccessToken|NullPointerException $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
+        } catch (UninitialisedAppSpaceException|Exception|\Google\Exception|UninitialisedPupilSpaceException $e) {
+            throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
         }
-
-        return $this->json($programmesOutput, Response::HTTP_OK);
     }
 
     /**
@@ -134,22 +201,42 @@ class ProgrammesController extends AbstractController
             ref: new Model(type: DetailedProgrammeDto::class)
         )
     )]
+    #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Fichier non-trouvé'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'La configuration est incorrecte'
+    )]
     public function getProgrammeDetails(Request $request, string $programmeName): JsonResponse
     {
-        $accessToken = $request->headers->get('x-authorization');
+        try {
+            $accessToken = $request->headers->get('x-authorization');
 
-        $programme = $this->getProgrammeDetailsUseCase->execute($accessToken, $programmeName);
+            $programme = $this->getProgrammeDetailsUseCase->execute($accessToken, $programmeName);
 
-        $modulesOutput = [];
-        foreach ($programme['modules'] as $module) {
-            $modulesOutput[] = new ModuleDto($module['name']);
+            $modulesOutput = [];
+            foreach ($programme['modules'] as $module) {
+                $modulesOutput[] = new ModuleDto($module['name']);
+            }
+            $programmeOutput = new DetailedProgrammeDto(
+                $programme['name'],
+                $programme['personInCharge'],
+                $modulesOutput
+            );
+
+            return $this->json($programmeOutput, Response::HTTP_OK);
+        } catch (UnvalidatedAccessToken|NullPointerException $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
+        } catch (UninitialisedAppSpaceException|Exception|\Google\Exception $e) {
+            throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
         }
-        $programmeOutput = new DetailedProgrammeDto(
-            $programme['name'],
-            $programme['personInCharge'],
-            $modulesOutput
-        );
-
-        return $this->json($programmeOutput, Response::HTTP_OK);
     }
 }

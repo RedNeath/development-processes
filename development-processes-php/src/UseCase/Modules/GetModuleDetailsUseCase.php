@@ -2,9 +2,14 @@
 
 namespace App\UseCase\Modules;
 
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
 use App\Service\GoogleAuthService;
 use App\Service\SpreadsheetsService;
+use Google\Service\Exception;
 
 readonly class GetModuleDetailsUseCase
 {
@@ -17,6 +22,20 @@ readonly class GetModuleDetailsUseCase
     }
 
 
+    /**
+     * Exécute le cas d'utilisation.
+     *
+     * @param string $accessToken Le token d'accès.
+     * @param string $moduleName Le nom du module dont on souhaite obtenir les détails.
+     *
+     * @return array Un dictionnaire contenant les informations du module.
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé dans la base de données.
+     * @throws UninitialisedAppSpaceException Si l'élément spécifié n'existe pas dans l'espace racine.
+     * @throws SpreadsheetNotFoundException Quand le fichier demandé n'est pas trouvé.
+     * @throws \Google\Exception Si la configuration d'authentification est incorrecte.
+     * @throws Exception Ne devrait pas être jetée.
+     */
     public function execute(string $accessToken, string $moduleName): array
     {
         $client = $this->googleAuthService->validateAccessToken($accessToken);

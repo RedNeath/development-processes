@@ -19,6 +19,8 @@ readonly class ListRootFilesUseCase
     }
 
     /**
+     * Exécute le cas d'utilisation.
+     *
      * Retourne la liste des fichiers à la racine du dossier Drive de l'application
      *
      * @param string $accessToken Le token d'authentification aux services Google

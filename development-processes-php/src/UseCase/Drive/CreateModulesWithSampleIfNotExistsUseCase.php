@@ -26,6 +26,8 @@ readonly class CreateModulesWithSampleIfNotExistsUseCase
     }
 
     /**
+     * Exécute le cas d'utilisation.
+     *
      * @param string $accessToken Le token d'accès Google.
      * @param DriveFile[] $rootFiles Les fichiers à la racine du drive de l'appli.
      *

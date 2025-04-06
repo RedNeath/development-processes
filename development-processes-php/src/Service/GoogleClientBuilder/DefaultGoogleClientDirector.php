@@ -12,7 +12,8 @@ class DefaultGoogleClientDirector implements GoogleClientDirector
 
     public function __construct(
         private readonly ParameterBagInterface $parameters,
-    ) {
+    )
+    {
         $this->client = new Google_Client();
     }
 
@@ -38,6 +39,18 @@ class DefaultGoogleClientDirector implements GoogleClientDirector
         return $this->client;
     }
 
+    /**
+     * Crée un client Google avec un contexte d'authentification.
+     *
+     * En plus de la configuration par défaut appliquée par `makeClient`, cette méthode :
+     * - configure une URL de redirection OAuth ;
+     * - génère une URL d'authentification.
+     *
+     * @param string $redirectUri URL de redirection après l'authentification OAuth.
+     *
+     * @return Google_Client Le client Google configuré avec le contexte d'authentification.
+     * @throws Exception Si une erreur survient lors de la génération de l'URL d'authentification.
+     */
     public function makeClientWithAuthContext(string $redirectUri): Google_Client
     {
         $this->makeClient();

@@ -2,11 +2,17 @@
 
 namespace App\UseCase\Programmes;
 
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
+use App\Exception\UninitialisedPupilSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
 use App\Service\GoogleAuthService;
 use App\Service\ProgressionService;
 use App\Service\Spreadsheets\Sheet;
 use App\Service\SpreadsheetsService;
+use Google\Service\Exception;
 
 readonly class SubscribeToProgrammeIfNotAlreadySubscribedUseCase
 {
@@ -20,6 +26,20 @@ readonly class SubscribeToProgrammeIfNotAlreadySubscribedUseCase
     }
 
 
+    /**
+     * Exécute le cas d'utilisation.
+     *
+     * @param string $accessToken Le token d'accès.
+     * @param string $subscribingProgrammeName Le programme auquel souscrire l'utilisateur connecté.
+     *
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé dans la base de données.
+     * @throws UninitialisedAppSpaceException Si l'élément spécifié n'existe pas dans l'espace racine.
+     * @throws UninitialisedPupilSpaceException Si l'espace de l'élève n'est pas initialisé dans Google Drive.
+     * @throws SpreadsheetNotFoundException Si aucun fichier correspondant au nom spécifié n'est trouvé.
+     * @throws \Google\Exception Si la configuration d'authentification est incorrecte.
+     * @throws Exception Ne devrait jamais être levée.
+     */
     public function execute(string $accessToken, string $subscribingProgrammeName): void
     {
         $client = $this->googleAuthService->validateAccessToken($accessToken);

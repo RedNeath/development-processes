@@ -3,10 +3,16 @@
 namespace App\UseCase\Exercises;
 
 use App\Enum\ProgressionEnum;
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
 use App\Service\GoogleAuthService;
 use App\Service\SpreadsheetsService;
+use DateMalformedStringException;
 use DateTime;
+use Google\Service\Exception;
 
 readonly class GetExerciseDetailsUseCase
 {
@@ -19,6 +25,21 @@ readonly class GetExerciseDetailsUseCase
     }
 
 
+    /**
+     * Exécute le cas d'utilisation.
+     *
+     * @param string $accessToken Le token d'accès.
+     * @param string $exerciseName Le nom de l'exercice pour lequel on souhaite récupérer les détails.
+     *
+     * @return array Un dictionnaire avec les informations sur l'exercice.
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé dans la base de données.
+     * @throws UninitialisedAppSpaceException Si l'élément spécifié n'existe pas dans l'espace racine.
+     * @throws SpreadsheetNotFoundException Quand le fichier demandé n'est pas trouvé.
+     * @throws DateMalformedStringException
+     * @throws \Google\Exception Si la configuration d'authentification est incorrecte.
+     * @throws Exception Ne devrait jamais être jetée.
+     */
     public function execute(string $accessToken, string $exerciseName): array
     {
         $client = $this->googleAuthService->validateAccessToken($accessToken);
