@@ -8,6 +8,7 @@ use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
+use App\Exception\UninitialisedPupilSpaceException;
 use App\UseCase\Modules\GetModuleDetailsUseCase;
 use Google\Service\Exception;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -79,7 +80,7 @@ class ModulesController extends AbstractController
             throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
         } catch (SpreadsheetNotFoundException $e) {
             throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
-        } catch (UninitialisedAppSpaceException|Exception|\Google\Exception $e) {
+        } catch (UninitialisedAppSpaceException|UninitialisedPupilSpaceException|Exception|\Google\Exception $e) {
             throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
         }
     }

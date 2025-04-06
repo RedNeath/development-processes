@@ -235,7 +235,7 @@ class ProgrammesController extends AbstractController
             throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
         } catch (SpreadsheetNotFoundException $e) {
             throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
-        } catch (UninitialisedAppSpaceException|Exception|\Google\Exception $e) {
+        } catch (UninitialisedAppSpaceException|UninitialisedPupilSpaceException|Exception|\Google\Exception $e) {
             throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
         }
     }

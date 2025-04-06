@@ -89,7 +89,7 @@ class ExercisesController extends AbstractController
             throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
         } catch (SpreadsheetNotFoundException $e) {
             throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
-        } catch (UninitialisedAppSpaceException|DateMalformedStringException|Exception|\Google\Exception $e) {
+        } catch (UninitialisedAppSpaceException|DateMalformedStringException|Exception|\Google\Exception|UninitialisedPupilSpaceException $e) {
             throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
         }
     }

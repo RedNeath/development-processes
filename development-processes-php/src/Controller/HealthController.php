@@ -50,7 +50,7 @@ class HealthController extends AbstractController
             ->from('server@development-processes-web.org')
             ->to('maintainer@development-processes-web.org')
             ->subject('SERVER HEALTH REPORT')
-            ->html("<table><tbody><tr><td>Message</td><td>{$health->message}</td></tr><tr><td>Path</td><td>{$health->path}</td></tr></tbody></table>");
+            ->html("<table><tbody><tr><td>Message</td><td>$health->message</td></tr><tr><td>Path</td><td>$health->path</td></tr></tbody></table>");
 
         $this->mailer->send($email);
         return new Response(null, Response::HTTP_NO_CONTENT);

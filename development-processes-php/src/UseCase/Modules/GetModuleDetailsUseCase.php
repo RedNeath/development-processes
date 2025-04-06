@@ -6,6 +6,7 @@ use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
+use App\Exception\UninitialisedPupilSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
 use App\Service\GoogleAuthService;
 use App\Service\SpreadsheetsService;
@@ -32,6 +33,7 @@ readonly class GetModuleDetailsUseCase
      * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
      * @throws NullPointerException Si le token donné n'a pas pu être trouvé dans la base de données.
      * @throws UninitialisedAppSpaceException Si l'élément spécifié n'existe pas dans l'espace racine.
+     * @throws UninitialisedPupilSpaceException Si l'espace de l'élève n'est pas initialisé dans Google Drive.
      * @throws SpreadsheetNotFoundException Quand le fichier demandé n'est pas trouvé.
      * @throws \Google\Exception Si la configuration d'authentification est incorrecte.
      * @throws Exception Ne devrait pas être jetée.

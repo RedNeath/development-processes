@@ -117,7 +117,6 @@ readonly class ProgressionService
      * @throws UninitialisedAppSpaceException Si le dossier de l'application n'a pas pu être trouvé dans le Drive.
      * @throws UninitialisedPupilSpaceException Si l'espace de l'élève n'est pas initialisé dans Google Drive.
      * @throws SpreadsheetNotFoundException Quand le fichier demandé n'est pas trouvé.
-     * @throws NullPointerException Si une feuille requise n'est pas trouvée dans le tableur.
      * @throws Exception Ne devrait jamais arriver.
      */
     public function copyModuleExercisesWithProgression(Google_Client $client, PatouneUser $patouneUser, GoogleSheet $moduleSheet, string $modulesSpreadsheetId, Sheet $userModuleSheet): void

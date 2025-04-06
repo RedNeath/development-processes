@@ -5,6 +5,8 @@ namespace App\Service;
 use App\Entity\PatouneUser;
 use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
+use App\Exception\UninitialisedPupilSpaceException;
 use App\Service\DriveFiles\DriveFile;
 use App\Service\Spreadsheets\Sheet;
 use Google\Service\Exception;
@@ -143,7 +145,6 @@ class SpreadsheetsService
      * @throws UninitialisedAppSpaceException Si le dossier de l'application n'a pas pu être trouvé dans le Drive.
      * @throws UninitialisedPupilSpaceException Si l'espace de l'élève n'est pas initialisé dans Google Drive.
      * @throws SpreadsheetNotFoundException Si aucun fichier correspondant au nom spécifié n'est trouvé.
-     * @throws NullPointerException Si une feuille requise n'est pas trouvée dans le tableur.
      * @throws Exception Ne devrait jamais être levée.
      */
     public function getUserSpreadsheet(Google_Client $client, PatouneUser $patouneUser, string $spreadsheetName): Spreadsheet
