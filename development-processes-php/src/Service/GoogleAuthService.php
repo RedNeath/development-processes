@@ -10,12 +10,14 @@ use App\Service\GoogleClientBuilder\GoogleClientDirector;
 use Google\Exception;
 use Google_Client;
 
-readonly class GoogleAuthService
+readonly class GoogleAuthService implements GoogleAuthServiceInterface
 {
     public function __construct(
-        private GoogleClientDirector $googleClientDirector,
+        private GoogleClientDirector  $googleClientDirector,
         private AccessTokenRepository $accessTokenRepository,
-    ) {}
+    )
+    {
+    }
 
     /**
      * Renvoie l'adresse vers laquelle le front devra rediriger l'utilisateur
@@ -71,7 +73,7 @@ readonly class GoogleAuthService
     {
         $expiredAccessToken = $this->accessTokenRepository
             ->findOneBy(['accessToken' => $expiredAccessTokenString, 'redirectUri' => $redirectUri]);
-        if (is_null($expiredAccessToken))  {
+        if (is_null($expiredAccessToken)) {
             throw new NullPointerException(
                 "Expired access token not found in the database.",
                 $expiredAccessTokenString

@@ -5,15 +5,15 @@ namespace App\UseCase\Drive;
 use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Service\DriveFiles\DriveFile;
-use App\Service\DriveService;
-use App\Service\GoogleAuthService;
+use App\Service\DriveServiceInterface;
+use App\Service\GoogleAuthServiceInterface;
 use Google\Exception;
 
 readonly class ListRootFilesUseCase
 {
     public function __construct(
-        private DriveService      $driveService,
-        private GoogleAuthService $googleAuthService
+        private DriveServiceInterface      $driveService,
+        private GoogleAuthServiceInterface $googleAuthService
     )
     {
     }

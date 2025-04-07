@@ -8,16 +8,16 @@ use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
 use App\Exception\UninitialisedPupilSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
-use App\Service\GoogleAuthService;
-use App\Service\ProgressionService;
+use App\Service\GoogleAuthServiceInterface;
+use App\Service\ProgressionServiceInterface;
 use Google\Service\Exception;
 
 readonly class CompleteExerciseUseCase
 {
     public function __construct(
-        private AccessTokenRepository $accessTokenRepository,
-        private GoogleAuthService     $googleAuthService,
-        private ProgressionService    $progressionService,
+        private AccessTokenRepository       $accessTokenRepository,
+        private GoogleAuthServiceInterface  $googleAuthService,
+        private ProgressionServiceInterface $progressionService,
     )
     {
     }

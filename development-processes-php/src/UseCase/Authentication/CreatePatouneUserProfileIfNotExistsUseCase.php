@@ -8,8 +8,8 @@ use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Exception\UninitialisedAppSpaceException;
 use App\Repository\PatouneUserRepository;
-use App\Service\DriveService;
-use App\Service\GoogleAuthService;
+use App\Service\DriveServiceInterface;
+use App\Service\GoogleAuthServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Google\Exception;
 use Google\Service\Oauth2;
@@ -17,10 +17,10 @@ use Google\Service\Oauth2;
 readonly class CreatePatouneUserProfileIfNotExistsUseCase
 {
     public function __construct(
-        private PatouneUserRepository  $patouneUserRepository,
-        private EntityManagerInterface $entityManager,
-        private GoogleAuthService      $googleAuthService,
-        private DriveService           $driveService,
+        private PatouneUserRepository      $patouneUserRepository,
+        private EntityManagerInterface     $entityManager,
+        private GoogleAuthServiceInterface $googleAuthService,
+        private DriveServiceInterface      $driveService,
     )
     {
     }

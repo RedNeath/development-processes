@@ -8,19 +8,19 @@ use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
 use App\Exception\UninitialisedPupilSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
-use App\Service\GoogleAuthService;
-use App\Service\ProgressionService;
+use App\Service\GoogleAuthServiceInterface;
+use App\Service\ProgressionServiceInterface;
 use App\Service\Spreadsheets\Sheet;
-use App\Service\SpreadsheetsService;
+use App\Service\SpreadsheetsServiceInterface;
 use Google\Service\Exception;
 
 readonly class SubscribeToProgrammeIfNotAlreadySubscribedUseCase
 {
     public function __construct(
-        private AccessTokenRepository $accessTokenRepository,
-        private SpreadsheetsService   $spreadsheetsService,
-        private ProgressionService    $progressionService,
-        private GoogleAuthService     $googleAuthService,
+        private AccessTokenRepository        $accessTokenRepository,
+        private SpreadsheetsServiceInterface $spreadsheetsService,
+        private ProgressionServiceInterface  $progressionService,
+        private GoogleAuthServiceInterface   $googleAuthService,
     )
     {
     }

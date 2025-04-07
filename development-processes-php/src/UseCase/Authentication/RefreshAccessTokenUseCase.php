@@ -4,14 +4,16 @@ namespace App\UseCase\Authentication;
 
 use App\Entity\Authentication\AccessToken;
 use App\Exception\NullPointerException;
-use App\Service\GoogleAuthService;
+use App\Service\GoogleAuthServiceInterface;
 use Google\Exception;
 
 readonly class RefreshAccessTokenUseCase
 {
     public function __construct(
-        private GoogleAuthService $googleAuthService,
-    ) {}
+        private GoogleAuthServiceInterface $googleAuthService,
+    )
+    {
+    }
 
     /**
      * Exécute le cas d'utilisation.

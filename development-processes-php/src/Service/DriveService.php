@@ -12,7 +12,7 @@ use Google\Service\Exception;
 use Google_Client;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class DriveService
+class DriveService implements DriveServiceInterface
 {
     private ?Drive $distantDriveService = null;
 
@@ -30,7 +30,7 @@ class DriveService
      *
      * @return Drive Le service Google Drive distant.
      */
-    public function getDistantDriveService(Google_Client $client): Drive
+    private function getDistantDriveService(Google_Client $client): Drive
     {
         if (is_null($this->distantDriveService)) {
             $this->distantDriveService = new Drive($client);
@@ -53,9 +53,11 @@ class DriveService
     }
 
     /**
-     * Génère le nom de
-     * @param PatouneUser $pupil
-     * @return string
+     * Génère le nom de dossier Drive pour le stagiaire donné.
+     *
+     * @param PatouneUser $pupil Le stagiaire.
+     *
+     * @return string Le nom de dossier (pas un chemin).
      */
     public function getPupilDirectoryName(PatouneUser $pupil): string
     {

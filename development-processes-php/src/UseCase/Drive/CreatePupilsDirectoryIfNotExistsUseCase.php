@@ -5,19 +5,19 @@ namespace App\UseCase\Drive;
 use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Service\DriveFiles\DriveFile;
-use App\Service\DriveService;
-use App\Service\FileService;
-use App\Service\GoogleAuthService;
+use App\Service\DriveServiceInterface;
+use App\Service\FileServiceInterface;
+use App\Service\GoogleAuthServiceInterface;
 use Google\Exception;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 readonly class CreatePupilsDirectoryIfNotExistsUseCase
 {
     public function __construct(
-        private DriveService          $driveService,
-        private GoogleAuthService     $googleAuthService,
-        private ParameterBagInterface $parameters,
-        private FileService           $fileService,
+        private DriveServiceInterface      $driveService,
+        private GoogleAuthServiceInterface $googleAuthService,
+        private ParameterBagInterface      $parameters,
+        private FileServiceInterface       $fileService,
     )
     {
     }

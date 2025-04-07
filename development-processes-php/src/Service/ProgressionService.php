@@ -15,10 +15,10 @@ use Google\Service\Exception;
 use Google\Service\Sheets\Sheet as GoogleSheet;
 use Google_Client;
 
-readonly class ProgressionService
+readonly class ProgressionService implements ProgressionServiceInterface
 {
     public function __construct(
-        private SpreadsheetsService $spreadsheetsService,
+        private SpreadsheetsServiceInterface $spreadsheetsService,
     )
     {
     }

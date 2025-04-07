@@ -18,7 +18,7 @@ use Google\Service\Sheets\Spreadsheet;
 use Google\Service\Sheets\ValueRange;
 use Google_Client;
 
-class SpreadsheetsService
+class SpreadsheetsService implements SpreadsheetsServiceInterface
 {
     /**
      * NE PAS UTILISER DIRECTEMENT ! PASSER PAR LA MÉTHODE getSheetService() !
@@ -26,7 +26,7 @@ class SpreadsheetsService
     private ?Sheets $distantSheetService = null;
 
     public function __construct(
-        private readonly DriveService $driveService,
+        private readonly DriveServiceInterface $driveService,
     )
     {
     }

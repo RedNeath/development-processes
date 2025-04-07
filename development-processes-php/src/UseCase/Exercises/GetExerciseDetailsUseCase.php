@@ -9,8 +9,8 @@ use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
 use App\Exception\UninitialisedPupilSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
-use App\Service\GoogleAuthService;
-use App\Service\SpreadsheetsService;
+use App\Service\GoogleAuthServiceInterface;
+use App\Service\SpreadsheetsServiceInterface;
 use DateMalformedStringException;
 use DateTime;
 use Google\Service\Exception;
@@ -18,9 +18,9 @@ use Google\Service\Exception;
 readonly class GetExerciseDetailsUseCase
 {
     public function __construct(
-        private AccessTokenRepository $accessTokenRepository,
-        private SpreadsheetsService   $spreadsheetsService,
-        private GoogleAuthService     $googleAuthService,
+        private AccessTokenRepository        $accessTokenRepository,
+        private SpreadsheetsServiceInterface $spreadsheetsService,
+        private GoogleAuthServiceInterface   $googleAuthService,
     )
     {
     }
