@@ -3,6 +3,10 @@ import Exercise from "@/classes/Exercise.js"
 import apiClient from "./api-service/ApiClient";
 import ApiDefinitionService from "./api-service/ApiDefinitionService";
 
+/**
+ * @param {string} moduleName
+ * @returns {Promise<DetailedModule>}
+ */
 export async function getModuleDetails(moduleName) {
   let apiDefinition = new ApiDefinitionService({successCodes: [200], warningCodes: []});
 

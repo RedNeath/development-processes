@@ -3,8 +3,10 @@ import WarningError from '@/services/api-service/WarningError.js';
 export default class ApiDefinitionService {
   /**
    * @param {Object} codes
-   * @param {Array} codes.successCodes
-   * @param {Array} codes.warningCodes
+   * @param {*[]} codes.successCodes
+   * @param {*[]} codes.warningCodes
+   *
+   * @returns {ApiDefinitionService}
    */
   constructor(codes) {
     this.successCodes = codes.successCodes;
