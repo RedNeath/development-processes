@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Service;
+
+use App\Entity\Authentication\AccessToken;
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use Google\Exception;
+use Google_Client;
+
+interface GoogleAuthServiceInterface
+{
+    /**
+     * Renvoie l'adresse vers laquelle le front devra rediriger l'utilisateur
+     * pour la connexion via Google.
+     *
+     * @param string $redirectUri L'uri à laquelle l'utilisateur devra être
+     * redirigé après authentification.
+     *
+     * @returns string L'url de redirection pour s'authentifier.
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     */
+    public function getAuthUrl(string $redirectUri): string;
+
+    /**
+     * Récupère le token d'authentification auprès de Google à l'aide du code
+     * du compte venant d'être authentifié.
+     *
+     * @param string $redirectUri La même uri de redirection que pour la
+     * génération de l'url d'authentification (coïncidence des sources).
+     * @param string $accountCode Le code du compte authentifié
+     *
+     * @return AccessToken Le token d'authentification de l'utilisateur.
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     */
+    public function getAccessToken(string $redirectUri, string $accountCode): AccessToken;
+
+    /**
+     * Récupère un nouvel access token à partir du refresh token lui étant
+     * associé en base de données.
+     *
+     * @param string $redirectUri La même uri de redirection que pour la
+     *  génération de l'url d'authentification (coïncidence des sources).
+     * @param string $expiredAccessTokenString L'access token qui a expiré
+     *
+     * @return AccessToken Le nouvel token d'authentification de l'utilisateur.
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     * @throws NullPointerException Si le refresh token pour le token donné n'a
+     * pas pu être trouvé dans la base de données (il faudra se reconnecter).
+     */
+    public function refreshAccessToken(string $redirectUri, string $expiredAccessTokenString): AccessToken;
+
+    /**
+     * Notifie le service Google pour vérifier l'authenticité d'un token d'accès.
+     *
+     * @param string $accessTokenString L'access token à vérifier.
+     *
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé
+     * dans la base de données.
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
+     */
+    public function validateAccessToken(string $accessTokenString): Google_Client;
+}

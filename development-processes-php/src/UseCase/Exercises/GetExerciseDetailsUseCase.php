@@ -2,22 +2,46 @@
 
 namespace App\UseCase\Exercises;
 
+use App\Enum\ProgressionEnum;
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
+use App\Exception\UninitialisedPupilSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
-use App\Service\GoogleAuthService;
-use App\Service\SpreadsheetsService;
+use App\Service\GoogleAuthServiceInterface;
+use App\Service\SpreadsheetsServiceInterface;
+use DateMalformedStringException;
 use DateTime;
+use Google\Service\Exception;
 
 readonly class GetExerciseDetailsUseCase
 {
     public function __construct(
-        private AccessTokenRepository $accessTokenRepository,
-        private SpreadsheetsService   $spreadsheetsService,
-        private GoogleAuthService     $googleAuthService,
+        private AccessTokenRepository        $accessTokenRepository,
+        private SpreadsheetsServiceInterface $spreadsheetsService,
+        private GoogleAuthServiceInterface   $googleAuthService,
     )
     {
     }
 
 
+    /**
+     * Exécute le cas d'utilisation.
+     *
+     * @param string $accessToken Le token d'accès.
+     * @param string $exerciseName Le nom de l'exercice pour lequel on souhaite récupérer les détails.
+     *
+     * @return array Un dictionnaire avec les informations sur l'exercice.
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé dans la base de données.
+     * @throws UninitialisedAppSpaceException Si l'élément spécifié n'existe pas dans l'espace racine.
+     * @throws UninitialisedPupilSpaceException Si l'espace de l'élève n'est pas initialisé dans Google Drive.
+     * @throws SpreadsheetNotFoundException Quand le fichier demandé n'est pas trouvé.
+     * @throws DateMalformedStringException
+     * @throws \Google\Exception Si la configuration d'authentification est incorrecte.
+     * @throws Exception Ne devrait jamais être jetée.
+     */
     public function execute(string $accessToken, string $exerciseName): array
     {
         $client = $this->googleAuthService->validateAccessToken($accessToken);
@@ -41,8 +65,8 @@ readonly class GetExerciseDetailsUseCase
             'progressState' => $userExerciseData['data'][0][1],
             'theoreticalStartDate' => trim($rootExerciseData['data'][4][1]) === "" ? null : new DateTime($rootExerciseData['data'][4][1]),
             'theoreticalEndDate' => trim($rootExerciseData['data'][5][1]) === "" ? null : new DateTime($rootExerciseData['data'][5][1]),
-            'practicalStartDate' => ($userExerciseData['data'][0][1] === "Yet to be done" || trim($userExerciseData['data'][1][1]) === "") ? null : new DateTime($userExerciseData['data'][1][1]),
-            'practicalEndDate' => ($userExerciseData['data'][0][1] !== "Completed" || trim($userExerciseData['data'][2][1]) === "") ? null : new DateTime($userExerciseData['data'][2][1]),
+            'practicalStartDate' => ($userExerciseData['data'][0][1] === ProgressionEnum::YET_TO_BE_DONE || trim($userExerciseData['data'][1][1]) === "") ? null : new DateTime($userExerciseData['data'][1][1]),
+            'practicalEndDate' => ($userExerciseData['data'][0][1] !== ProgressionEnum::COMPLETED || trim($userExerciseData['data'][2][1]) === "") ? null : new DateTime($userExerciseData['data'][2][1]),
             'type' => $rootExerciseData['data'][6][1],
         ];
     }

@@ -2,14 +2,16 @@
 
 namespace App\UseCase\Authentication;
 
-use App\Service\GoogleAuthService;
+use App\Service\GoogleAuthServiceInterface;
 use Google\Exception;
 
 readonly class GenerateAuthUrlUseCase
 {
     public function __construct(
-        private GoogleAuthService $googleAuthService,
-    ) {}
+        private GoogleAuthServiceInterface $googleAuthService,
+    )
+    {
+    }
 
     /**
      * Exécute le cas d'utilisation.

@@ -12,7 +12,7 @@ use Google\Service\Exception;
 use Google_Client;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class DriveService
+class DriveService implements DriveServiceInterface
 {
     private ?Drive $distantDriveService = null;
 
@@ -22,9 +22,17 @@ class DriveService
     {
     }
 
-    public function getDistantDriveService(Google_Client $client): Drive
+    /**
+     * Récupère le service distant de Google Drive.
+     * Instancie le service distant si celui-ci n'est pas encore défini.
+     *
+     * @param Google_Client $client Le client Google nécessaire pour initialiser le service Drive.
+     *
+     * @return Drive Le service Google Drive distant.
+     */
+    private function getDistantDriveService(Google_Client $client): Drive
     {
-        if (null === $this->distantDriveService) {
+        if (is_null($this->distantDriveService)) {
             $this->distantDriveService = new Drive($client);
         }
 
@@ -45,9 +53,11 @@ class DriveService
     }
 
     /**
-     * Génère le nom de
-     * @param PatouneUser $pupil
-     * @return string
+     * Génère le nom de dossier Drive pour le stagiaire donné.
+     *
+     * @param PatouneUser $pupil Le stagiaire.
+     *
+     * @return string Le nom de dossier (pas un chemin).
      */
     public function getPupilDirectoryName(PatouneUser $pupil): string
     {
@@ -83,6 +93,16 @@ class DriveService
         return $files;
     }
 
+    /**
+     * Récupère l'élément racine dans Google Drive en fonction de son nom.
+     *
+     * @param Google_Client $client Le client Google utilisé pour effectuer les requêtes.
+     * @param string $itemName Le nom de l'élément à récupérer.
+     *
+     * @return DriveFile L'objet représentant le fichier Drive correspondant.
+     * @throws UninitialisedAppSpaceException Si l'élément spécifié n'existe pas dans l'espace racine.
+     * @throws Exception Ne devrait pas être jeté.
+     */
     public function getRootItem(Google_Client $client, string $itemName): DriveFile
     {
         $rootId = $this->extractDocumentId(
@@ -117,6 +137,25 @@ class DriveService
         return $this->getRootItem($client, "pupils");
     }
 
+    /**
+     * Récupère le répertoire du stagiaire dans Google Drive, en se basant sur
+     * les informations de l'élève et le client Google.
+     *
+     * Cette méthode recherche dans le répertoire des élèves un sous-dossier
+     * correspondant au répertoire assigné à un élève donné. Si le répertoire
+     * n'existe pas, une exception est levée.
+     *
+     * @param Google_Client $client Le client Google authentifié pour effectuer
+     *                              les requêtes Drive.
+     * @param PatouneUser $pupil L'utilisateur représentant l'élève.
+     *
+     * @return DriveFile Les informations sur le répertoire de l'élève dans Google Drive.
+     * @throws UninitialisedPupilSpaceException Si l'espace de l'élève n'est pas
+     *                                          initialisé dans Google Drive.
+     * @throws UninitialisedAppSpaceException Si le dossier de l'application n'a
+     *                                        pas pu être trouvé dans le Drive.
+     * @throws Exception Ne devrait jamais être levée.
+     */
     public function getPupilDirectory(Google_Client $client, PatouneUser $pupil): DriveFile
     {
         $pupilsDirectoryId = $this->getPupilsDirectory($client)->id;
@@ -137,6 +176,32 @@ class DriveService
         );
     }
 
+    /**
+     * Récupère un fichier spécifique depuis le répertoire Google Drive d'un
+     * stagiaire.
+     *
+     * Cette méthode recherche et récupère un fichier par son nom dans le répertoire
+     * Google Drive associé à un élève spécifique. Elle commence par obtenir l'ID
+     * du répertoire de l'élève, puis effectue une requête pour trouver le fichier
+     * par son nom.
+     *
+     * @param Google_Client $client Le client Google authentifié utilisé pour
+     *                              accéder à l'API Drive.
+     * @param PatouneUser $pupil L'entité représentant le stagiaire pour lequel
+     *                           on souhaite récupérer le fichier.
+     * @param string $fileName Le nom exact du fichier recherché dans le
+     *                         répertoire de l'élève.
+     *
+     * @return DriveFile L'objet contenant les métadonnées du fichier trouvé.
+     *
+     * @throws SpreadsheetNotFoundException Si aucun fichier correspondant au nom
+     *                                      spécifié n'est trouvé.
+     * @throws UninitialisedPupilSpaceException Si l'espace de l'élève n'est pas
+     *                                          initialisé dans Google Drive.
+     * @throws UninitialisedAppSpaceException Si le dossier de l'application n'a
+     *                                        pas pu être trouvé dans le Drive.
+     * @throws Exception Ne devrait jamais être levée.
+     */
     public function getPupilFile(Google_Client $client, PatouneUser $pupil, string $fileName): DriveFile
     {
         $pupilDirectoryId = $this->getPupilDirectory($client, $pupil)->id;

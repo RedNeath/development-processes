@@ -2,65 +2,45 @@
 
 namespace App\UseCase\Exercises;
 
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
+use App\Exception\UninitialisedPupilSpaceException;
 use App\Repository\Authentication\AccessTokenRepository;
-use App\Service\GoogleAuthService;
-use App\Service\Spreadsheets\Sheet;
-use App\Service\SpreadsheetsService;
-use DateTime;
-use DateTimeInterface;
+use App\Service\GoogleAuthServiceInterface;
+use App\Service\ProgressionServiceInterface;
+use Google\Service\Exception;
 
 readonly class StartExerciseUseCase
 {
     public function __construct(
-        private AccessTokenRepository $accessTokenRepository,
-        private SpreadsheetsService   $spreadsheetsService,
-        private GoogleAuthService     $googleAuthService,
+        private AccessTokenRepository       $accessTokenRepository,
+        private ProgressionServiceInterface $progressionService,
+        private GoogleAuthServiceInterface  $googleAuthService,
     )
     {
     }
 
-
+    /**
+     * Exécute le cas d'utilisation.
+     *
+     * @param string $accessToken Le token d'accès.
+     * @param string $exerciseName Le nom de l'exercice à passer à l'état In progress.
+     *
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
+     * @throws UninitialisedAppSpaceException Si le dossier de l'application n'a pas pu être trouvé dans le Drive.
+     * @throws UninitialisedPupilSpaceException Si l'espace de l'élève n'est pas initialisé dans Google Drive.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé dans la base de données.
+     * @throws SpreadsheetNotFoundException Quand le fichier demandé n'est pas trouvé.
+     * @throws \Google\Exception Si la configuration d'authentification est incorrecte.
+     * @throws Exception Ne devrait jamais arriver.
+     */
     public function execute(string $accessToken, string $exerciseName): void
     {
         $client = $this->googleAuthService->validateAccessToken($accessToken);
         $patouneUser = $this->accessTokenRepository->find($accessToken)->getPatouneUser();
 
-        // Mise à jour dans le fichier des exercices
-        $userExercisesSpreadsheet = $this->spreadsheetsService->getUserSpreadsheet($client, $patouneUser, "exercises");
-        $userExerciseSheet = $this->spreadsheetsService->getSheet($userExercisesSpreadsheet->getSheets(), $exerciseName); // Va crash si l'exercice n'est pas parmi ceux des modules de l'utilisateur.
-        $exerciseData = $this->spreadsheetsService->readSheetData($client, $userExerciseSheet, $userExercisesSpreadsheet->getSpreadsheetId());
-        $revisedExerciseSheet = new Sheet(
-            $userExercisesSpreadsheet->getSpreadsheetId(),
-            "'$exerciseName'!A1:B999",
-            [
-                [$exerciseData['data'][0][0], "In progress"],
-                ["Start date:", (new DateTime())->format(DateTimeInterface::ATOM)],
-            ]
-        );
-        $this->spreadsheetsService->writeToRange($client, $revisedExerciseSheet);
-
-        // Mise à jour dans le fichier des modules
-        $rootExercisesSpreadsheet = $this->spreadsheetsService->getRootSpreadsheet($client, "exercises");
-        $rootExerciseSheet = $this->spreadsheetsService->getSheet($rootExercisesSpreadsheet->getSheets(), $exerciseName);
-        $rootExerciseData = $this->spreadsheetsService->readSheetData($client, $rootExerciseSheet, $rootExercisesSpreadsheet->getSpreadsheetId());
-        $moduleName = $rootExerciseData['data'][1][1];
-
-        $userModulesSpreadsheet = $this->spreadsheetsService->getUserSpreadsheet($client, $patouneUser, "modules");
-        $userModuleSheet = $this->spreadsheetsService->getSheet($userModulesSpreadsheet->getSheets(), $moduleName); // Va crash si le module n'est pas parmi ceux de l'utilisateur.
-        $moduleData = $this->spreadsheetsService->readSheetData($client, $userModuleSheet, $userModulesSpreadsheet->getSpreadsheetId());
-        $revisedModuleData = [];
-        foreach ($moduleData['data'] as $exerciseData) {
-            if ($exerciseData[0] === $exerciseName) {
-                $revisedModuleData[] = [$exerciseData[0], "In progress"];
-            } else {
-                $revisedModuleData[] = $exerciseData;
-            }
-        }
-        $revisedModuleSheet = new Sheet(
-            $userModulesSpreadsheet->getSpreadsheetId(),
-            "'$moduleName'!A1:B999",
-            $revisedModuleData
-        );
-        $this->spreadsheetsService->writeToRange($client, $revisedModuleSheet);
+        $this->progressionService->markExerciseAsInProgress($client, $patouneUser, $exerciseName);
     }
 }
