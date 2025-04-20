@@ -4,6 +4,10 @@ import ApiDefinitionService from "./api-service/ApiDefinitionService";
 import DetailedProgramme from "@/classes/DetailedProgramme.js";
 import Module from "@/classes/Module.js";
 
+/**
+ * @param {string} programmeName
+ * @returns {Promise<void>}
+ */
 export async function subscribeToProgramme(programmeName) {
   let apiDefinition = new ApiDefinitionService({successCodes: [204], warningCodes: []});
 
@@ -11,6 +15,10 @@ export async function subscribeToProgramme(programmeName) {
   apiDefinition.checkResponseConformity(apiResponse);
 }
 
+/**
+ * @param {string} programmeName
+ * @returns {Promise<void>}
+ */
 export async function unsubscribeFromProgramme(programmeName) {
   let apiDefinition = new ApiDefinitionService({successCodes: [204], warningCodes: []});
 
@@ -18,6 +26,9 @@ export async function unsubscribeFromProgramme(programmeName) {
   apiDefinition.checkResponseConformity(apiResponse);
 }
 
+/**
+ * @returns {Promise<Programme[]>}
+ */
 export async function listSubscribedProgrammes() {
   let apiDefinition = new ApiDefinitionService({successCodes: [200], warningCodes: []});
 
@@ -30,6 +41,10 @@ export async function listSubscribedProgrammes() {
   return programmes;
 }
 
+/**
+ * @param {string} moduleName
+ * @returns {Promise<DetailedProgramme>}
+ */
 export async function getProgrammeDetails(moduleName) {
   let apiDefinition = new ApiDefinitionService({successCodes: [200], warningCodes: []});
 

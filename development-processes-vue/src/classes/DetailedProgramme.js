@@ -2,7 +2,9 @@ export default class DetailedProgramme {
   /**
    * @param {string} name
    * @param {string} personInCharge
-   * @param {Array} modules
+   * @param {*[]} modules
+   *
+   * @returns {DetailedProgramme}
    */
   constructor(name, personInCharge, modules) {
     this.name = name;

@@ -2,7 +2,9 @@ export default class DetailedModule {
   /**
    * @param {string} name
    * @param {string} image
-   * @param {Array} exercises
+   * @param {*[]} exercises
+   *
+   * @returns {DetailedModule}
    */
   constructor(name, image, exercises) {
     this.name = name;

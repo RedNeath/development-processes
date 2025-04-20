@@ -2,6 +2,10 @@ import DetailedExercise from "@/classes/DetailedExercise.js"
 import apiClient from "./api-service/ApiClient";
 import ApiDefinitionService from "./api-service/ApiDefinitionService";
 
+/**
+ * @param {string} exerciseName
+ * @returns {Promise<DetailedExercise>}
+ */
 export async function getExerciseDetails(exerciseName) {
   let apiDefinition = new ApiDefinitionService({successCodes: [200], warningCodes: []});
 
@@ -23,6 +27,10 @@ export async function getExerciseDetails(exerciseName) {
   );
 }
 
+/**
+ * @param {string} exerciseName
+ * @returns {Promise<void>}
+ */
 export async function startExercise(exerciseName) {
   let apiDefinition = new ApiDefinitionService({successCodes: [204], warningCodes: []});
 
@@ -30,6 +38,10 @@ export async function startExercise(exerciseName) {
   apiDefinition.checkResponseConformity(apiResponse);
 }
 
+/**
+ * @param {string} exerciseName
+ * @returns {Promise<void>}
+ */
 export async function completeExercise(exerciseName) {
   let apiDefinition = new ApiDefinitionService({successCodes: [204], warningCodes: []});
 

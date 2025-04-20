@@ -1,6 +1,8 @@
 export default class Programme {
     /**
-     * @param {string} name 
+     * @param {string} name
+     *
+     * @returns {Programme}
      */
     constructor(name) {
         this.name = name;

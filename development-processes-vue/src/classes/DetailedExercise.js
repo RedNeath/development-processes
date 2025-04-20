@@ -11,6 +11,8 @@ export default class DetailedExercise {
    * @param {?number} practicalStartDate
    * @param {?number} practicalEndDate
    * @param {string} type
+   *
+   * @returns {DetailedExercise}
    */
   constructor(
     title,
