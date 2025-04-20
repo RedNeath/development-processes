@@ -61,6 +61,4 @@ interface GoogleAuthServiceInterface
      * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
      */
     public function validateAccessToken(string $accessTokenString): Google_Client;
-
-
 }
