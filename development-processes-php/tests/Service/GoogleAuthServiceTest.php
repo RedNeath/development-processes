@@ -6,9 +6,14 @@ use App\Entity\Authentication\AccessToken;
 use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Repository\Authentication\AccessTokenRepository;
+use App\Repository\PatouneUserRepository;
+use App\Service\Factories\OAuth2Factory;
 use App\Service\GoogleAuthService;
 use App\Service\GoogleClientBuilder\GoogleClientDirector;
+use App\Tests\CustomClasses\CustomUserinfo;
 use Exception;
+use Google\Service\Oauth2;
+use Google\Service\Oauth2\Resource\Userinfo;
 use Google_Client;
 use PHPUnit\Framework\TestCase;
 use function PHPUnit\Framework\assertEquals;
@@ -49,8 +54,10 @@ class GoogleAuthServiceTest extends TestCase
     {
         $googleClientDirector = $this->createMock(GoogleClientDirector::class);
         $accessTokenRepository = $this->createMock(AccessTokenRepository::class);
+        $patouneUserRepository = $this->createMock(PatouneUserRepository::class);
+        $oAuth2Factory = $this->createMock(OAuth2Factory::class);
         $googleClient = $this->createMock(Google_Client::class);
-        $googleAuthService = new GoogleAuthService($googleClientDirector, $accessTokenRepository);
+        $googleAuthService = new GoogleAuthService($googleClientDirector, $accessTokenRepository, $patouneUserRepository, $oAuth2Factory);
 
         $googleClientDirector->expects($this->any())
             ->method('makeClient')
@@ -71,8 +78,12 @@ class GoogleAuthServiceTest extends TestCase
     {
         $googleClientDirector = $this->createMock(GoogleClientDirector::class);
         $accessTokenRepository = $this->createMock(AccessTokenRepository::class);
+        $patouneUserRepository = $this->createMock(PatouneUserRepository::class);
+        $oAuth2Factory = $this->createMock(OAuth2Factory::class);
+        $oAuth2Connection = $this->createMock(Oauth2::class);
+        $oAuth2Connection->userinfo = $this->createMock(Userinfo::class);
         $googleClient = $this->createMock(Google_Client::class);
-        $googleAuthService = new GoogleAuthService($googleClientDirector, $accessTokenRepository);
+        $googleAuthService = new GoogleAuthService($googleClientDirector, $accessTokenRepository, $patouneUserRepository, $oAuth2Factory);
 
         $googleClientDirector->expects($this->any())
             ->method('makeClientWithAuthContext')
@@ -86,6 +97,10 @@ class GoogleAuthServiceTest extends TestCase
         $accessTokenRepository->expects($this->any())
             ->method('add')
             ->willReturn(new AccessToken());
+
+        $oAuth2Factory->method('createOAuth2')->willReturn($oAuth2Connection);
+
+        $oAuth2Connection->userinfo->method('get')->willReturn(new CustomUserinfo('email', null, null));
 
         assertEquals($result, ($googleAuthService->getAccessToken($redirectUri, $accountCode))::class);
         assertEquals($exception, null);
@@ -102,8 +117,10 @@ class GoogleAuthServiceTest extends TestCase
 
         $googleClientDirector = $this->createMock(GoogleClientDirector::class);
         $accessTokenRepository = $this->createMock(AccessTokenRepository::class);
+        $patouneUserRepository = $this->createMock(PatouneUserRepository::class);
+        $oAuth2Factory = $this->createMock(OAuth2Factory::class);
         $googleClient = $this->createMock(Google_Client::class);
-        $googleAuthService = new GoogleAuthService($googleClientDirector, $accessTokenRepository);
+        $googleAuthService = new GoogleAuthService($googleClientDirector, $accessTokenRepository, $patouneUserRepository, $oAuth2Factory);
 
         $googleClientDirector->expects($this->any())
             ->method('makeClientWithAuthContext')
@@ -140,9 +157,11 @@ class GoogleAuthServiceTest extends TestCase
 
         $googleClientDirector = $this->createMock(GoogleClientDirector::class);
         $accessTokenRepository = $this->createMock(AccessTokenRepository::class);
+        $patouneUserRepository = $this->createMock(PatouneUserRepository::class);
+        $oAuth2Factory = $this->createMock(OAuth2Factory::class);
         $googleClient = $this->createMock(Google_Client::class);
         $tokenData = $this->createMock(AccessToken::class);
-        $googleAuthService = new GoogleAuthService($googleClientDirector, $accessTokenRepository);
+        $googleAuthService = new GoogleAuthService($googleClientDirector, $accessTokenRepository, $patouneUserRepository, $oAuth2Factory);
 
         $googleClientDirector->expects($this->any())
             ->method('makeClientWithAuthContext')
