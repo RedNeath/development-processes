@@ -2,6 +2,7 @@
 
 namespace App\Dto;
 
+use DateTimeInterface;
 use OpenApi\Attributes as OA;
 
 #[OA\Schema(
@@ -16,9 +17,13 @@ class ExerciseDto
     #[OA\Property(description: 'Le statut de progression de l\'exercice', type: 'string')]
     public string $progressState;
 
-    public function __construct(string $name, string $progressState)
+    #[OA\Property(description: 'La date de début prévisionnelle de l\'exercice', type: 'integer')]
+    public ?int $theoreticalStartDate;
+
+    public function __construct(string $name, string $progressState, ?DateTimeInterface $theoreticalStartDate)
     {
         $this->name = $name;
         $this->progressState = $progressState;
+        $this->theoreticalStartDate = $theoreticalStartDate?->getTimestamp();
     }
 }

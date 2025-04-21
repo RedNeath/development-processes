@@ -53,6 +53,7 @@ export const fr = {
     table: {
       name: 'Nom',
       progressState: 'Avancement',
+      theoreticalStartDate: 'Date d\'ouverture',
       actions: '',
       actionLabel: 'Commencer',
       emptySet: 'Aucun exercice.'

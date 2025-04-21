@@ -95,6 +95,12 @@
         " "
       ],
       [
+        "exercises.table.theoreticalStartDate",
+        "Opening date",
+        "Opening date",
+        " "
+      ],
+      [
         "exercises.table.actions",
         "",
         "",
@@ -207,6 +213,12 @@
         "exercises.table.progressState",
         "Progress",
         "Avancement",
+        " "
+      ],
+      [
+        "exercises.table.theoreticalStartDate",
+        "Opening date",
+        "Date d'ouverture",
         " "
       ],
       [
