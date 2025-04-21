@@ -24,6 +24,10 @@ export default {
         </th>
         <th scope="col"
             class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
+          {{ $t('exercises.table.theoreticalStartDate') }}
+        </th>
+        <th scope="col"
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
           {{ $t('exercises.table.actions') }}
         </th>
       </tr>
@@ -36,6 +40,9 @@ export default {
         </td>
         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">
           {{ exercise.progressState }}
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">
+          {{ new Date(exercise.theoreticalStartDate * 1000).toLocaleString() }}
         </td>
         <td class="flex items-center px-6 py-4 whitespace-nowrap text-sm">
           <RouterLink

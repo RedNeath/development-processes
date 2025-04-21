@@ -33,7 +33,7 @@ class AccessToken
     private ?string $redirectUri = null;
 
     #[ORM\ManyToOne(inversedBy: 'accessTokens')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]
     private ?PatouneUser $patouneUser = null;
 
     public function getAccessToken(): ?string

@@ -9,7 +9,9 @@ use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
 use App\Exception\UninitialisedPupilSpaceException;
+use App\UseCase\Exercises\GetExerciseDetailsUseCase;
 use App\UseCase\Modules\GetModuleDetailsUseCase;
+use DateMalformedStringException;
 use Google\Service\Exception;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
@@ -25,7 +27,8 @@ use Symfony\Component\Routing\Attribute\Route;
 class ModulesController extends AbstractController
 {
     public function __construct(
-        private readonly GetModuleDetailsUseCase $getModuleDetailsUseCase,
+        private readonly GetModuleDetailsUseCase   $getModuleDetailsUseCase,
+        private readonly GetExerciseDetailsUseCase $getExerciseDetailsUseCase,
     )
     {
     }
@@ -66,8 +69,9 @@ class ModulesController extends AbstractController
             $module = $this->getModuleDetailsUseCase->execute($accessToken, $moduleName);
 
             $exercicesOutput = [];
-            foreach ($module['exercises'] as $exercise) {
-                $exercicesOutput[] = new ExerciseDto($exercise['name'], $exercise['progressState']);
+            foreach ($module['exercises'] as $exerciseData) {
+                $exercise = $this->getExerciseDetailsUseCase->execute($accessToken, $exerciseData['name']);
+                $exercicesOutput[] = new ExerciseDto($exercise['title'], $exercise['progressState'], $exercise['theoreticalStartDate']);
             }
             $moduleOutput = new DetailedModuleDto(
                 $module['name'],
@@ -80,7 +84,7 @@ class ModulesController extends AbstractController
             throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
         } catch (SpreadsheetNotFoundException $e) {
             throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
-        } catch (UninitialisedAppSpaceException|UninitialisedPupilSpaceException|Exception|\Google\Exception $e) {
+        } catch (UninitialisedAppSpaceException|UninitialisedPupilSpaceException|Exception|\Google\Exception|DateMalformedStringException $e) {
             throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
         }
     }

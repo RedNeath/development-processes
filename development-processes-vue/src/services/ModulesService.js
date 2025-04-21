@@ -15,7 +15,7 @@ export async function getModuleDetails(moduleName) {
 
   let data = apiResponse.data;
   let exercises = [];
-  data.exercises.forEach(exc => exercises.push(new Exercise(exc.name, exc.progressState)));
+  data.exercises.forEach(exc => exercises.push(new Exercise(exc.name, exc.progressState, exc.theoreticalStartDate)));
 
   return new Module(data.name, data.image, exercises);
 }
