@@ -1,6 +1,7 @@
 <script>
 import {getModuleDetails} from "@/services/ModulesService.js";
 import ExerciseTable from "@/components/ExerciseTable.vue";
+import Sort from "@/classes/utils/Sort.js";
 
 export default {
   components: {
@@ -11,6 +12,7 @@ export default {
     return {
       module: null,
       filteredExercises: [],
+      sort: new Sort("progressState", -1),
       progressState: "all",
       openingState: "all",
     }
@@ -58,16 +60,33 @@ export default {
         shouldBeKept = (shouldBeKept || (this.openingState === "closed" && (new Date().getTime() >= (exc.theoreticalEndDate * 1000))));
 
         return shouldBeKept;
+      });
+    },
+
+    /**
+     * @param {Sort} sort
+     */
+    sortExercises(sort) {
+      this.sort = sort;
+
+      this.filteredExercises = this.filteredExercises.sort((exA, exB) => {
+        let comparisonResult = exA.compareTo(exB, this.sort.propertyName);
+
+        // Ordre inverse si le tri est "desc".
+        return this.sort.order === 1 ?
+          comparisonResult :
+          -comparisonResult;
       })
-    }
+    },
   },
 
   beforeCreate() {
     getModuleDetails(this.$route.params.moduleName)
-        .then(mdl => {
-          this.module = mdl;
-          this.filter();
-        });
+      .then(mdl => {
+        this.module = mdl;
+        this.filter();
+        this.sortExercises(this.sort);
+      });
   }
 }
 </script>
@@ -81,9 +100,9 @@ export default {
           <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <div class="flex-shrink-0 p-1 bg-gray-100 dark:bg-gray-700 rounded-lg">
               <img
-                  :src="module.image"
-                  class="size-12 sm:size-16 object-contain"
-                  alt="Module icon"
+                :src="module.image"
+                class="size-12 sm:size-16 object-contain"
+                alt="Module icon"
               />
             </div>
 
@@ -98,13 +117,15 @@ export default {
           </div>
           <div id="filters" class="w-full mt-2 grid grid-cols-1 gap-2 md:grid-cols-6 justify-end">
             <span class="col-span-0 md:col-span-4"></span>
-            <select v-model="progressState" @change="filter" class="text-gray-900 w-full text-sm px-3 py-2 transition duration-100 ease-in-out border rounded-lg shadow-sm antialiased disabled:opacity-50 disabled:cursor-not-allowed placeholder-gray-400 bg-white border-gray-300 focus:border focus:ring-4 focus:border-blue-600 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 focus:ring-blue-500/25 dark:text-white dark:bg-gray-800 dark:border-gray-600 dark:focus:border-blue-600/90 dark:focus:outline-blue-600/90">
+            <select v-model="progressState" @change="filter"
+                    class="text-gray-900 w-full text-sm px-3 py-2 transition duration-100 ease-in-out border rounded-lg shadow-sm antialiased disabled:opacity-50 disabled:cursor-not-allowed placeholder-gray-400 bg-white border-gray-300 focus:border focus:ring-4 focus:border-blue-600 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 focus:ring-blue-500/25 dark:text-white dark:bg-gray-800 dark:border-gray-600 dark:focus:border-blue-600/90 dark:focus:outline-blue-600/90">
               <option value="all">{{ $t('exercises.states.all') }}</option>
               <option value="yetToBeDone">{{ $t('exercises.states.yetToBeDone') }}</option>
               <option value="inProgress">{{ $t('exercises.states.inProgress') }}</option>
               <option value="completed">{{ $t('exercises.states.completed') }}</option>
             </select>
-            <select v-model="openingState" @change="filter" class="text-gray-900 w-full text-sm px-3 py-2 transition duration-100 ease-in-out border rounded-lg shadow-sm antialiased disabled:opacity-50 disabled:cursor-not-allowed placeholder-gray-400 bg-white border-gray-300 focus:border focus:ring-4 focus:border-blue-600 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 focus:ring-blue-500/25 dark:text-white dark:bg-gray-800 dark:border-gray-600 dark:focus:border-blue-600/90 dark:focus:outline-blue-600/90">
+            <select v-model="openingState" @change="filter"
+                    class="text-gray-900 w-full text-sm px-3 py-2 transition duration-100 ease-in-out border rounded-lg shadow-sm antialiased disabled:opacity-50 disabled:cursor-not-allowed placeholder-gray-400 bg-white border-gray-300 focus:border focus:ring-4 focus:border-blue-600 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 focus:ring-blue-500/25 dark:text-white dark:bg-gray-800 dark:border-gray-600 dark:focus:border-blue-600/90 dark:focus:outline-blue-600/90">
               <option value="all">{{ $t('exercises.opening.all') }}</option>
               <option value="yetToBeOpened">{{ $t('exercises.opening.yetToBeOpened') }}</option>
               <option value="opened">{{ $t('exercises.opening.opened') }}</option>
@@ -118,7 +139,7 @@ export default {
           <h2 class="text-lg font-medium text-gray-900 dark:text-white mb-4">
             {{ $t('modules.exercises.title') }}
           </h2>
-          <ExerciseTable :exercises="filteredExercises"/>
+          <ExerciseTable :sort="sort" :exercises="filteredExercises" @sort="sortExercises"/>
         </div>
       </div>
     </div>
