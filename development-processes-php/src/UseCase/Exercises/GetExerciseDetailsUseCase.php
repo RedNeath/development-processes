@@ -60,13 +60,13 @@ readonly class GetExerciseDetailsUseCase
             'title' => $exerciseName,
             'description' => $rootExerciseData['data'][0][1],
             'parentModule' => $rootExerciseData['data'][1][1],
-            'duration' => $rootExerciseData['data'][2][1],
+            'duration' => !array_key_exists(1, $rootExerciseData['data'][2]) ? "" : $rootExerciseData['data'][2][1],
             'resourceLink' => $rootExerciseData['data'][3][1],
             'progressState' => $userExerciseData['data'][0][1],
-            'theoreticalStartDate' => trim($rootExerciseData['data'][4][1]) === "" ? null : new DateTime($rootExerciseData['data'][4][1]),
-            'theoreticalEndDate' => trim($rootExerciseData['data'][5][1]) === "" ? null : new DateTime($rootExerciseData['data'][5][1]),
-            'practicalStartDate' => ($userExerciseData['data'][0][1] === ProgressionEnum::YET_TO_BE_DONE || trim($userExerciseData['data'][1][1]) === "") ? null : new DateTime($userExerciseData['data'][1][1]),
-            'practicalEndDate' => ($userExerciseData['data'][0][1] !== ProgressionEnum::COMPLETED || trim($userExerciseData['data'][2][1]) === "") ? null : new DateTime($userExerciseData['data'][2][1]),
+            'theoreticalStartDate' => !array_key_exists(1, $rootExerciseData['data'][4]) || trim($rootExerciseData['data'][4][1]) === "" ? null : new DateTime($rootExerciseData['data'][4][1]),
+            'theoreticalEndDate' => !array_key_exists(1, $rootExerciseData['data'][5]) || trim($rootExerciseData['data'][5][1]) === "" ? null : new DateTime($rootExerciseData['data'][5][1]),
+            'practicalStartDate' => ($userExerciseData['data'][0][1] === ProgressionEnum::YET_TO_BE_DONE->value || !array_key_exists(1, $userExerciseData['data'][1]) || trim($userExerciseData['data'][1][1]) === "") ? null : new DateTime($userExerciseData['data'][1][1]),
+            'practicalEndDate' => ($userExerciseData['data'][0][1] !== ProgressionEnum::COMPLETED->value || !array_key_exists(1, $userExerciseData['data'][2]) || trim($userExerciseData['data'][2][1]) === "") ? null : new DateTime($userExerciseData['data'][2][1]),
             'type' => $rootExerciseData['data'][6][1],
         ];
     }

@@ -1,11 +1,30 @@
 <script>
+import Sort from "@/classes/utils/Sort.js";
+
 export default {
+  emits: ['sort'],
+
   props: {
+    sort: {
+      type: Sort,
+      required: true,
+    },
     exercises: {
       type: Array,
       required: true,
     },
   },
+
+  methods: {
+    askForSort(propertyName) {
+      let newSort = new Sort(
+        propertyName,
+        propertyName === this.sort.propertyName ? -this.sort.order : 1
+      )
+
+      this.$emit('sort', newSort);
+    }
+  }
 }
 </script>
 
@@ -15,19 +34,23 @@ export default {
       <thead class="bg-gray-50 dark:bg-gray-800">
       <tr>
         <th scope="col"
-            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
+            @click="askForSort('name')"
+            class="cursor-pointer px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
           {{ $t('exercises.table.name') }}
         </th>
         <th scope="col"
-            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
+            @click="askForSort('progressState')"
+            class="cursor-pointer px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
           {{ $t('exercises.table.progressState') }}
         </th>
         <th scope="col"
-            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
+            @click="askForSort('theoreticalStartDate')"
+            class="cursor-pointer px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
           {{ $t('exercises.table.theoreticalStartDate') }}
         </th>
         <th scope="col"
-            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
+            @click="askForSort('theoreticalEndDate')"
+            class="cursor-pointer px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
           {{ $t('exercises.table.theoreticalEndDate') }}
         </th>
         <th scope="col"
@@ -46,10 +69,14 @@ export default {
           {{ exercise.progressState }}
         </td>
         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">
-          {{ new Date(exercise.theoreticalStartDate * 1000).toLocaleString() }}
+          {{
+            exercise.theoreticalStartDate === null ? "" : new Date(exercise.theoreticalStartDate * 1000).toLocaleString()
+          }}
         </td>
         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">
-          {{ new Date(exercise.theoreticalEndDate * 1000).toLocaleString() }}
+          {{
+            exercise.theoreticalEndDate === null ? "" : new Date(exercise.theoreticalEndDate * 1000).toLocaleString()
+          }}
         </td>
         <td class="flex items-center px-6 py-4 whitespace-nowrap text-sm">
           <RouterLink
