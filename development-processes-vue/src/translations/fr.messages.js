@@ -54,6 +54,7 @@ export const fr = {
       name: 'Nom',
       progressState: 'Avancement',
       theoreticalStartDate: 'Date d\'ouverture',
+      theoreticalEndDate: 'Date de fermeture',
       actions: '',
       actionLabel: 'Commencer',
       emptySet: 'Aucun exercice.'
@@ -75,6 +76,18 @@ export const fr = {
     actions: {
       start: 'Commencer l\'exercice',
       complete: 'Terminer l\'exercice',
+    },
+    states: {
+      all: "Tous les états",
+      yetToBeDone: "A faire",
+      inProgress: "En cours",
+      completed: "Terminé",
+    },
+    opening: {
+      all: "Tous les exercices",
+      yetToBeOpened: "Bientôt ouverts",
+      opened: "Ouverts",
+      closed: "Fermés"
     }
   }
 };

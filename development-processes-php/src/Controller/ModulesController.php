@@ -71,7 +71,12 @@ class ModulesController extends AbstractController
             $exercicesOutput = [];
             foreach ($module['exercises'] as $exerciseData) {
                 $exercise = $this->getExerciseDetailsUseCase->execute($accessToken, $exerciseData['name']);
-                $exercicesOutput[] = new ExerciseDto($exercise['title'], $exercise['progressState'], $exercise['theoreticalStartDate']);
+                $exercicesOutput[] = new ExerciseDto(
+                    $exercise['title'],
+                    $exercise['progressState'],
+                    $exercise['theoreticalStartDate'],
+                    $exercise['theoreticalEndDate']
+                );
             }
             $moduleOutput = new DetailedModuleDto(
                 $module['name'],

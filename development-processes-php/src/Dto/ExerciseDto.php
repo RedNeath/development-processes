@@ -20,10 +20,19 @@ class ExerciseDto
     #[OA\Property(description: 'La date de début prévisionnelle de l\'exercice', type: 'integer')]
     public ?int $theoreticalStartDate;
 
-    public function __construct(string $name, string $progressState, ?DateTimeInterface $theoreticalStartDate)
+    #[OA\Property(description: 'La date de fin prévisionnelle de l\'exercice', type: 'integer')]
+    public ?int $theoreticalEndDate;
+
+    public function __construct(
+        string $name,
+        string $progressState,
+        ?DateTimeInterface $theoreticalStartDate,
+        ?DateTimeInterface $theoreticalEndDate
+    )
     {
         $this->name = $name;
         $this->progressState = $progressState;
         $this->theoreticalStartDate = $theoreticalStartDate?->getTimestamp();
+        $this->theoreticalEndDate = $theoreticalEndDate?->getTimestamp();
     }
 }
