@@ -132,7 +132,13 @@ readonly class ProgressionService implements ProgressionServiceInterface
                 $sheet = new Sheet(
                     $userExercisesSpreadsheet->spreadsheetId,
                     "'$exercise[0]'!A1:B999",
-                    [["Status:", ProgressionEnum::YET_TO_BE_DONE]]
+                    [
+                        ["Status:", ProgressionEnum::YET_TO_BE_DONE],
+                        [],
+                        [],
+                        [],
+                        ["Author:", "Comment:"]
+                    ]
                 );
 
                 $this->spreadsheetsService->createSheets(
@@ -172,14 +178,14 @@ readonly class ProgressionService implements ProgressionServiceInterface
         $userExercisesSpreadsheet = $this->spreadsheetsService->getUserSpreadsheet($client, $patouneUser, "exercises");
         $userExerciseSheet = $this->spreadsheetsService->getSheet($userExercisesSpreadsheet->getSheets(), $exerciseName); // Va crash si l'exercice n'est pas parmi ceux des modules de l'utilisateur.
         $exerciseData = $this->spreadsheetsService->readSheetData($client, $userExerciseSheet, $userExercisesSpreadsheet->getSpreadsheetId());
+
+        $revisedExerciseData = $exerciseData['data'];
+        $revisedExerciseData[0][1] = ProgressionEnum::COMPLETED;
+        $revisedExerciseData[2] = ["End date:", (new DateTime())->format(DateTimeInterface::ATOM)];
         $revisedExerciseSheet = new Sheet(
             $userExercisesSpreadsheet->getSpreadsheetId(),
             "'$exerciseName'!A1:B999",
-            [
-                [$exerciseData['data'][0][0], ProgressionEnum::COMPLETED],
-                [$exerciseData['data'][1][0], $exerciseData['data'][1][1]],
-                ["End date:", (new DateTime())->format(DateTimeInterface::ATOM)],
-            ]
+            $revisedExerciseData
         );
         $this->spreadsheetsService->writeToRange($client, $revisedExerciseSheet);
 
@@ -213,13 +219,14 @@ readonly class ProgressionService implements ProgressionServiceInterface
         $userExercisesSpreadsheet = $this->spreadsheetsService->getUserSpreadsheet($client, $patouneUser, "exercises");
         $userExerciseSheet = $this->spreadsheetsService->getSheet($userExercisesSpreadsheet->getSheets(), $exerciseName); // Va crash si l'exercice n'est pas parmi ceux des modules de l'utilisateur.
         $exerciseData = $this->spreadsheetsService->readSheetData($client, $userExerciseSheet, $userExercisesSpreadsheet->getSpreadsheetId());
+
+        $revisedExerciseData = $exerciseData['data'];
+        $revisedExerciseData[0][1] = ProgressionEnum::IN_PROGRESS;
+        $revisedExerciseData[1] = ["Start date:", (new DateTime())->format(DateTimeInterface::ATOM)];
         $revisedExerciseSheet = new Sheet(
             $userExercisesSpreadsheet->getSpreadsheetId(),
             "'$exerciseName'!A1:B999",
-            [
-                [$exerciseData['data'][0][0], ProgressionEnum::IN_PROGRESS],
-                ["Start date:", (new DateTime())->format(DateTimeInterface::ATOM)],
-            ]
+            $revisedExerciseData
         );
         $this->spreadsheetsService->writeToRange($client, $revisedExerciseSheet);
 

@@ -71,7 +71,10 @@ export const fr = {
         practicalEndDate: "Terminé le",
         notStartedYet: "Pas encore commencé",
         notCompletedYet: "Pas encore terminé"
-      }
+      },
+      comments: "Commentaires de l'exercice",
+      newComment: "Écrire un nouveau commentaire",
+      addComment: "Envoyer le commentaire"
     },
     actions: {
       start: 'Commencer l\'exercice',
