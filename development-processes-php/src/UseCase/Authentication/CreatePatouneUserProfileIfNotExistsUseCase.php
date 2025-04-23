@@ -8,8 +8,9 @@ use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Exception\UninitialisedAppSpaceException;
 use App\Repository\PatouneUserRepository;
-use App\Service\DriveService;
-use App\Service\GoogleAuthService;
+use App\Service\DriveServiceInterface;
+use App\Service\Factories\OAuth2Factory;
+use App\Service\GoogleAuthServiceInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Google\Exception;
 use Google\Service\Oauth2;
@@ -17,10 +18,11 @@ use Google\Service\Oauth2;
 readonly class CreatePatouneUserProfileIfNotExistsUseCase
 {
     public function __construct(
-        private PatouneUserRepository  $patouneUserRepository,
-        private EntityManagerInterface $entityManager,
-        private GoogleAuthService      $googleAuthService,
-        private DriveService           $driveService,
+        private PatouneUserRepository      $patouneUserRepository,
+        private EntityManagerInterface     $entityManager,
+        private GoogleAuthServiceInterface $googleAuthService,
+        private DriveServiceInterface      $driveService,
+        private OAuth2Factory              $oAuth2Factory,
     )
     {
     }
@@ -40,7 +42,7 @@ readonly class CreatePatouneUserProfileIfNotExistsUseCase
     public function execute(AccessToken $accessToken): void
     {
         $client = $this->googleAuthService->validateAccessToken($accessToken->getAccessToken());
-        $connection = new Oauth2($client);
+        $connection = $this->oAuth2Factory->createOAuth2($client);
 
         $googleUserInfo = $connection->userinfo->get();
         $patouneUser = $this->patouneUserRepository->findOneBy(['emailAddress' => $googleUserInfo->getEmail()]);

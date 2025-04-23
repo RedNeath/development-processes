@@ -6,16 +6,22 @@ use App\Entity\Authentication\AccessToken;
 use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Repository\Authentication\AccessTokenRepository;
+use App\Repository\PatouneUserRepository;
+use App\Service\Factories\OAuth2Factory;
 use App\Service\GoogleClientBuilder\GoogleClientDirector;
 use Google\Exception;
 use Google_Client;
 
-readonly class GoogleAuthService
+readonly class GoogleAuthService implements GoogleAuthServiceInterface
 {
     public function __construct(
-        private GoogleClientDirector $googleClientDirector,
+        private GoogleClientDirector  $googleClientDirector,
         private AccessTokenRepository $accessTokenRepository,
-    ) {}
+        private PatouneUserRepository $patouneUserRepository,
+        private OAuth2Factory         $oAuth2Factory,
+    )
+    {
+    }
 
     /**
      * Renvoie l'adresse vers laquelle le front devra rediriger l'utilisateur
@@ -50,6 +56,17 @@ readonly class GoogleAuthService
     {
         $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
         $accessToken = $client->fetchAccessTokenWithAuthCode($accountCode);
+        $connection = $this->oAuth2Factory->createOAuth2($client);
+
+        $patouneUser = $this->patouneUserRepository->findOneBy(['emailAddress' => $connection->userinfo->get()->getEmail()]);
+        if (!is_null($patouneUser) && !array_key_exists('refresh_token', $accessToken)) {
+            $currentToken = $patouneUser->getAccessTokens()
+                ->filter(fn (AccessToken $tkn) => !is_null($tkn->getRefreshToken()))
+                ->first();
+
+            $accessToken['refresh_token'] = $currentToken->getRefreshToken();
+            $this->accessTokenRepository->remove($currentToken);
+        }
 
         return $this->accessTokenRepository->add($accessToken, $redirectUri);
     }
@@ -71,7 +88,7 @@ readonly class GoogleAuthService
     {
         $expiredAccessToken = $this->accessTokenRepository
             ->findOneBy(['accessToken' => $expiredAccessTokenString, 'redirectUri' => $redirectUri]);
-        if (is_null($expiredAccessToken))  {
+        if (is_null($expiredAccessToken)) {
             throw new NullPointerException(
                 "Expired access token not found in the database.",
                 $expiredAccessTokenString
@@ -81,6 +98,7 @@ readonly class GoogleAuthService
         $client = $this->googleClientDirector->makeClientWithAuthContext($redirectUri);
         $newAccessToken = $client->fetchAccessTokenWithRefreshToken($expiredAccessToken->getRefreshToken());
         $newAccessToken['patouneUser'] = $expiredAccessToken->getPatouneUser();
+        $newAccessToken['refresh_token'] = $expiredAccessToken->getRefreshToken();
 
         $this->accessTokenRepository->remove($expiredAccessToken);
         return $this->accessTokenRepository->add(accessTokenData: $newAccessToken, redirectUri: $redirectUri);

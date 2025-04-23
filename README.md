@@ -40,23 +40,6 @@ Cela est particulièrement pratique pour exécuter d'autres commandes depuis le 
 ### Exécuter les migrations
 Nous sommes presques rendus ! Mais avant de tester l'application, pensez à exécuter les migrations de la base de données jusqu'à la version la plus récente.
 
-#### 1. Démarrer les événements
-Tout d'abord, bien que cela ne soit pas obligatoire (dans le cas où vous disposez de capacités de stockage infinies, ou que vous n'avez aucun scrupule à brûler la planète), nous vous conseillons de démarrer les événements de la base de données.
-
-> **NOTE :**  
-> Pour un petit test en local, cette étape n'est pas obligatoire.
-
-Ouvrez un terminal puis connectez-vous au serveur de base de données en tant que `root` à l'aide de la commande :
-```sh
-make db-root
-```
-
-Puis entrer le mot de passe root (`development-processes` par défaut). Une fois authentifié, vous pourrez démarrer les événements à l'aide de cette commande (attention au point virgule à la fin 😉) :
-```mysql
-SET GLOBAL event_scheduler = ON;
-```
-
-#### 2. Migrer vers la version la plus récente
 Pour ce faire, vous allez devoir ouvrir une session bash sur le conteneur `web`, dont il est question :
 ```sh
 make wsh

@@ -17,11 +17,17 @@ export default {
   },
 
   methods: {
+    /**
+     * @param {string} programmeName
+     */
     subscribeToProgramme(programmeName) {
       subscribeToProgramme(programmeName)
         .then(() => this.subscribedProgrammes.push({name: programmeName}));
     },
 
+    /**
+     * @param {string} programmeName
+     */
     unsubscribeFromProgramme(programmeName) {
       unsubscribeFromProgramme(programmeName)
         .then(() => this.subscribedProgrammes = this.subscribedProgrammes.filter(p => p.name !== programmeName));

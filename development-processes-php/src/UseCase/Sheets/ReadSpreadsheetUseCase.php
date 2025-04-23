@@ -5,15 +5,15 @@ namespace App\UseCase\Sheets;
 use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
-use App\Service\GoogleAuthService;
-use App\Service\SpreadsheetsService;
+use App\Service\GoogleAuthServiceInterface;
+use App\Service\SpreadsheetsServiceInterface;
 use Google\Exception;
 
 readonly class ReadSpreadsheetUseCase
 {
     public function __construct(
-        private SpreadsheetsService $spreadsheetsService,
-        private GoogleAuthService   $googleAuthService,
+        private SpreadsheetsServiceInterface $spreadsheetsService,
+        private GoogleAuthServiceInterface   $googleAuthService,
     )
     {
     }

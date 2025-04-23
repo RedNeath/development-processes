@@ -39,28 +39,6 @@ class DriveController extends AbstractController
     {
     }
 
-    #[Security(name: 'Bearer')]
-    #[Route(
-        path: '/api/drive/list-root-files',
-        name: 'google_drive_list_root_files',
-        methods: ['GET']
-    )]
-    public function listRootFiles(Request $request): JsonResponse
-    {
-        try {
-            $accessToken = $request->headers->get('x-authorization');
-            $rootDirectoryFiles = $this->listRootFilesUseCase->execute($accessToken);
-
-            return $this->json($rootDirectoryFiles, status: Response::HTTP_OK);
-        } catch (UnvalidatedAccessToken|NullPointerException $e) {
-            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
-        } catch (\Google\Service\Exception $e) {
-            throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
-        } catch (Exception $e) {
-            throw new HttpException(Response::HTTP_BAD_REQUEST, previous: $e);
-        }
-    }
-
     /**
      * Initialise l'espace pour l'appli dans le drive au lien donné dans la
      * configuration de l'application.

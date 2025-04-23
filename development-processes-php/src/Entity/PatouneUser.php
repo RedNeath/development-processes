@@ -38,14 +38,28 @@ class PatouneUser
     #[ORM\OneToMany(targetEntity: AccessToken::class, mappedBy: 'patouneUser', orphanRemoval: true)]
     private Collection $accessTokens;
 
+    /**
+     * @var Collection<int, Trophy>
+     */
+    #[ORM\OneToMany(targetEntity: Trophy::class, mappedBy: 'patouneUser', orphanRemoval: true)]
+    private Collection $trophies;
+
     public function __construct()
     {
         $this->accessTokens = new ArrayCollection();
+        $this->trophies = new ArrayCollection();
     }
 
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function setId(int $id): static
+    {
+        $this->id = $id;
+
+        return $this;
     }
 
     public function getName(): ?string
@@ -134,6 +148,36 @@ class PatouneUser
         ) {
             // set the owning side to null (unless already changed)
             $accessToken->setPatouneUser(null);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Trophy>
+     */
+    public function getTrophies(): Collection
+    {
+        return $this->trophies;
+    }
+
+    public function addTrophy(Trophy $trophy): static
+    {
+        if (!$this->trophies->contains($trophy)) {
+            $this->trophies->add($trophy);
+            $trophy->setPatouneUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTrophy(Trophy $trophy): static
+    {
+        if ($this->trophies->removeElement($trophy)) {
+            // set the owning side to null (unless already changed)
+            if ($trophy->getPatouneUser() === $this) {
+                $trophy->setPatouneUser(null);
+            }
         }
 
         return $this;
