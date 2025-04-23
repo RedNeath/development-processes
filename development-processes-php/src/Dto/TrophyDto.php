@@ -2,6 +2,7 @@
 
 namespace App\Dto;
 
+use DateTimeInterface;
 use OpenApi\Attributes as OA;
 
 #[OA\Schema(
@@ -23,15 +24,15 @@ class TrophyDto
     public string $type;
 
     public function __construct(
-        int $id,
-        string $name,
-        int $earningDate,
-        string $type,
+        int               $id,
+        string            $name,
+        DateTimeInterface $earningDate,
+        string            $type,
     )
     {
         $this->id = $id;
         $this->name = $name;
-        $this->earningDate = $earningDate;
+        $this->earningDate = $earningDate->getTimestamp();
         $this->type = $type;
     }
 }

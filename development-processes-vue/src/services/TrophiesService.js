@@ -15,7 +15,7 @@ export async function getTrophies() {
   apiResponse.data.forEach(tpy => trophies.push(new Trophy(
     tpy.id,
     tpy.name,
-    tpy.earningDate,
+    new Date(tpy.earningDate * 1000),
     tpy.type
   )));
 

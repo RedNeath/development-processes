@@ -16,6 +16,12 @@ class TrophyRepository extends ServiceEntityRepository
         parent::__construct($registry, Trophy::class);
     }
 
+    public function save(Trophy $trophy): void
+    {
+        $this->getEntityManager()->persist($trophy);
+        $this->getEntityManager()->flush();
+    }
+
     //    /**
     //     * @return Trophy[] Returns an array of Trophy objects
     //     */
