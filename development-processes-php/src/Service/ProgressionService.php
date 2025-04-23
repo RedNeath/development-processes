@@ -3,11 +3,14 @@
 namespace App\Service;
 
 use App\Entity\PatouneUser;
+use App\Entity\Trophy;
 use App\Enum\ProgressionEnum;
+use App\Enum\TrophyTypeEnum;
 use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
 use App\Exception\UninitialisedAppSpaceException;
 use App\Exception\UninitialisedPupilSpaceException;
+use App\Repository\TrophyRepository;
 use App\Service\Spreadsheets\Sheet;
 use DateTime;
 use DateTimeInterface;
@@ -18,6 +21,7 @@ use Google_Client;
 readonly class ProgressionService implements ProgressionServiceInterface
 {
     public function __construct(
+        private TrophyRepository             $trophyRepository,
         private SpreadsheetsServiceInterface $spreadsheetsService,
     )
     {
@@ -163,6 +167,9 @@ readonly class ProgressionService implements ProgressionServiceInterface
      * Cette fonction récupère la feuille d'exercice spécifique pour l'utilisateur,
      * puis met à jour son statut à "Completed" et ajoute la date de fin de l'exercice.
      *
+     * Si l'exercice est un défi, il sera aussi ajouté à la liste des trophées de l'utilisateur
+     * à l'issue de l'appel à cette fonction.
+     *
      * @param Google_Client $client Le client Google utilisé pour les interactions avec l'API.
      * @param PatouneUser $patouneUser L'utilisateur pour lequel mettre à jour l'exercice.
      * @param string $exerciseName Le nom de l'exercice à marquer comme complété.
@@ -194,6 +201,7 @@ readonly class ProgressionService implements ProgressionServiceInterface
         $rootExerciseData = $this->spreadsheetsService->readSheetData($client, $rootExerciseSheet, $rootExercisesSpreadsheet->getSpreadsheetId());
         $moduleName = $rootExerciseData['data'][1][1];
         $this->changeModuleExerciseState($client, $patouneUser, $moduleName, $exerciseName, ProgressionEnum::COMPLETED);
+        $this->addChallengeTrophy($client, $patouneUser, $exerciseName);
     }
 
 
@@ -278,5 +286,36 @@ readonly class ProgressionService implements ProgressionServiceInterface
             $revisedModuleData
         );
         $this->spreadsheetsService->writeToRange($client, $revisedModuleSheet);
+    }
+
+    /**
+     * Rajoute une entrée pour l'exercice dans la table des trophées s'il s'agit d'un défi.
+     *
+     * @param Google_Client $client Le client Google.
+     * @param PatouneUser $patouneUser L'utilisateur qui recevra le trophée.
+     * @param string $exerciseName Le nom de l'exercice concerné
+     *
+     * @throws Exception Ne devrait pas être jeté.
+     * @throws NullPointerException Si aucune feuille correspondant au nom spécifié n'est trouvé.
+     * @throws SpreadsheetNotFoundException Quand le fichier demandé n'est pas trouvé.
+     * @throws UninitialisedAppSpaceException Si l'élément spécifié n'existe pas dans l'espace racine.
+     */
+    private function addChallengeTrophy(Google_Client $client, PatouneUser $patouneUser, string $exerciseName): void
+    {
+        $rootExercisesSpreadsheet = $this->spreadsheetsService->getRootSpreadsheet($client, "exercises");
+        $rootExerciseSheet = $this->spreadsheetsService->getSheet($rootExercisesSpreadsheet->getSheets(), $exerciseName);
+        $exerciseData = $this->spreadsheetsService->readSheetData($client, $rootExerciseSheet, $rootExercisesSpreadsheet->getSpreadsheetId());
+
+        if ($exerciseData['data'][6][1] !== TrophyTypeEnum::CHALLENGE->value) {
+            return;
+        }
+
+        $trophy = new Trophy();
+        $trophy->setName($exerciseName);
+        $trophy->setEarningDate(new DateTime());
+        $trophy->setType(TrophyTypeEnum::CHALLENGE->value);
+        $trophy->setPatouneUser($patouneUser);
+
+        $this->trophyRepository->save($trophy);
     }
 }

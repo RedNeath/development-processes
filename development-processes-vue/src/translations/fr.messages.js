@@ -92,5 +92,16 @@ export const fr = {
       opened: "Ouverts",
       closed: "Fermés"
     }
+  },
+  trophies: {
+    title: "Mes trophées",
+    table: {
+      name: "Nom",
+      earningDate: "Date d'acquisition",
+      type: "Type",
+      actions: "",
+      actionLabel: "Consulter",
+      emptySet: "Commencez par terminer un défi ou un programme pour ajouter des éléments à la liste"
+    }
   }
 };

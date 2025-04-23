@@ -2,9 +2,11 @@
 import {onMounted, ref} from "vue";
 import {RouterView} from 'vue-router';
 import {isConnected} from "@/services/GoogleAuthenticationService.js";
-import {MoonIcon, SunIcon} from "@heroicons/vue/24/outline/index.js";
+import {MoonIcon, SunIcon, TrophyIcon} from "@heroicons/vue/24/outline/index.js";
+import {TrophyIcon as FilledTrophyIcon} from "@heroicons/vue/24/solid/index.js";
 
 const darkMode = ref(false);
+const hoveringTrophies = ref(false);
 
 const toggleDarkMode = () => {
   darkMode.value = !darkMode.value;
@@ -37,6 +39,14 @@ onMounted(() => {
           </h1>
         </RouterLink>
 
+        <RouterLink :to="{ name: 'myTrophies' }"
+                    @mouseover="hoveringTrophies = true"
+                    @mouseleave="hoveringTrophies = false"
+                    class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <TrophyIcon v-if="!hoveringTrophies" class="size-5 text-gray-900 dark:text-white" />
+          <FilledTrophyIcon v-if="hoveringTrophies" class="size-5 text-amber-400" />
+        </RouterLink>
         <!-- Switch thème clair/sombre -->
         <button v-if="false"
                 @click="toggleDarkMode"
