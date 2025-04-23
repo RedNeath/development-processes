@@ -15,8 +15,9 @@ class AccessTokenRepository extends ServiceEntityRepository
 {
     public function __construct(
         private readonly ParameterBagInterface $parameters,
-        ManagerRegistry $registry
-    ) {
+        ManagerRegistry                        $registry
+    )
+    {
         parent::__construct($registry, AccessToken::class);
     }
 
@@ -49,7 +50,7 @@ class AccessTokenRepository extends ServiceEntityRepository
         $accessToken->setType($accessTokenData['token_type']);
         $accessToken->setRefreshToken($accessTokenData['refresh_token']);
         $accessToken->setRedirectUri($redirectUri);
-        $accessToken->setPatouneUser(isset($accessTokenData['patouneUser']) ? $accessTokenData['patouneUser'] : null);
+        $accessToken->setPatouneUser($accessTokenData['patouneUser'] ?? null);
 
         $this->save($accessToken);
         return $accessToken;

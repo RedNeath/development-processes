@@ -61,7 +61,7 @@ class GoogleAuthenticationController extends AbstractController
      * @return JsonResponse
      * @throws Exception Si la configuration d'authentification est incorrecte.
      */
-    #[Security()]
+    #[Security]
     #[Route(
         path: '/api/google-auth-url',
         name: 'google_authentication_url',
@@ -95,12 +95,8 @@ class GoogleAuthenticationController extends AbstractController
     /**
      * Renvoie le token d'accès Google de la connexion correspondant au code
      * donné.
-     *
-     * @param Request $request
-     * @return JsonResponse
-     * @throws Exception Si la configuration d'authentification est incorrecte.
      */
-    #[Security()]
+    #[Security]
     #[Route(
         path: '/api/google-access-token',
         name: 'google_access_token',

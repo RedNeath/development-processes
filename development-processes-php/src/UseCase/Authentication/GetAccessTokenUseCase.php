@@ -3,14 +3,16 @@
 namespace App\UseCase\Authentication;
 
 use App\Entity\Authentication\AccessToken;
-use App\Service\GoogleAuthService;
+use App\Service\GoogleAuthServiceInterface;
 use Google\Exception;
 
 readonly class GetAccessTokenUseCase
 {
     public function __construct(
-        private GoogleAuthService $googleAuthService,
-    ) {}
+        private GoogleAuthServiceInterface $googleAuthService,
+    )
+    {
+    }
 
     /**
      * Exécute le cas d'utilisation.

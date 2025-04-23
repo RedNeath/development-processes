@@ -6,26 +6,28 @@ use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\NullPointerException;
 use App\Exception\SpreadsheetNotFoundException;
 use App\Service\DriveFiles\DriveFile;
-use App\Service\DriveService;
-use App\Service\FileService;
-use App\Service\GoogleAuthService;
-use App\Service\SpreadsheetsService;
+use App\Service\DriveServiceInterface;
+use App\Service\FileServiceInterface;
+use App\Service\GoogleAuthServiceInterface;
+use App\Service\SpreadsheetsServiceInterface;
 use Google\Exception;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 readonly class CreateConfigurationWithSampleIfNotExistsUseCase
 {
     public function __construct(
-        private DriveService          $driveService,
-        private SpreadsheetsService   $spreadsheetsService,
-        private GoogleAuthService     $googleAuthService,
-        private ParameterBagInterface $parameters,
-        private FileService           $fileService,
+        private DriveServiceInterface        $driveService,
+        private SpreadsheetsServiceInterface $spreadsheetsService,
+        private GoogleAuthServiceInterface   $googleAuthService,
+        private ParameterBagInterface        $parameters,
+        private FileServiceInterface         $fileService,
     )
     {
     }
 
     /**
+     * Exécute le cas d'utilisation.
+     *
      * @param string $accessToken Le token d'accès Google.
      * @param DriveFile[] $rootFiles Les fichiers à la racine du drive de l'appli.
      *

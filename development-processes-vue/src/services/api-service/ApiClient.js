@@ -7,6 +7,9 @@ const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_ROOT,
 });
 
+/**
+ * @returns {boolean}
+ */
 function isTokenExpired() {
   let jsonToken = localStorage.getItem('access_token');
   if (jsonToken === null) return false; // On ne veut pas forcer la connexion s'il n'y a pas de token du tout
@@ -15,6 +18,9 @@ function isTokenExpired() {
   return token.expiryDate * 1000 <= new Date().getTime();
 }
 
+/**
+ * @returns {Promise<void>}
+ */
 async function refreshToken() {
   let token = await getRefreshGoogleAccessToken();
   localStorage.setItem('access_token', JSON.stringify(token));

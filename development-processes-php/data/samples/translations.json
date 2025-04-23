@@ -95,6 +95,18 @@
         " "
       ],
       [
+        "exercises.table.theoreticalStartDate",
+        "Opening date",
+        "Opening date",
+        " "
+      ],
+      [
+        "exercises.table.theoreticalEndDate",
+        "Closing date",
+        "Closing date",
+        " "
+      ],
+      [
         "exercises.table.actions",
         "",
         "",
@@ -110,6 +122,72 @@
         "exercises.table.emptySet",
         "Empty set",
         "Empty set",
+        " "
+      ],
+      [
+        "exercises.states.all",
+        "All states",
+        "All states",
+        " "
+      ],
+      [
+        "exercises.states.yetToBeDone",
+        "Yet to be done",
+        "Yet to be done",
+        " "
+      ],
+      [
+        "exercises.states.inProgress",
+        "In progress",
+        "In progress",
+        " "
+      ],
+      [
+        "exercises.states.completed",
+        "Completed",
+        "Completed",
+        " "
+      ],
+      [
+        "exercises.opening.all",
+        "All exercises",
+        "All exercises",
+        " "
+      ],
+      [
+        "exercises.opening.yetToBeOpened",
+        "Yet to be opened",
+        "Yet to be opened",
+        " "
+      ],
+      [
+        "exercises.opening.opened",
+        "Opened",
+        "Opened",
+        " "
+      ],
+      [
+        "exercises.opening.closed",
+        "Closed",
+        "Closed",
+        " "
+      ],
+      [
+        "exercises.metadata.comments",
+        "Exercise comments",
+        "Exercise comments",
+        " "
+      ],
+      [
+        "exercises.metadata.newComment",
+        "Write a new comment",
+        "Write a new comment",
+        " "
+      ],
+      [
+        "exercises.metadata.addComment",
+        "Send the comment",
+        "Send the comment",
         " "
       ]
     ]
@@ -210,6 +288,18 @@
         " "
       ],
       [
+        "exercises.table.theoreticalStartDate",
+        "Opening date",
+        "Date d'ouverture",
+        " "
+      ],
+      [
+        "exercises.table.theoreticalEndDate",
+        "Closing date",
+        "Date de fermeture",
+        " "
+      ],
+      [
         "exercises.table.actions",
         "",
         "",
@@ -225,6 +315,72 @@
         "exercises.table.emptySet",
         "Empty set",
         "Aucun exercice.",
+        " "
+      ],
+      [
+        "exercises.states.all",
+        "All states",
+        "Tous les états",
+        " "
+      ],
+      [
+        "exercises.states.yetToBeDone",
+        "Yet to be done",
+        "A faire",
+        " "
+      ],
+      [
+        "exercises.states.inProgress",
+        "In progress",
+        "En cours",
+        " "
+      ],
+      [
+        "exercises.states.completed",
+        "Completed",
+        "Terminé",
+        " "
+      ],
+      [
+        "exercises.opening.all",
+        "All exercises",
+        "Tous les exercices",
+        " "
+      ],
+      [
+        "exercises.opening.yetToBeOpened",
+        "Yet to be opened",
+        "Bientôt ouverts",
+        " "
+      ],
+      [
+        "exercises.opening.opened",
+        "Opened",
+        "Ouverts",
+        " "
+      ],
+      [
+        "exercises.opening.closed",
+        "Closed",
+        "Fermés",
+        " "
+      ],
+      [
+        "exercises.metadata.comments",
+        "Exercise comments",
+        "Commentaires de l'exercice",
+        " "
+      ],
+      [
+        "exercises.metadata.newComment",
+        "Write a new comment",
+        "Écrire un nouveau commentaire",
+        " "
+      ],
+      [
+        "exercises.metadata.addComment",
+        "Send the comment",
+        "Envoyer le commentaire",
         " "
       ]
     ]

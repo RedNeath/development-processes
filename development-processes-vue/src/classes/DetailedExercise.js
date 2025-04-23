@@ -11,6 +11,9 @@ export default class DetailedExercise {
    * @param {?number} practicalStartDate
    * @param {?number} practicalEndDate
    * @param {string} type
+   * @param {Comment[]} comments
+   *
+   * @returns {DetailedExercise}
    */
   constructor(
     title,
@@ -24,6 +27,7 @@ export default class DetailedExercise {
     practicalStartDate,
     practicalEndDate,
     type,
+    comments,
   ) {
     this.title = title;
     this.description = description;
@@ -36,5 +40,6 @@ export default class DetailedExercise {
     this.practicalStartDate = practicalStartDate;
     this.practicalEndDate = practicalEndDate;
     this.type = type;
+    this.comments = comments;
   }
 }

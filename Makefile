@@ -7,7 +7,10 @@ start:
 	docker compose --profile dev up
 
 stop:
-	docker compose down
+	docker compose --profile dev stop
+
+migrate:
+	docker exec -it development-processes-web-1 php bin/console --no-interaction d:m:m
 
 db:
 	docker exec -it development-processes-db-1 mysql -udevelopment-processes-user -p
@@ -40,9 +43,18 @@ tests-front:
 tests-back:
 	docker exec -it development-processes-web-1 php bin/phpunit --testdox
 
+
+
+
 # PRODUCTION COMMANDS
+stop-prod:
+	docker compose --profile prod stop
+
 build:
 	docker compose build --no-cache
 
 run-prod: build
-	docker compose --profile prod up --build
+	docker compose --profile prod up --build -d
+
+migrate-prod:
+	docker exec -it development-processes-back-1 php bin/console --no-interaction d:m:m

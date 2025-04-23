@@ -16,6 +16,14 @@ class PatouneUserRepository extends ServiceEntityRepository
         parent::__construct($registry, PatouneUser::class);
     }
 
+    /**
+     * Récupère le nombre total d'utilisateurs PatouneUser dans la base de données.
+     *
+     * Cette méthode utilise Doctrine QueryBuilder pour exécuter une requête SQL COUNT
+     * sur la table des utilisateurs, en comptant le nombre total d'identifiants.
+     *
+     * @return int Le nombre total d'utilisateurs enregistrés.
+     */
     public function getUserCount(): int
     {
         return $this->createQueryBuilder('p')

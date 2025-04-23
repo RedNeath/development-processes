@@ -5,7 +5,7 @@ namespace App\Service;
 use App\Service\DriveFiles\DriveFile;
 use App\Service\Spreadsheets\Sheet;
 
-class FileService
+class FileService implements FileServiceInterface
 {
     /**
      * Vérifie si un fichier, identifié par son nom et son type, se trouve dans

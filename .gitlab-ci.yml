@@ -1,0 +1,25 @@
+stages:
+  - deploy
+
+before_script:
+  - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+  - eval $(ssh-agent -s)
+  - ssh-add <(echo "$SSH_PRIVATE_KEY")
+  - mkdir -p ~/.ssh
+  - chmod 700 ~/.ssh
+  - echo $SERVER
+  - ping -c 3 $SERVER
+  - ssh-keyscan $SERVER
+  - ssh-keyscan $SERVER >> ~/.ssh/known_hosts
+  - chmod 644 ~/.ssh/known_hosts
+
+deploy:
+  stage: deploy
+  script:
+    - ssh patoune@$SERVER "cd ~/development-processes && make stop-prod"
+    - ssh patoune@$SERVER "cd ~/development-processes && git fetch --all --tags && git checkout tags/$CI_COMMIT_TAG -b $CI_COMMIT_TAG"
+    - ssh patoune@$SERVER "cd ~/development-processes && make run-prod && make migrate-prod"
+  only:
+    - tags
+  when: manual
+  allow_failure: false
