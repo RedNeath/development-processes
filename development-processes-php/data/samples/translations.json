@@ -171,6 +171,24 @@
         "Closed",
         "Closed",
         " "
+      ],
+      [
+        "exercises.metadata.comments",
+        "Exercise comments",
+        "Exercise comments",
+        " "
+      ],
+      [
+        "exercises.metadata.newComment",
+        "Write a new comment",
+        "Write a new comment",
+        " "
+      ],
+      [
+        "exercises.metadata.addComment",
+        "Send the comment",
+        "Send the comment",
+        " "
       ]
     ]
   },
@@ -345,6 +363,24 @@
         "exercises.opening.closed",
         "Closed",
         "Fermés",
+        " "
+      ],
+      [
+        "exercises.metadata.comments",
+        "Exercise comments",
+        "Commentaires de l'exercice",
+        " "
+      ],
+      [
+        "exercises.metadata.newComment",
+        "Write a new comment",
+        "Écrire un nouveau commentaire",
+        " "
+      ],
+      [
+        "exercises.metadata.addComment",
+        "Send the comment",
+        "Envoyer le commentaire",
         " "
       ]
     ]

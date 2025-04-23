@@ -56,6 +56,16 @@ readonly class GetExerciseDetailsUseCase
         $rootExerciseData = $this->spreadsheetsService->readSheetData($client, $rootExerciseSheet, $rootExercisesSpreadsheet->getSpreadsheetId());
         $userExerciseData = $this->spreadsheetsService->readSheetData($client, $userExerciseSheet, $userExercisesSpreadsheet->getSpreadsheetId());
 
+        $commentsData = [];
+        foreach ($userExerciseData['data'] as $i => $comment) {
+            if ($i < 5) continue; // Les commentaires commencent à la ligne 6
+
+            $commentsData[] = [
+                'author' => $comment[0],
+                'comment' => $comment[1],
+            ];
+        }
+
         return [
             'title' => $exerciseName,
             'description' => $rootExerciseData['data'][0][1],
@@ -68,6 +78,7 @@ readonly class GetExerciseDetailsUseCase
             'practicalStartDate' => ($userExerciseData['data'][0][1] === ProgressionEnum::YET_TO_BE_DONE->value || !array_key_exists(1, $userExerciseData['data'][1]) || trim($userExerciseData['data'][1][1]) === "") ? null : new DateTime($userExerciseData['data'][1][1]),
             'practicalEndDate' => ($userExerciseData['data'][0][1] !== ProgressionEnum::COMPLETED->value || !array_key_exists(1, $userExerciseData['data'][2]) || trim($userExerciseData['data'][2][1]) === "") ? null : new DateTime($userExerciseData['data'][2][1]),
             'type' => $rootExerciseData['data'][6][1],
+            'comments' => $commentsData,
         ];
     }
 }

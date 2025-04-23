@@ -3,6 +3,7 @@
 namespace App\Dto;
 
 use DateTimeInterface;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 
 #[OA\Schema(
@@ -44,6 +45,15 @@ class DetailedExerciseDto
     #[OA\Property(description: 'Le type de l\'exercice', type: 'string')]
     public string $type;
 
+    #[OA\Property(
+        description: 'Les commentaires sur l\'exercice',
+        type: 'array',
+        items: new OA\Items(
+            ref: new Model(type: CommentDto::class)
+        )
+    )]
+    public array $comments;
+
     public function __construct(
         string             $title,
         string             $description,
@@ -56,6 +66,7 @@ class DetailedExerciseDto
         ?DateTimeInterface $practicalStartDate,
         ?DateTimeInterface $practicalEndDate,
         string             $type,
+        array              $comments,
     )
     {
         $this->title = $title;
@@ -69,5 +80,6 @@ class DetailedExerciseDto
         $this->practicalStartDate = $practicalStartDate?->getTimestamp();
         $this->practicalEndDate = $practicalEndDate?->getTimestamp();
         $this->type = $type;
+        $this->comments = $comments;
     }
 }
