@@ -7,6 +7,9 @@ before_script:
   - ssh-add <(echo "$SSH_PRIVATE_KEY")
   - mkdir -p ~/.ssh
   - chmod 700 ~/.ssh
+  - echo $SERVER
+  - ping -c 3 $SERVER
+  - ssh-keyscan $SERVER
   - ssh-keyscan $SERVER >> ~/.ssh/known_hosts
   - chmod 644 ~/.ssh/known_hosts
 
