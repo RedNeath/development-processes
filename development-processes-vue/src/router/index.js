@@ -38,6 +38,11 @@ const router = createRouter({
       path: '/exercises/:exerciseName',
       name: 'exerciseDetails',
       component: () => import('@/views/ExerciseDetailsView.vue'),
+    },
+    {
+      path: '/my-trophies',
+      name: 'myTrophies',
+      component: () => import('@/views/TrophiesView.vue'),
     }
   ],
 });
