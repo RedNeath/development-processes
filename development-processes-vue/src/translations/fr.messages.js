@@ -103,5 +103,11 @@ export const fr = {
       actionLabel: "Consulter",
       emptySet: "Commencez par terminer un défi ou un programme pour ajouter des éléments à la liste"
     }
+  },
+  profile: {
+    actions: {
+      edit: "Modifier mon profil",
+      checkWebsite: "Visiter le site"
+    }
   }
 };
