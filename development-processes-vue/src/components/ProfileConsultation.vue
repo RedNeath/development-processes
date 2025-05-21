@@ -5,12 +5,25 @@ import Profile from "@/classes/Profile.js";
 export default {
   components: {AtSymbolIcon, PhoneIcon, GlobeAltIcon},
 
+  emits: ['toggle-edition-mode'],
+
   props: {
     profile: {
       type: Profile,
       required: true
+    },
+    isEditing: {
+      type: Boolean,
+      required: false,
+      default: false
     }
-  }
+  },
+
+  methods: {
+    toggleEditionMode(isEditing) {
+      this.$emit('toggle-edition-mode', isEditing);
+    }
+  },
 }
 </script>
 
@@ -23,9 +36,9 @@ export default {
             <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <div class="flex-shrink-0 bg-gray-100 dark:bg-gray-700 rounded-lg">
                 <img
-                  :src="profile.profilePictureUri"
-                  class="size-12 sm:size-18 object-contain rounded-lg"
-                  alt="Profile picture"
+                    :src="profile.profilePictureUri"
+                    class="size-12 sm:size-18 object-contain rounded-lg"
+                    alt="Profile picture"
                 />
               </div>
 
@@ -52,11 +65,11 @@ export default {
             </div>
           </div>
           <div class="sm:hidden w-full">
-            <a v-if="!profile.isThirdPartyProfile" href="#"
-               class="inline-flex w-full items-center cursor-pointer justify-center px-4 py-2 text-sm font-medium text-center text-white bg-blue-600 shadow-sm transition rounded-lg duration-100 ease-in-out antialiased hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-500/25 dark:bg-blue-600 dark:hover:bg-blue-600/90"
+            <button v-if="!profile.isThirdPartyProfile && !isEditing" @click="toggleEditionMode(true)"
+                    class="inline-flex w-full items-center cursor-pointer justify-center px-4 py-2 text-sm font-medium text-center text-white bg-blue-600 shadow-sm transition rounded-lg duration-100 ease-in-out antialiased hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-500/25 dark:bg-blue-600 dark:hover:bg-blue-600/90"
             >
               {{ $t('profile.actions.edit') }}
-            </a>
+            </button>
             <div v-if="profile.websiteUri" class="flex justify-center items-center gap-1 mt-2">
               <GlobeAltIcon class="size-4 text-gray-900 dark:text-white"/>
               <a :href="profile.websiteUri" class="text-blue-600 dark:text-blue-400 text-sm hover:underline">
@@ -73,11 +86,11 @@ export default {
         </div>
 
         <div class="hidden sm:block max-w-[calc(15rem)]">
-          <a v-if="!profile.isThirdPartyProfile" href="#"
-             class="inline-flex w-full items-center cursor-pointer justify-center px-4 py-2 text-sm font-medium text-center text-white bg-blue-600 shadow-sm transition rounded-lg duration-100 ease-in-out antialiased hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-500/25 dark:bg-blue-600 dark:hover:bg-blue-600/90 whitespace-nowrap"
+          <button v-if="!profile.isThirdPartyProfile && !isEditing" @click="toggleEditionMode(true)"
+                  class="inline-flex w-full items-center cursor-pointer justify-center px-4 py-2 text-sm font-medium text-center text-white bg-blue-600 shadow-sm transition rounded-lg duration-100 ease-in-out antialiased hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-500/25 dark:bg-blue-600 dark:hover:bg-blue-600/90 whitespace-nowrap"
           >
             {{ $t('profile.actions.edit') }}
-          </a>
+          </button>
           <div v-if="profile.websiteUri" class="flex justify-center items-center gap-1 mt-2">
             <GlobeAltIcon class="size-4 text-gray-900 dark:text-white"/>
             <a :href="profile.websiteUri" class="text-blue-600 dark:text-blue-400 text-sm hover:underline">
@@ -97,7 +110,6 @@ export default {
     <!-- Biographie -->
     <div class="p-6 sm:p-8">
       <p class="text-gray-900 dark:text-white">{{ profile.biography }}</p>
-      <!-- TrophiesTable :trophies="trophies"/-->
     </div>
   </div>
 </template>

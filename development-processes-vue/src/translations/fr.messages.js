@@ -108,6 +108,20 @@ export const fr = {
     actions: {
       edit: "Modifier mon profil",
       checkWebsite: "Visiter le site"
+    },
+    edition: {
+      title: "Modification de votre profil",
+      form: {
+        names: "Noms",
+        phoneNumber: "Numéro de téléphone",
+        profilePictureUri: "Adresse de la photo de profil",
+        biography: "Biographie",
+        biographyHint: "Écrivez quelques mots à propos de vous.",
+        actions: {
+          cancel: "Annuler",
+          save: "Enregistrer"
+        }
+      }
     }
   }
 };

@@ -2,6 +2,9 @@ import ApiDefinitionService from "@/services/api-service/ApiDefinitionService.js
 import apiClient from "@/services/api-service/ApiClient.js";
 import Profile from "@/classes/Profile.js";
 
+/**
+ * @returns {Promise<Profile>}
+ */
 export async function getMyProfile() {
   let apiDefinition = new ApiDefinitionService({successCodes: [200], warningCodes: []});
 
@@ -19,4 +22,15 @@ export async function getMyProfile() {
     apiResponse.data.links,
     apiResponse.data.isThirdPartyProfile
   );
+}
+
+/**
+ * @param {Profile} profile
+ * @returns {Promise<void>}
+ */
+export async function updateMyProfile(profile) {
+  let apiDefinition = new ApiDefinitionService({successCodes: [204], warningCodes: []});
+
+  let apiResponse = await apiClient.put(`/profiles/my-profile`, profile);
+  apiDefinition.checkResponseConformity(apiResponse);
 }
