@@ -1,6 +1,6 @@
 <script>
 import ProfileConsultation from "@/components/ProfileConsultation.vue";
-import Profile from "@/classes/Profile.js";
+import {getMyProfile} from "@/services/UsersService.js";
 
 export default {
   components: {ProfileConsultation},
@@ -12,19 +12,8 @@ export default {
   },
 
   mounted() {
-    // Récupérer son profil
-
-    this.profile = new Profile(
-      "Theandre Bourry",
-      null,
-      "theandre.bourry@gmail.com",
-      "07 81 99 13 63",
-      "https://gitlab.univ-nantes.fr/uploads/-/system/user/avatar/14459/avatar.png",
-      null,
-      "Code and design patterns enthusiast student, eager to discover as many technologies and programming languages as possible!",
-      null,
-      false
-    );
+    getMyProfile()
+      .then(pfl => this.profile = pfl);
   }
 }
 </script>
