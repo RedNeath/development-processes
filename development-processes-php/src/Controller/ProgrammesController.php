@@ -12,6 +12,7 @@ use App\Exception\UninitialisedAppSpaceException;
 use App\Exception\UninitialisedPupilSpaceException;
 use App\UseCase\Programmes\GetProgrammeDetailsUseCase;
 use App\UseCase\Programmes\ListSubscribedProgrammesUseCase;
+use App\UseCase\Programmes\ListUnsubscribedProgrammesUseCase;
 use App\UseCase\Programmes\SubscribeToProgrammeIfNotAlreadySubscribedUseCase;
 use App\UseCase\Programmes\UnsubscribeFromProgrammeIfSubscribedUseCase;
 use Google\Service\Exception;
@@ -33,6 +34,7 @@ class ProgrammesController extends AbstractController
         private readonly SubscribeToProgrammeIfNotAlreadySubscribedUseCase $subscribeToProgrammeIfNotAlreadySubscribedUseCase,
         private readonly UnsubscribeFromProgrammeIfSubscribedUseCase       $unsubscribeFromProgrammeIfSubscribedUseCase,
         private readonly ListSubscribedProgrammesUseCase                   $listSubscribedProgrammesUseCase,
+        private readonly ListUnsubscribedProgrammesUseCase                 $listUnsubscribedProgrammesUseCase,
         private readonly GetProgrammeDetailsUseCase                        $getProgrammeDetailsUseCase,
     )
     {
@@ -169,6 +171,59 @@ class ProgrammesController extends AbstractController
             $accessToken = $request->headers->get('x-authorization');
 
             $programmes = $this->listSubscribedProgrammesUseCase->execute($accessToken);
+
+            $programmesOutput = [];
+            foreach ($programmes as $programme) {
+                $programmesOutput[] = new ProgrammeDto($programme->getProperties()->getTitle());
+            }
+
+            return $this->json($programmesOutput, Response::HTTP_OK);
+        } catch (UnvalidatedAccessToken|NullPointerException $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
+        } catch (UninitialisedAppSpaceException|Exception|\Google\Exception|UninitialisedPupilSpaceException $e) {
+            throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
+        }
+    }
+
+    /**
+     * Récupère la liste des programmes pour lesquels l'utilisateur identifié n'est pas inscrit.
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/programmes/unsubscribed',
+        name: 'list_unsubscribed_programmes',
+        methods: ['GET']
+    )]
+    #[OA\Response(
+        response: Response::HTTP_OK,
+        description: 'La liste des programmes pour lesquels l\'utilisateur n\'est pas inscrit',
+        content: new OA\JsonContent(
+            type: 'array',
+            items: new Items(
+                ref: new Model(type: ProgrammeDto::class)
+            )
+        )
+    )]
+    #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Fichier non-trouvé'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'La configuration est incorrecte'
+    )]
+    public function listUnsubscribedProgrammes(Request $request): JsonResponse
+    {
+        try {
+            $accessToken = $request->headers->get('x-authorization');
+
+            $programmes = $this->listUnsubscribedProgrammesUseCase->execute($accessToken);
 
             $programmesOutput = [];
             foreach ($programmes as $programme) {

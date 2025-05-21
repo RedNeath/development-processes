@@ -19,8 +19,11 @@ export const fr = {
   },
   home: {
     yourProgrammes: 'Vos programmes de formation',
+    organisationProgrammes: 'Programmes de votre organisme de formation',
     noProgrammes: 'Vous n\'avez pas encore de programme de formation.',
-    startBySubscribing: 'Commencez par vous inscrire à un programme de formation en écrivant son nom dans la barre de recherche ci-dessus.'
+    startBySubscribing: 'Commencez par vous inscrire à un programme de formation en écrivant son nom dans la barre de recherche ci-dessus, ou en cliquant sur le bouton "Suivre" de la liste ci-dessous.',
+    noUnsubscribedProgrammes: 'Vous suivez déjà tous les programmes de votre organisme.',
+    waitForNewProgrammes: 'Pour vous inscrire à un nouveau programme, attendez que votre organisme en publie des nouveaux.'
   },
   programmes: {
     subscribe: {
@@ -30,6 +33,14 @@ export const fr = {
         actions: '',
         actionLabel: 'Consulter',
         unsubscribe: 'Arrêter',
+        emptySet: 'Aucun programme.'
+      }
+    },
+    all: {
+      table: {
+        name: 'Nom',
+        actions: '',
+        subscribe: 'Suivre',
         emptySet: 'Aucun programme.'
       }
     },
