@@ -189,6 +189,18 @@
         "Send the comment",
         "Send the comment",
         " "
+      ],
+      [
+        "profile.actions.edit",
+        "Edit my profile",
+        "Edit my profile",
+        " "
+      ],
+      [
+        "profile.actions.checkWebsite",
+        "Check website",
+        "Check website",
+        " "
       ]
     ]
   },
@@ -381,6 +393,18 @@
         "exercises.metadata.addComment",
         "Send the comment",
         "Envoyer le commentaire",
+        " "
+      ],
+      [
+        "profile.actions.edit",
+        "Edit my profile",
+        "Modifier mon profil",
+        " "
+      ],
+      [
+        "profile.actions.checkWebsite",
+        "Check website",
+        "Visiter le site",
         " "
       ]
     ]
