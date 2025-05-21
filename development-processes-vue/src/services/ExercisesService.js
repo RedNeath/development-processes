@@ -57,6 +57,11 @@ export async function completeExercise(exerciseName) {
   apiDefinition.checkResponseConformity(apiResponse);
 }
 
+/**
+ * @param {string} exerciseName
+ * @param {string} comment
+ * @returns {Promise<void>}
+ */
 export async function addComment(exerciseName, comment) {
   let apiDefinition = new ApiDefinitionService({successCodes: [204], warningCodes: []});
 

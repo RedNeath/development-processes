@@ -2,12 +2,17 @@
 
 namespace App\UseCase\Users;
 
+use App\Exception\Authentication\UnvalidatedAccessToken;
+use App\Exception\NullPointerException;
 use App\Repository\Authentication\AccessTokenRepository;
+use App\Service\GoogleAuthServiceInterface;
+use Google\Exception;
 
 readonly class GetConnectedUserProfileUseCase
 {
     public function __construct(
-        private AccessTokenRepository $accessTokenRepository,
+        private AccessTokenRepository      $accessTokenRepository,
+        private GoogleAuthServiceInterface $googleAuthService,
     )
     {
     }
@@ -18,9 +23,14 @@ readonly class GetConnectedUserProfileUseCase
      * @param string $accessToken Le token d'accès.
      *
      * @return array Les informations de profil de l'utilisateur connecté.
+     *
+     * @throws Exception Si la configuration d'authentification est incorrecte.
+     * @throws NullPointerException Si le token donné n'a pas pu être trouvé dans la base de données.
+     * @throws UnvalidatedAccessToken Si le token d'accès a été refusé par Google.
      */
     public function execute(string $accessToken): array
     {
+        $this->googleAuthService->validateAccessToken($accessToken);
         $patouneUser = $this->accessTokenRepository->find($accessToken)->getPatouneUser();
 
         return [

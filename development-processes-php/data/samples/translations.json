@@ -201,6 +201,54 @@
         "Check website",
         "Check website",
         " "
+      ],
+      [
+        "profile.edition.title",
+        "Edit profile",
+        "Edit profile",
+        " "
+      ],
+      [
+        "profile.edition.form.names",
+        "Names",
+        "Names",
+        " "
+      ],
+      [
+        "profile.edition.form.phoneNumber",
+        "Phone number",
+        "Phone number",
+        " "
+      ],
+      [
+        "profile.edition.form.profilePictureUri",
+        "Profile picture address",
+        "Profile picture address",
+        " "
+      ],
+      [
+        "profile.edition.form.biography",
+        "Biography",
+        "Biography",
+        " "
+      ],
+      [
+        "profile.edition.form.biographyHint",
+        "Write a few sentences about yourself.",
+        "Write a few sentences about yourself.",
+        " "
+      ],
+      [
+        "profile.edition.form.actions.cancel",
+        "Cancel",
+        "Cancel",
+        " "
+      ],
+      [
+        "profile.edition.form.actions.save",
+        "Save",
+        "Save",
+        " "
       ]
     ]
   },
@@ -405,6 +453,54 @@
         "profile.actions.checkWebsite",
         "Check website",
         "Visiter le site",
+        " "
+      ],
+      [
+        "profile.edition.title",
+        "Edit profile",
+        "Modification de votre profil",
+        " "
+      ],
+      [
+        "profile.edition.form.names",
+        "Names",
+        "Noms",
+        " "
+      ],
+      [
+        "profile.edition.form.phoneNumber",
+        "Phone number",
+        "Numéro de téléphone",
+        " "
+      ],
+      [
+        "profile.edition.form.profilePictureUri",
+        "Profile picture address",
+        "Adresse de la photo de profil",
+        " "
+      ],
+      [
+        "profile.edition.form.biography",
+        "Biography",
+        "Biographie",
+        " "
+      ],
+      [
+        "profile.edition.form.biographyHint",
+        "Write a few sentences about yourself.",
+        "Écrivez quelques mots à propos de vous.",
+        " "
+      ],
+      [
+        "profile.edition.form.actions.cancel",
+        "Cancel",
+        "Annuler",
+        " "
+      ],
+      [
+        "profile.edition.form.actions.save",
+        "Save",
+        "Enregistrer",
         " "
       ]
     ]
