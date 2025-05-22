@@ -40,7 +40,13 @@ export default {
                 {{ programme.name }}
               </h1>
               <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                {{ $t('programmes.personInCharge') }} {{ programme.personInCharge }}
+                {{ $t('programmes.personInCharge') }}
+                <RouterLink
+                  :to="{ name: 'thirdPartyProfile', params: { user: programme.personInCharge }}"
+                  class="text-blue-600 dark:text-blue-400 text-sm hover:underline"
+                >
+                  {{ programme.personInCharge }}
+                </RouterLink>
               </p>
             </div>
           </div>
