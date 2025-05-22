@@ -43,6 +43,16 @@ const router = createRouter({
       path: '/my-trophies',
       name: 'myTrophies',
       component: () => import('@/views/TrophiesView.vue'),
+    },
+    {
+      path: '/my-profile',
+      name: 'myProfile',
+      component: () => import('@/views/MyProfileView.vue'),
+    },
+    {
+      path: '/profile/:user',
+      name: 'thirdPartyProfile',
+      component: () => import('@/views/ThirdPartyProfileView.vue'),
     }
   ],
 });

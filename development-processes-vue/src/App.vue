@@ -2,11 +2,12 @@
 import {onMounted, ref} from "vue";
 import {RouterView} from 'vue-router';
 import {isConnected} from "@/services/GoogleAuthenticationService.js";
-import {MoonIcon, SunIcon, TrophyIcon} from "@heroicons/vue/24/outline/index.js";
-import {TrophyIcon as FilledTrophyIcon} from "@heroicons/vue/24/solid/index.js";
+import {MoonIcon, SunIcon, TrophyIcon, UserIcon} from "@heroicons/vue/24/outline/index.js";
+import {TrophyIcon as FilledTrophyIcon, UserIcon as FilledUserIcon} from "@heroicons/vue/24/solid/index.js";
 
 const darkMode = ref(false);
 const hoveringTrophies = ref(false);
+const hoveringProfile = ref(false);
 
 const toggleDarkMode = () => {
   darkMode.value = !darkMode.value;
@@ -39,14 +40,24 @@ onMounted(() => {
           </h1>
         </RouterLink>
 
-        <RouterLink :to="{ name: 'myTrophies' }"
-                    @mouseover="hoveringTrophies = true"
-                    @mouseleave="hoveringTrophies = false"
-                    class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
-        >
-          <TrophyIcon v-if="!hoveringTrophies" class="size-5 text-gray-900 dark:text-white" />
-          <FilledTrophyIcon v-if="hoveringTrophies" class="size-5 text-amber-400" />
-        </RouterLink>
+        <div class="flex gap-2 items-center">
+          <RouterLink :to="{ name: 'myTrophies' }"
+                      @mouseover="hoveringTrophies = true"
+                      @mouseleave="hoveringTrophies = false"
+                      class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <TrophyIcon v-if="!hoveringTrophies" class="size-5 text-gray-900 dark:text-white"/>
+            <FilledTrophyIcon v-if="hoveringTrophies" class="size-5 text-amber-500 dark:text-amber-400"/>
+          </RouterLink>
+          <RouterLink :to="{ name: 'myProfile' }"
+                      @mouseover="hoveringProfile = true"
+                      @mouseleave="hoveringProfile = false"
+                      class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <UserIcon v-if="!hoveringProfile" class="size-5 text-gray-900 dark:text-white"/>
+            <FilledUserIcon v-if="hoveringProfile" class="size-5 text-red-300"/>
+          </RouterLink>
+        </div>
         <!-- Switch thème clair/sombre -->
         <button v-if="false"
                 @click="toggleDarkMode"
