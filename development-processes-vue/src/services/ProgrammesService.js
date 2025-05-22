@@ -42,6 +42,21 @@ export async function listSubscribedProgrammes() {
 }
 
 /**
+ * @returns {Promise<Programme[]>}
+ */
+export async function listUnsubscribedProgrammes() {
+  let apiDefinition = new ApiDefinitionService({successCodes: [200], warningCodes: []});
+
+  let apiResponse = await apiClient.get("/programmes/unsubscribed");
+
+  apiDefinition.checkResponseConformity(apiResponse);
+
+  let programmes = [];
+  apiResponse.data.forEach(prg => programmes.push(new Programme(prg.name)));
+  return programmes;
+}
+
+/**
  * @param {string} moduleName
  * @returns {Promise<DetailedProgramme>}
  */

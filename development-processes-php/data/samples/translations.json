@@ -47,6 +47,42 @@
         " "
       ],
       [
+        "home.yourProgrammes",
+        "Your programmes",
+        "Your programmes",
+        " "
+      ],
+      [
+        "home.organisationProgrammes",
+        "Your organisation's programmes",
+        "Your organisation's programmes",
+        " "
+      ],
+      [
+        "home.noProgrammes",
+        "You're not following any programme at the moment.",
+        "You're not following any programme at the moment.",
+        " "
+      ],
+      [
+        "home.startBySubscribing",
+        "Start following a programme by writing its name in the search bar above, or by clicking on the \"Follow\" button in the list below.",
+        "Start following a programme by writing its name in the search bar above, or by clicking on the \"Follow\" button in the list below..",
+        " "
+      ],
+      [
+        "home.noUnsubscribedProgrammes",
+        "You're already following all the programmes of your organisation.",
+        "You're already following all the programmes of your organisation.",
+        " "
+      ],
+      [
+        "home.waitForNewProgrammes",
+        "Please wait for your organisation to publish new programmes. They will appear in this list and you will be able to follow them.",
+        "Please wait for your organisation to publish new programmes. They will appear in this list and you will be able to follow them.",
+        " "
+      ],
+      [
         "programmes.subscribe.hint",
         "Click me to subscribe to the programme you typed",
         "Click me to subscribe to the programme you typed",
@@ -80,6 +116,72 @@
         "programmes.subscribe.table.emptySet",
         "Empty set",
         "Empty set",
+        " "
+      ],
+      [
+        "programmes.all.table.name",
+        "Name",
+        "Name",
+        " "
+      ],
+      [
+        "programmes.all.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "programmes.all.table.subscribe",
+        "Follow",
+        "Follow",
+        " "
+      ],
+      [
+        "programmes.all.table.emptySet",
+        "Empty set",
+        "Empty set",
+        " "
+      ],
+      [
+        "programmes.personInCharge",
+        "Person in charge:",
+        "Person in charge:",
+        " "
+      ],
+      [
+        "programmes.modules.title",
+        "Programme's modules",
+        "Programme's modules",
+        " "
+      ],
+      [
+        "modules.exercises.title",
+        "Module's exercises",
+        "Module's exercises",
+        " "
+      ],
+      [
+        "modules.table.name",
+        "Name",
+        "Name",
+        " "
+      ],
+      [
+        "modules.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "modules.table.actionLabel",
+        "View",
+        "View",
+        " "
+      ],
+      [
+        "modules.table.emptySet",
+        "No module.",
+        "No module.",
         " "
       ],
       [
@@ -122,6 +224,96 @@
         "exercises.table.emptySet",
         "Empty set",
         "Empty set",
+        " "
+      ],
+      [
+        "exercises.metadata.duration",
+        "Allocated time:",
+        "Allocated time:",
+        " "
+      ],
+      [
+        "exercises.metadata.resource",
+        "Attached resource link:",
+        "Attached resource link:",
+        " "
+      ],
+      [
+        "exercises.metadata.viewResource",
+        "View resource",
+        "View resource",
+        " "
+      ],
+      [
+        "exercises.metadata.table.parentModule",
+        "Exercise's module",
+        "Exercise's module",
+        " "
+      ],
+      [
+        "exercises.metadata.table.theoreticalStartDate",
+        "Available from",
+        "Available from",
+        " "
+      ],
+      [
+        "exercises.metadata.table.theoreticalEndDate",
+        "Available until",
+        "Available until",
+        " "
+      ],
+      [
+        "exercises.metadata.table.practicalStartDate",
+        "Started on",
+        "Started on",
+        " "
+      ],
+      [
+        "exercises.metadata.table.practicalEndDate",
+        "Completed on",
+        "Completed on",
+        " "
+      ],
+      [
+        "exercises.metadata.table.notStartedYet",
+        "Not started yet",
+        "Not started yet",
+        " "
+      ],
+      [
+        "exercises.metadata.table.notCompletedYet",
+        "Not completed yet",
+        "Not completed yet",
+        " "
+      ],
+      [
+        "exercises.metadata.comments",
+        "Exercise comments",
+        "Exercise comments",
+        " "
+      ],
+      [
+        "exercises.metadata.newComment",
+        "Write a new comment",
+        "Write a new comment",
+        " "
+      ],
+      [
+        "exercises.metadata.addComment",
+        "Send the comment",
+        "Send the comment",
+        " "
+      ],
+      [
+        "exercises.actions.start",
+        "Start the exercise",
+        "Start the exercise",
+        " "
+      ],
+      [
+        "exercises.actions.complete",
+        "Complete the exercise",
+        "Complete the exercise",
         " "
       ],
       [
@@ -173,21 +365,105 @@
         " "
       ],
       [
-        "exercises.metadata.comments",
-        "Exercise comments",
-        "Exercise comments",
+        "trophies.title",
+        "My tropĥies",
+        "My tropĥies",
         " "
       ],
       [
-        "exercises.metadata.newComment",
-        "Write a new comment",
-        "Write a new comment",
+        "trophies.table.name",
+        "Name",
+        "Name",
         " "
       ],
       [
-        "exercises.metadata.addComment",
-        "Send the comment",
-        "Send the comment",
+        "trophies.table.earningDate",
+        "Earned on",
+        "Earned on",
+        " "
+      ],
+      [
+        "trophies.table.type",
+        "Type",
+        "Type",
+        " "
+      ],
+      [
+        "trophies.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "trophies.table.actionLabel",
+        "View",
+        "View",
+        " "
+      ],
+      [
+        "trophies.table.emptySet",
+        "Complete a challenge exercise or a programme to add elements to the list",
+        "Complete a challenge exercise or a programme to add elements to the list",
+        " "
+      ],
+      [
+        "profile.actions.edit",
+        "Edit my profile",
+        "Edit my profile",
+        " "
+      ],
+      [
+        "profile.actions.checkWebsite",
+        "Check website",
+        "Check website",
+        " "
+      ],
+      [
+        "profile.edition.title",
+        "Edit profile",
+        "Edit profile",
+        " "
+      ],
+      [
+        "profile.edition.form.names",
+        "Names",
+        "Names",
+        " "
+      ],
+      [
+        "profile.edition.form.phoneNumber",
+        "Phone number",
+        "Phone number",
+        " "
+      ],
+      [
+        "profile.edition.form.profilePictureUri",
+        "Profile picture address",
+        "Profile picture address",
+        " "
+      ],
+      [
+        "profile.edition.form.biography",
+        "Biography",
+        "Biography",
+        " "
+      ],
+      [
+        "profile.edition.form.biographyHint",
+        "Write a few sentences about yourself.",
+        "Write a few sentences about yourself.",
+        " "
+      ],
+      [
+        "profile.edition.form.actions.cancel",
+        "Cancel",
+        "Cancel",
+        " "
+      ],
+      [
+        "profile.edition.form.actions.save",
+        "Save",
+        "Save",
         " "
       ]
     ]
@@ -240,6 +516,42 @@
         " "
       ],
       [
+        "home.yourProgrammes",
+        "Your programmes",
+        "Vos programmes de formation",
+        " "
+      ],
+      [
+        "home.organisationProgrammes",
+        "Your organisation's programmes",
+        "Programmes de votre organisme de formation",
+        " "
+      ],
+      [
+        "home.noProgrammes",
+        "You're not following any programme at the moment.",
+        "Vous n'avez pas encore de programme de formation.",
+        " "
+      ],
+      [
+        "home.startBySubscribing",
+        "Start following a programme by writing its name in the search bar above, or by clicking on the \"Follow\" button in the list below.",
+        "Commencez par vous inscrire à un programme de formation en écrivant son nom dans la barre de recherche ci-dessus, ou en cliquant sur le bouton \"Suivre\" de la liste ci-dessous.",
+        " "
+      ],
+      [
+        "home.noUnsubscribedProgrammes",
+        "You're already following all the programmes of your organisation.",
+        "Vous suivez déjà tous les programmes de votre organisme.",
+        " "
+      ],
+      [
+        "home.waitForNewProgrammes",
+        "Please wait for your organisation to publish new programmes. They will appear in this list and you will be able to follow them.",
+        "Pour vous inscrire à un nouveau programme, attendez que votre organisme en publie des nouveaux.",
+        " "
+      ],
+      [
         "programmes.subscribe.hint",
         "Click me to subscribe to the programme you typed",
         "Cliquez pour ajouter le programme entrée à la liste de vos programmes",
@@ -273,6 +585,72 @@
         "programmes.subscribe.table.emptySet",
         "Empty set",
         "Aucun programme.",
+        " "
+      ],
+      [
+        "programmes.all.table.name",
+        "Name",
+        "Nom",
+        " "
+      ],
+      [
+        "programmes.all.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "programmes.all.table.subscribe",
+        "Follow",
+        "Suivre",
+        " "
+      ],
+      [
+        "programmes.all.table.emptySet",
+        "Empty set",
+        "Aucun programme.",
+        " "
+      ],
+      [
+        "programmes.personInCharge",
+        "Person in charge:",
+        "Responsable :",
+        " "
+      ],
+      [
+        "programmes.modules.title",
+        "Programme's modules",
+        "Modules du programme",
+        " "
+      ],
+      [
+        "modules.exercises.title",
+        "Module's exercises",
+        "Exercices du module",
+        " "
+      ],
+      [
+        "modules.table.name",
+        "Name",
+        "Nom",
+        " "
+      ],
+      [
+        "modules.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "modules.table.actionLabel",
+        "View",
+        "Consulter",
+        " "
+      ],
+      [
+        "modules.table.emptySet",
+        "No module.",
+        "Aucun module.",
         " "
       ],
       [
@@ -315,6 +693,96 @@
         "exercises.table.emptySet",
         "Empty set",
         "Aucun exercice.",
+        " "
+      ],
+      [
+        "exercises.metadata.duration",
+        "Allocated time:",
+        "Durée prévue :",
+        " "
+      ],
+      [
+        "exercises.metadata.resource",
+        "Attached resource link:",
+        "Lien vers la ressource liée :",
+        " "
+      ],
+      [
+        "exercises.metadata.viewResource",
+        "View resource",
+        "Ouvrir...",
+        " "
+      ],
+      [
+        "exercises.metadata.table.parentModule",
+        "Exercise's module",
+        "Module de l'exercice",
+        " "
+      ],
+      [
+        "exercises.metadata.table.theoreticalStartDate",
+        "Available from",
+        "Date d'ouverture",
+        " "
+      ],
+      [
+        "exercises.metadata.table.theoreticalEndDate",
+        "Available until",
+        "Date de fermeture",
+        " "
+      ],
+      [
+        "exercises.metadata.table.practicalStartDate",
+        "Started on",
+        "Commencé le",
+        " "
+      ],
+      [
+        "exercises.metadata.table.practicalEndDate",
+        "Completed on",
+        "Terminé le",
+        " "
+      ],
+      [
+        "exercises.metadata.table.notStartedYet",
+        "Not started yet",
+        "Pas encore commencé",
+        " "
+      ],
+      [
+        "exercises.metadata.table.notCompletedYet",
+        "Not completed yet",
+        "Pas encore terminé",
+        " "
+      ],
+      [
+        "exercises.metadata.comments",
+        "Exercise comments",
+        "Commentaires de l'exercice",
+        " "
+      ],
+      [
+        "exercises.metadata.newComment",
+        "Write a new comment",
+        "Écrire un nouveau commentaire",
+        " "
+      ],
+      [
+        "exercises.metadata.addComment",
+        "Send the comment",
+        "Envoyer le commentaire",
+        " "
+      ],
+      [
+        "exercises.actions.start",
+        "Start the exercise",
+        "Commencer l'exercice",
+        " "
+      ],
+      [
+        "exercises.actions.complete",
+        "Complete the exercise",
+        "Terminer l'exercice",
         " "
       ],
       [
@@ -366,21 +834,105 @@
         " "
       ],
       [
-        "exercises.metadata.comments",
-        "Exercise comments",
-        "Commentaires de l'exercice",
+        "trophies.title",
+        "My tropĥies",
+        "Mes trophées",
         " "
       ],
       [
-        "exercises.metadata.newComment",
-        "Write a new comment",
-        "Écrire un nouveau commentaire",
+        "trophies.table.name",
+        "Name",
+        "Nom",
         " "
       ],
       [
-        "exercises.metadata.addComment",
-        "Send the comment",
-        "Envoyer le commentaire",
+        "trophies.table.earningDate",
+        "Earned on",
+        "Date d'acquisition",
+        " "
+      ],
+      [
+        "trophies.table.type",
+        "Type",
+        "Type",
+        " "
+      ],
+      [
+        "trophies.table.actions",
+        "",
+        "",
+        " "
+      ],
+      [
+        "trophies.table.actionLabel",
+        "View",
+        "Consulter",
+        " "
+      ],
+      [
+        "trophies.table.emptySet",
+        "Complete a challenge exercise or a programme to add elements to the list",
+        "Commencez par terminer un défi ou un programme pour ajouter des éléments à la liste",
+        " "
+      ],
+      [
+        "profile.actions.edit",
+        "Edit my profile",
+        "Modifier mon profil",
+        " "
+      ],
+      [
+        "profile.actions.checkWebsite",
+        "Check website",
+        "Visiter le site",
+        " "
+      ],
+      [
+        "profile.edition.title",
+        "Edit profile",
+        "Modification de votre profil",
+        " "
+      ],
+      [
+        "profile.edition.form.names",
+        "Names",
+        "Noms",
+        " "
+      ],
+      [
+        "profile.edition.form.phoneNumber",
+        "Phone number",
+        "Numéro de téléphone",
+        " "
+      ],
+      [
+        "profile.edition.form.profilePictureUri",
+        "Profile picture address",
+        "Adresse de la photo de profil",
+        " "
+      ],
+      [
+        "profile.edition.form.biography",
+        "Biography",
+        "Biographie",
+        " "
+      ],
+      [
+        "profile.edition.form.biographyHint",
+        "Write a few sentences about yourself.",
+        "Écrivez quelques mots à propos de vous.",
+        " "
+      ],
+      [
+        "profile.edition.form.actions.cancel",
+        "Cancel",
+        "Annuler",
+        " "
+      ],
+      [
+        "profile.edition.form.actions.save",
+        "Save",
+        "Enregistrer",
         " "
       ]
     ]
