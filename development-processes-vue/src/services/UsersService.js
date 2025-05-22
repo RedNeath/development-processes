@@ -25,6 +25,28 @@ export async function getMyProfile() {
 }
 
 /**
+ * @returns {Promise<Profile>}
+ */
+export async function getProfile(profileName) {
+  let apiDefinition = new ApiDefinitionService({successCodes: [200], warningCodes: []});
+
+  let apiResponse = await apiClient.get(`/profiles/${profileName}`);
+  apiDefinition.checkResponseConformity(apiResponse);
+
+  return new Profile(
+    apiResponse.data.names,
+    apiResponse.data.position,
+    apiResponse.data.email,
+    apiResponse.data.phoneNumber,
+    apiResponse.data.profilePictureUri,
+    apiResponse.data.websiteUri,
+    apiResponse.data.biography,
+    apiResponse.data.links,
+    apiResponse.data.isThirdPartyProfile
+  );
+}
+
+/**
  * @param {Profile} profile
  * @returns {Promise<void>}
  */

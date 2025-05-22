@@ -1,5 +1,6 @@
 <script>
 import ProfileConsultation from "@/components/ProfileConsultation.vue";
+import {getProfile} from "@/services/UsersService.js";
 
 export default {
   components: {ProfileConsultation},
@@ -11,8 +12,8 @@ export default {
   },
 
   mounted() {
-    // Récupérer le profil de l'utilisateur
-
+    getProfile(this.$route.params.user)
+      .then(pfl => this.profile = pfl);
   }
 }
 </script>
