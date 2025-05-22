@@ -51,8 +51,8 @@ const router = createRouter({
     },
     {
       path: '/profile/:user',
-      name: 'ThirdPartyProfile',
-      component: () => import('@/views/ThirdPartyProfile.vue'),
+      name: 'thirdPartyProfile',
+      component: () => import('@/views/ThirdPartyProfileView.vue'),
     }
   ],
 });

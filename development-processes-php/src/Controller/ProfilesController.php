@@ -6,8 +6,11 @@ use App\Dto\ProfileDto;
 use App\Exception\Authentication\UnvalidatedAccessToken;
 use App\Exception\MissingDataException;
 use App\Exception\NullPointerException;
+use App\Exception\SpreadsheetNotFoundException;
+use App\Exception\UninitialisedAppSpaceException;
 use App\UseCase\Users\EditConnectedUserProfileUseCase;
 use App\UseCase\Users\GetConnectedUserProfileUseCase;
+use App\UseCase\Users\GetDriveProfileUseCase;
 use Google\Service\Exception;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
@@ -24,6 +27,7 @@ class ProfilesController extends AbstractController
 {
     public function __construct(
         private readonly GetConnectedUserProfileUseCase  $getConnectedUserProfileUseCase,
+        private readonly GetDriveProfileUseCase          $getDriveProfileUseCase,
         private readonly EditConnectedUserProfileUseCase $editConnectedUserProfileUseCase,
     )
     {
@@ -76,6 +80,62 @@ class ProfilesController extends AbstractController
             throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
         } catch (Exception|\Google\Exception $e) {
             throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
+        }
+    }
+
+    /**
+     * Renvoie les informations du profil du formateur recherché.
+     */
+    #[Security(name: 'Bearer')]
+    #[Route(
+        path: '/api/profiles/{profileName}',
+        name: 'get_profile',
+        methods: ['GET']
+    )]
+    #[OA\Response(
+        response: Response::HTTP_OK,
+        description: 'Les informations du profil du formateur recherché',
+        content: new OA\JsonContent(
+            ref: new Model(type: ProfileDto::class)
+        )
+    )]
+    #[OA\Response(
+        response: Response::HTTP_UNAUTHORIZED,
+        description: 'L\'authentification a échoué'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_INTERNAL_SERVER_ERROR,
+        description: 'La configuration est incorrecte'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Fichier non-trouvé'
+    )]
+    public function getProfile(Request $request, string $profileName): JsonResponse
+    {
+        try {
+            $accessToken = $request->headers->get('x-authorization');
+
+            $userData = $this->getDriveProfileUseCase->execute($accessToken, $profileName);
+            $profile = new ProfileDto(
+                $userData['names'],
+                $userData['position'],
+                $userData['email'],
+                $userData['phoneNumber'],
+                $userData['profilePictureUri'],
+                $userData['websiteUri'],
+                $userData['biography'],
+                $userData['links'],
+                $userData['isThirdPartyProfile']
+            );
+
+            return $this->json($profile, Response::HTTP_OK);
+        } catch (UnvalidatedAccessToken|NullPointerException $e) {
+            throw new HttpException(Response::HTTP_UNAUTHORIZED, previous: $e);
+        } catch (Exception|\Google\Exception|UninitialisedAppSpaceException $e) {
+            throw new HttpException(Response::HTTP_INTERNAL_SERVER_ERROR, previous: $e);
+        } catch (SpreadsheetNotFoundException $e) {
+            throw new HttpException(Response::HTTP_NOT_FOUND, previous: $e);
         }
     }
 
