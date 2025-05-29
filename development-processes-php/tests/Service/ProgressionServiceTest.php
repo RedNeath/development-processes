@@ -2,25 +2,28 @@
 
 namespace App\Tests\Service;
 
-use Google\Service\Sheets\Spreadsheet;
-use PHPUnit\Framework\TestCase;
-use App\Service\ProgressionService;
 use App\Entity\PatouneUser;
 use App\Enum\ProgressionEnum;
+use App\Repository\TrophyRepository;
+use App\Service\ProgressionService;
+use App\Service\Spreadsheets\Sheet;
 use App\Service\SpreadsheetsServiceInterface;
 use Google\Service\Sheets\Sheet as GoogleSheet;
+use Google\Service\Sheets\Spreadsheet;
 use Google_Client;
-use App\Service\Spreadsheets\Sheet;
+use PHPUnit\Framework\TestCase;
 
 class ProgressionServiceTest extends TestCase
 {
+    private $trophyRepository;
     private $spreadsheetsService;
     private $progressionService;
 
     protected function setUp(): void
     {
+        $this->trophyRepository = $this->createMock(TrophyRepository::class);
         $this->spreadsheetsService = $this->createMock(SpreadsheetsServiceInterface::class);
-        $this->progressionService = new ProgressionService($this->spreadsheetsService);
+        $this->progressionService = new ProgressionService($this->trophyRepository, $this->spreadsheetsService);
     }
 
     public function testCopyProgrammeModulesWithProgression()
@@ -126,18 +129,32 @@ class ProgressionServiceTest extends TestCase
         ]);
         $rootExercisesSpreadsheet = new Spreadsheet();
         $rootExercisesSpreadsheet->setSpreadsheetId('rootExercisesSpreadsheetId');
+        $rootExerciseSheet = new GoogleSheet();
         $rootExerciseData = [
             'data' => [
-                ['Exercise1', 'Module1'],
+                ['Description:', 'Exercise description'],
+                ['Parent module:', 'Module1'],
+                ['Estimated time for realisation:', '1h20'],
+                ['Resource link:', 'https://www.youtube.com/watch?v=jNQXAC9IVRw'],
+                ['Start date:', '2025-03-01T09:30:00.460Z'],
+                ['End date:', '2025-03-31T09:30:00.460Z'],
+                ['Type:', 'Standard'],
+            ]
+        ];
+        $userModulesSpreadsheet = new Spreadsheet();
+        $userModulesSpreadsheet->setSpreadsheetId('userModulesSpreadsheetId');;
+        $userModuleSheet = new GoogleSheet();
+        $userModuleData = [
+            'data' => [
+                ['Exercise1', ProgressionEnum::IN_PROGRESS],
             ]
         ];
 
-        $this->spreadsheetsService->method('getUserSpreadsheet')->willReturn($userExercisesSpreadsheet);
-        $this->spreadsheetsService->method('getSheet')->willReturn($userExerciseSheet);
-        $this->spreadsheetsService->method('readSheetData')->willReturn($exerciseData);
+        $this->spreadsheetsService->method('getUserSpreadsheet')->willReturnOnConsecutiveCalls($userExercisesSpreadsheet, $userModulesSpreadsheet);
+        $this->spreadsheetsService->method('getSheet')->willReturnOnConsecutiveCalls($userExerciseSheet, $rootExerciseSheet, $userModuleSheet, $rootExerciseSheet);
+        $this->spreadsheetsService->method('readSheetData')->willReturnOnConsecutiveCalls($exerciseData, $rootExerciseData, $userModuleData, $rootExerciseData);
         $this->spreadsheetsService->method('writeToRange');
         $this->spreadsheetsService->method('getRootSpreadsheet')->willReturn($rootExercisesSpreadsheet);
-        $this->spreadsheetsService->method('readSheetData')->willReturn($rootExerciseData);
 
         $this->progressionService->markExerciseAsCompleted($client, $patouneUser, $exerciseName);
 
@@ -168,18 +185,32 @@ class ProgressionServiceTest extends TestCase
         ]);
         $rootExercisesSpreadsheet = new Spreadsheet();
         $rootExercisesSpreadsheet->setSpreadsheetId('rootExercisesSpreadsheetId');
+        $rootExerciseSheet = new GoogleSheet();
         $rootExerciseData = [
             'data' => [
-                ['Exercise1', 'Module1'],
+                ['Description:', 'Exercise description'],
+                ['Parent module:', 'Module1'],
+                ['Estimated time for realisation:', '1h20'],
+                ['Resource link:', 'https://www.youtube.com/watch?v=jNQXAC9IVRw'],
+                ['Start date:', '2025-03-01T09:30:00.460Z'],
+                ['End date:', '2025-03-31T09:30:00.460Z'],
+                ['Type:', 'Standard'],
+            ]
+        ];
+        $userModulesSpreadsheet = new Spreadsheet();
+        $userModulesSpreadsheet->setSpreadsheetId('userModulesSpreadsheetId');;
+        $userModuleSheet = new GoogleSheet();
+        $userModuleData = [
+            'data' => [
+                ['Exercise1', ProgressionEnum::IN_PROGRESS],
             ]
         ];
 
-        $this->spreadsheetsService->method('getUserSpreadsheet')->willReturn($userExercisesSpreadsheet);
-        $this->spreadsheetsService->method('getSheet')->willReturn($userExerciseSheet);
-        $this->spreadsheetsService->method('readSheetData')->willReturn($exerciseData);
+        $this->spreadsheetsService->method('getUserSpreadsheet')->willReturnOnConsecutiveCalls($userExercisesSpreadsheet, $userModulesSpreadsheet);
+        $this->spreadsheetsService->method('getSheet')->willReturnOnConsecutiveCalls($userExerciseSheet, $rootExerciseSheet, $userModuleSheet);
+        $this->spreadsheetsService->method('readSheetData')->willReturnOnConsecutiveCalls($exerciseData, $rootExerciseData, $userModuleData);
         $this->spreadsheetsService->method('writeToRange');
         $this->spreadsheetsService->method('getRootSpreadsheet')->willReturn($rootExercisesSpreadsheet);
-        $this->spreadsheetsService->method('readSheetData')->willReturn($rootExerciseData);
 
         $this->progressionService->markExerciseAsInProgress($client, $patouneUser, $exerciseName);
 
